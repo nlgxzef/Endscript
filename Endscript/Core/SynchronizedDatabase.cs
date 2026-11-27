@@ -31,10 +31,57 @@ namespace Endscript.Core
 
 			this.Folder = folder;
 			this.Filename = file.ToUpperInvariant();
+
+			// Also for a file that is only created
+			this.Database.SetLanguageFile(this.FullPath, SaveRedirect.Read);
 		}
 
-		public void Load() => this.Database.Load(new Options() { File = this.FullPath });
-		public void Save() => this.Database.Save(new Options() { File = this.FullPath, Watermark = Watermark });
+		// Set by 'new override' on an existing file: its content is discarded when saved, rather than right away
+		private (long Length, DateTime Written)? _discarded;
+
+		public void Load()
+		{
+			// The real path tells the language, the one that is read can be in the Desktop folder
+			this.Database.SetLanguageFile(this.FullPath, SaveRedirect.Read);
+			this.Database.Load(new Options() { File = SaveRedirect.Read(this.FullPath) });
+		}
+
+		public string Save()
+		{
+			using var save = new SaveTransaction(this.Folder);
+			var message = this.Write(save);
+			save.Commit();
+			this.MarkSaved();
+			return message;
+		}
+
+		/// <summary>
+		/// Writes this file as a part of a save operation.
+		/// </summary>
+		/// <param name="save">Save operation to write in.</param>
+		/// <returns>Warning of the saver, if it had one.</returns>
+		internal string Write(SaveTransaction save)
+		{
+			// If something else wrote the file since 'new override', like move_file, that content is kept
+			var empty = this._discarded.HasValue && this._discarded == this.GetStamp();
+			var path = save.Stage(this.FullPath, seed: !empty);
+
+			if (empty) File.Create(path).Dispose();
+
+			var options = new Options() { File = path, Watermark = Watermark };
+			return this.Database.Save(options);
+		}
+
+		internal void DiscardContentOnSave() => this._discarded = this.GetStamp();
+
+		internal void MarkSaved() => this._discarded = null;
+
+		private (long, DateTime)? GetStamp()
+		{
+			var info = new FileInfo(SaveRedirect.Read(this.FullPath));
+			if (info.Exists) return (info.Length, info.LastWriteTimeUtc);
+			return null;
+		}
 
 		public override bool Equals(object obj) => obj is SynchronizedDatabase sdb && this == sdb;
 		public override int GetHashCode() => this.FullPath.GetHashCode();

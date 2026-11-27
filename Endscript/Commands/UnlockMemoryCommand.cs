@@ -30,11 +30,7 @@ namespace Endscript.Commands
 			if (String.Compare(this._file, "all", StringComparison.OrdinalIgnoreCase) == 0)
 			{
 
-				MemoryUnlock.FastUnlock(map.Profile.Directory + @"\GLOBAL\CARHEADERSMEMORYFILE.BIN");
-				MemoryUnlock.FastUnlock(map.Profile.Directory + @"\GLOBAL\FRONTENDMEMORYFILE.BIN");
-				MemoryUnlock.FastUnlock(map.Profile.Directory + @"\GLOBAL\INGAMEMEMORYFILE.BIN");
-				MemoryUnlock.FastUnlock(map.Profile.Directory + @"\GLOBAL\PERMANENTMEMORYFILE.BIN");
-				MemoryUnlock.LongUnlock(map.Profile.Directory + @"\GLOBAL\GLOBALMEMORYFILE.BIN");
+				UnlockAll(map.Profile.Directory);
 
 			}
 			else
@@ -43,17 +39,47 @@ namespace Endscript.Commands
 				if (String.Compare(this._file, @"GLOBAL\GLOBALMEMORYFILE.BIN", StringComparison.OrdinalIgnoreCase) == 0)
 				{
 
-					MemoryUnlock.LongUnlock(Path.Combine(map.Profile.Directory, this._file));
+					Unlock(Path.Combine(map.Profile.Directory, this._file), MemoryUnlock.LongUnlock);
 
 				}
 				else
 				{
 
-					MemoryUnlock.FastUnlock(Path.Combine(map.Profile.Directory, this._file));
+					Unlock(Path.Combine(map.Profile.Directory, this._file), MemoryUnlock.FastUnlock);
 
 				}
 
 			}
+		}
+
+		/// <summary>
+		/// Unlocks all memory files of a game as one save operation.
+		/// </summary>
+		/// <param name="directory">Game directory.</param>
+		public static void UnlockAll(string directory)
+		{
+			using var save = new SaveTransaction(directory);
+
+			Unlock(directory + @"\GLOBAL\CARHEADERSMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save);
+			Unlock(directory + @"\GLOBAL\FRONTENDMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save);
+			Unlock(directory + @"\GLOBAL\INGAMEMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save);
+			Unlock(directory + @"\GLOBAL\PERMANENTMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save);
+			Unlock(directory + @"\GLOBAL\GLOBALMEMORYFILE.BIN", MemoryUnlock.LongUnlock, save);
+
+			save.Commit();
+		}
+
+		private static void Unlock(string path, Action<string> unlock)
+		{
+			using var save = new SaveTransaction();
+			Unlock(path, unlock, save);
+			save.Commit();
+		}
+
+		private static void Unlock(string path, Action<string> unlock, SaveTransaction save)
+		{
+			// Only existing files are unlocked, and the unlocker checks that at the path it gets
+			if (SaveRedirect.FileExists(path)) unlock(save.Stage(path, seed: true));
 		}
 	}
 }

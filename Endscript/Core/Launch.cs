@@ -61,7 +61,7 @@ namespace Endscript.Core
 
 				string path = Path.Combine(this.Directory, file);
 
-				if (!File.Exists(path))
+				if (!SaveRedirect.FileExists(path))
 				{
 
 					throw new FileNotFoundException($"File with path {path} could not be found");
@@ -78,6 +78,8 @@ namespace Endscript.Core
 				var path = link.PType == ePathType.Relative
 					? Path.Combine(this.ThisDir, link.File)
 					: Path.Combine(this.Directory, link.File);
+
+				path = SaveRedirect.Read(path);
 
 				switch (link.LType)
 				{
@@ -109,10 +111,20 @@ namespace Endscript.Core
 
 		public static void Serialize(string filename, Launch launch)
 		{
+			using var save = new SaveTransaction();
+			Serialize(filename, launch, save);
+			save.Commit();
+		}
+
+		/// <summary>
+		/// Writes a launcher as a part of a save operation.
+		/// </summary>
+		public static void Serialize(string filename, Launch launch, SaveTransaction save)
+		{
 			var settings = JsonSerializer.Serialize(launch, options);
 			settings = settings.Replace(@"\\", @"\");
 
-			using var sw = new StreamWriter(File.Open(filename, FileMode.Create));
+			using var sw = new StreamWriter(File.Open(save.Stage(filename), FileMode.Create));
 
             var ext = Path.GetExtension(filename).ToLower();
 
@@ -128,7 +140,7 @@ namespace Endscript.Core
 
 		public static void Deserialize(string filename, out Launch launch)
 		{
-			var settings = File.ReadAllText(filename);
+			var settings = File.ReadAllText(SaveRedirect.Read(filename));
 			var ext = Path.GetExtension(filename).ToLower();
 
 			if (ext != ".endlauncher") // .endlauncher is not required to have versioning

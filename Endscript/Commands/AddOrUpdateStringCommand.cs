@@ -5,6 +5,9 @@ using Endscript.Profiles;
 using Endscript.Exceptions;
 using Endscript.Interfaces;
 using Nikki.Utils;
+using Nikki.Reflection;
+using Nikki.Support.Shared.Parts.STRParts;
+using CoreExtensions.Text;
 using Nikki.Support.Shared.Class;
 
 
@@ -44,21 +47,7 @@ namespace Endscript.Commands
 			if (collection is STRBlock str)
 			{
 
-				try
-				{
-
-					str.AddRecord(this._key, this._label, this._value);
-
-				}
-				catch
-				{
-
-					// Prioritize label to key
-					// We can be confident that record is not null b/c of exception
-					var record = str.GetRecord(this._label.BinHash());
-					record.SetValue("Text", this._value);
-
-				}
+				this.AddOrUpdate(str);
 
 			}
 			else
@@ -76,21 +65,7 @@ namespace Endscript.Commands
 			if (collection is STRBlock str)
 			{
 
-				try
-				{
-
-					str.AddRecord(this._key, this._label, this._value);
-
-				}
-				catch
-				{
-
-					// Prioritize label to key
-					// We can be confident that record is not null b/c of exception
-					var record = str.GetRecord(this._label.BinHash());
-					record.SetValue("Text", this._value);
-
-				}
+				this.AddOrUpdate(str);
 
 			}
 			else
@@ -99,6 +74,20 @@ namespace Endscript.Commands
 				throw new Exception($"Object {this._str} is not a STRBlock");
 
 			}
+		}
+
+		// The key decides which string it is. The label is only used for a new one, and to make the key with AUTO.
+		private void AddOrUpdate(STRBlock str)
+		{
+			var key = this._key == BaseArguments.AUTO
+				? this._label.BinHash()
+				: this._key.IsHexString() ? Convert.ToUInt32(this._key, 16) : 0;
+
+			var record = key == 0 ? null : str.GetRecord(key);
+
+			// Adding also refuses a key that isn't valid
+			if (record is null) str.AddRecord(this._key, this._label, this._value);
+			else record.SetValue(StringRecord.text, this._value);
 		}
 	}
 }

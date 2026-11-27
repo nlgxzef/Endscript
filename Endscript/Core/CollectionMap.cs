@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Endscript.Profiles;
 using Endscript.Exceptions;
 using Nikki.Reflection.Abstract;
+using Nikki.Reflection.Interface;
 using CoreExtensions.Management;
 
 
@@ -94,6 +95,19 @@ namespace Endscript.Core
 		{
 			var path = filename + delim + manager + delim + cname;
 			this._map.Add(path, (Collectable)collection);
+		}
+
+		/// <summary>
+		/// Maps all collections of a manager again, as importing replaces them with new objects.
+		/// </summary>
+		public void RefreshManager(string filename, IManager manager)
+		{
+			foreach (Collectable collection in manager)
+			{
+
+				this._map[filename + delim + manager.Name + delim + collection.CollectionName] = collection;
+
+			}
 		}
 
 		public void RemoveCollection(string filename, string manager, string cname)

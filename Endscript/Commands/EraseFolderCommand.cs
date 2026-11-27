@@ -35,14 +35,14 @@ namespace Endscript.Commands
 			{
 
 				this._path = Path.Combine(map.Directory, this._path);
-				if (Directory.Exists(this._path)) Directory.Delete(this._path, true);
+				if (SaveRedirect.DirectoryExists(this._path)) SaveRedirect.DeleteDirectory(this._path);
 
 			}
 			else
 			{
 
 				this._path = Path.Combine(map.Profile.Directory, this._path);
-				if (Directory.Exists(this._path)) Directory.Delete(this._path, true);
+				if (SaveRedirect.DirectoryExists(this._path)) SaveRedirect.DeleteDirectory(this._path);
 
 			}
 		}

@@ -5,6 +5,7 @@ using Endscript.Exceptions;
 using Endscript.Interfaces;
 using Nikki.Utils;
 using Nikki.Support.Shared.Class;
+using Nikki.Support.Shared.Parts.STRParts;
 using CoreExtensions.Text;
 
 
@@ -48,7 +49,11 @@ namespace Endscript.Commands.Logical
 					? Convert.ToUInt32(this._record, 16)
 					: this._record.BinHash();
 
-				var check = str.GetRecord(key).GetValue(this._property);
+				var record = str.GetRecord(key);
+
+				if (this._property == StringRecord.text) return record.MatchesText(this._value);
+
+				var check = record.GetValue(this._property);
 				return String.Compare(check, this._value, StringComparison.Ordinal) == 0;
 
 			}

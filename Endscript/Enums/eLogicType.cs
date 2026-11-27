@@ -12,5 +12,7 @@
 		incareer_value_equals,
 		texture_value_equals,
 		string_value_equals,
+		ini_exists,
+		ini_equals,
 	}
 }

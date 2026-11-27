@@ -5,6 +5,7 @@ using Endscript.Enums;
 using Endscript.Helpers;
 using Endscript.Exceptions;
 using Nikki.Reflection.Abstract;
+using Nikki.Utils;
 
 
 
@@ -58,7 +59,7 @@ namespace Endscript.Commands
 
 			}
 
-			var path = Path.Combine(map.Directory, this._path);
+			var path = SaveRedirect.Read(Path.Combine(map.Directory, this._path));
 
 			if (!File.Exists(path))
 			{
@@ -67,13 +68,11 @@ namespace Endscript.Commands
 
 			}
 
-			var count = manager.Count;
-			using var br = new BinaryReader(File.Open(path, FileMode.Open, FileAccess.Read));
+			using var br = new EndiannessAwareBinaryReader(File.Open(path, FileMode.Open, FileAccess.Read));
 			manager.Import(EnumConverter.ImportToSerialize(this._type), br);
 
-			if (manager.Count == count) return; // if was override/negated/synchronized
-			var collection = manager[^1] as Collectable; // if entirely new, add to the map
-			map.AddCollection(this._filename, this._manager, collection.CollectionName, collection);
+			// An overridden or synchronized collection is a new object, which the next commands have to edit
+			map.RefreshManager(this._filename, manager);
 		}
 	}
 }

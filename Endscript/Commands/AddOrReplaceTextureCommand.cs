@@ -45,7 +45,7 @@ namespace Endscript.Commands
 			if (collection is TPKBlock tpk)
 			{
 
-				var path = Path.Combine(map.Directory, this._path);
+				var path = SaveRedirect.Read(Path.Combine(map.Directory, this._path));
 
 				try
 				{

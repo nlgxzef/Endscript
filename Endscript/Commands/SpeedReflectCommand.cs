@@ -41,16 +41,16 @@ namespace Endscript.Commands
 			{
 
 				var speedto = Path.Combine(map.Profile.Directory, @"scripts\SpeedReflect.asi");
-				Directory.CreateDirectory(Path.Combine(map.Profile.Directory, "scripts"));
-				File.Copy(speedfrom, speedto, true);
+				SaveRedirect.CreateDirectory(Path.Combine(map.Profile.Directory, "scripts"));
+				SafeSave.Copy(speedfrom, speedto);
 
 			}
 			else // accounts as a directory
 			{
 
 				var speedto = Path.Combine(map.Profile.Directory, this._type);
-				Directory.CreateDirectory(Path.Combine(map.Profile.Directory, Path.GetDirectoryName(this._type)));
-				File.Copy(speedfrom, speedto, true);
+				SaveRedirect.CreateDirectory(Path.Combine(map.Profile.Directory, Path.GetDirectoryName(this._type)));
+				SafeSave.Copy(speedfrom, speedto);
 
 			}
 		}

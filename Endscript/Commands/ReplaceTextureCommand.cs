@@ -47,7 +47,7 @@ namespace Endscript.Commands
 					? Convert.ToUInt32(this._texture, 16)
 					: this._texture.BinHash();
 
-				var path = Path.Combine(map.Directory, this._path);
+				var path = SaveRedirect.Read(Path.Combine(map.Directory, this._path));
 				tpk.ReplaceTexture(key, KeyType.BINKEY, path);
 
 			}

@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using Endscript.Core;
 using System.Collections.Generic;
 using Nikki.Core;
 
@@ -25,6 +26,9 @@ namespace Endscript.Profiles
 		{
 			System.IO.Directory.CreateDirectory(Path.GetDirectoryName(CustomHashList));
 
+			using var save = new SaveTransaction(this.Directory, temporary: false); // keys files are not game files
+			var target = save.Stage(CustomHashList);
+
 			if (File.Exists(MainHashList))
 			{
 
@@ -39,7 +43,7 @@ namespace Endscript.Profiles
 
 				}
 
-				using var sw = new StreamWriter(File.Open(CustomHashList, FileMode.Create));
+				using var sw = new StreamWriter(File.Open(target, FileMode.Create));
 
 				foreach (var label in Map.BinKeys.Values)
 				{
@@ -53,9 +57,11 @@ namespace Endscript.Profiles
 			{
 
 				System.IO.Directory.CreateDirectory(Path.GetDirectoryName(CustomHashList));
-				using var sw = new StreamWriter(File.Open(CustomHashList, FileMode.Create));
+				using var sw = new StreamWriter(File.Open(target, FileMode.Create));
 				foreach (var label in Map.BinKeys.Values) sw.WriteLine(label);
 			}
+
+			save.Commit();
 		}
 	}
 }

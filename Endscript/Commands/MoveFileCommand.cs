@@ -53,29 +53,28 @@ namespace Endscript.Commands
 				? Path.Combine(map.Directory, this._path_to)
 				: Path.Combine(map.Profile.Directory, this._path_to);
 
-			if (!File.Exists(this._path_from))
+			if (!SaveRedirect.FileExists(this._path_from))
 			{
 
 				throw new FileNotFoundException($"File with path {this._path_from} does not exist");
 
 			}
 
-			if (this._import == eImportType.negate && File.Exists(this._path_to)) return;
+			if (this._import == eImportType.negate && SaveRedirect.FileExists(this._path_to)) return;
 
-			if (!File.Exists(this._path_to))
+			if (!SaveRedirect.FileExists(this._path_to))
 			{
 
 				var directory = Path.GetDirectoryName(this._path_to);
-				Directory.CreateDirectory(directory);
-				File.Copy(this._path_from, this._path_to, true);
+				SaveRedirect.CreateDirectory(directory);
+				SafeSave.Copy(this._path_from, this._path_to);
 			
 			}
 			else
 			{
 
-				var info = new FileInfo(this._path_to);
-				info.IsReadOnly = false;
-				File.Copy(this._path_from, this._path_to, true);
+				// Clear read-only/hidden/system flags; Windows refuses to overwrite hidden files
+				SafeSave.Copy(this._path_from, this._path_to, replaceProtected: true);
 
 			}
 		}

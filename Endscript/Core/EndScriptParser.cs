@@ -25,6 +25,17 @@ namespace Endscript.Core
 		public int CurrentIndex { get; private set; } = -1;
 
 		/// <summary>
+		/// Called when a 'version' command says the script was made for a newer version or for another fork of
+		/// Binary. It gets the reason, followed by a note that the script may not be applied completely, and
+		/// returns true to continue reading the script, or false to stop with an
+		/// <see cref="EndscriptCancelledException"/>. Each reason is asked once per parser. When no handler is set,
+		/// such a script is refused with an error.
+		/// </summary>
+		public Func<string, bool> VersionMismatchHandler { get; set; }
+
+		private readonly HashSet<string> _accepted_mismatches = new HashSet<string>();
+
+		/// <summary>
 		/// Directory of the launcher endscript passed.
 		/// </summary>
 		public string Directory => Path.GetDirectoryName(this._filename);
@@ -113,7 +124,7 @@ namespace Endscript.Core
 				this.CurrentLine = line;
 				this.CurrentIndex = i + 1;
 
-				var splits = line.SmartSplitString().ToArray();
+				var splits = EndArguments.Split(line);
 				if (!Enum.TryParse(splits[0], out eCommandType type)) type = eCommandType.invalid;
 
 				// Flatten all endscripts into one by merging them together via append commands
@@ -135,8 +146,23 @@ namespace Endscript.Core
 				}
 
 				// Get command type, try preparing
-				var command = GetCommandFromType(type);
+				var command = CreateCommand(type);
 				command.Prepare(splits);
+
+				// A script for a newer version or another fork: ask before reading the rest of it
+				if (command is VersionCommand version && version.Mismatch != null && !this._accepted_mismatches.Contains(version.Mismatch))
+				{
+
+					var message = version.Mismatch + Environment.NewLine + Environment.NewLine +
+						"The endscript may use commands or options this version does not know, " +
+						"so it may not get applied completely.";
+
+					if (this.VersionMismatchHandler is null) throw new Exception(message);
+					if (!this.VersionMismatchHandler(message)) throw new EndscriptCancelledException("Endscript was not applied: " + version.Mismatch);
+
+					this._accepted_mismatches.Add(version.Mismatch);
+
+				}
 
 				// If command is correct, add it to list
 				command.Filename = relative;
@@ -158,7 +184,7 @@ namespace Endscript.Core
 
 			}
 
-			var splits = line.SmartSplitString().ToArray();
+			var splits = EndArguments.Split(line);
 
 			if (!Enum.TryParse(splits[0], out eCommandType type))
 			{
@@ -167,7 +193,7 @@ namespace Endscript.Core
 
 			}
 
-			var command = GetCommandFromType(type);
+			var command = CreateCommand(type);
 			
 			if (command is ISingleParsable single)
 			{
@@ -187,13 +213,15 @@ namespace Endscript.Core
 
 		}
 
-		private static BaseCommand GetCommandFromType(eCommandType type)
+		internal static BaseCommand CreateCommand(eCommandType type)
 		{
 			return type switch
 			{
 				eCommandType.add_collection => new AddCollectionCommand(),
+				eCommandType.add_ini => new AddIniCommand(),
 				eCommandType.add_incareer => new AddInCareerCommand(),
 				eCommandType.add_or_replace_texture => new AddOrReplaceTextureCommand(),
+				eCommandType.add_or_update_ini => new AddOrUpdateIniCommand(),
 				eCommandType.add_or_update_string => new AddOrUpdateStringCommand(),
 				eCommandType.add_string => new AddStringCommand(),
 				eCommandType.add_texture => new AddTextureCommand(),
@@ -203,16 +231,40 @@ namespace Endscript.Core
 				eCommandType.copy_collection => new CopyCollectionCommand(),
 				eCommandType.copy_incareer => new CopyInCareerCommand(),
 				eCommandType.copy_texture => new CopyTextureCommand(),
+				eCommandType.decrease_collection => new DecreaseCollectionCommand(),
 				eCommandType.create_file => new CreateFileCommand(),
 				eCommandType.create_folder => new CreateFolderCommand(),
 				eCommandType.delete => new DeleteCommand(),
+				eCommandType.discard => new DiscardCommand(),
+				eCommandType.add_inparts => new AddInPartsCommand(),
+				eCommandType.copy_inparts => new CopyInPartsCommand(),
+				eCommandType.remove_inparts => new RemoveInPartsCommand(),
+				eCommandType.update_inparts => new UpdateInPartsCommand(),
+				eCommandType.move_inparts => new MoveInPartsCommand(),
+				eCommandType.reverse_inparts => new ReverseInPartsCommand(),
+				eCommandType.sort_inparts => new SortInPartsCommand(),
+				eCommandType.replace_inparts => new ReplaceInPartsCommand(),
+				eCommandType.clear_inparts => new ClearInPartsCommand(),
+				eCommandType.add_attribute_inparts => new AddAttributeInPartsCommand(),
+				eCommandType.remove_attribute_inparts => new RemoveAttributeInPartsCommand(),
+				eCommandType.update_attribute_inparts => new UpdateAttributeInPartsCommand(),
+				eCommandType.move_attribute_inparts => new MoveAttributeInPartsCommand(),
+				eCommandType.reverse_attribute_inparts => new ReverseAttributeInPartsCommand(),
+				eCommandType.sort_attribute_inparts => new SortAttributeInPartsCommand(),
+				eCommandType.add_custom_attribute_inparts => new AddCustomAttributeInPartsCommand(),
+				eCommandType.update_custom_attribute_inparts => new UpdateCustomAttributeInPartsCommand(),
 				eCommandType.end => new EndCommand(),
 				eCommandType.erase_file => new EraseFileCommand(),
 				eCommandType.erase_folder => new EraseFolderCommand(),
 				eCommandType.@if => new IfStatementCommand(),
 				eCommandType.import => new ImportCommand(),
 				eCommandType.import_all => new ImportAllCommand(),
+				eCommandType.increase_collection => new IncreaseCollectionCommand(),
 				eCommandType.infobox => new InfoboxCommand(),
+				eCommandType.move_collection_down => new MoveCollectionDownCommand(),
+				eCommandType.move_collection_first => new MoveCollectionFirstCommand(),
+				eCommandType.move_collection_last => new MoveCollectionLastCommand(),
+				eCommandType.move_collection_up => new MoveCollectionUpCommand(),
 				eCommandType.move_file => new MoveFileCommand(),
 				eCommandType.move_folder => new MoveFolderCommand(),
 				eCommandType.@new => new NewCommand(),
@@ -229,6 +281,7 @@ namespace Endscript.Core
 				eCommandType.unpack_stream => new UnpackStreamCommand(),
 				eCommandType.update_collection => new UpdateCollectionCommand(),
 				eCommandType.update_incareer => new UpdateInCareerCommand(),
+				eCommandType.update_ini => new UpdateIniCommand(),
 				eCommandType.update_string => new UpdateStringCommand(),
 				eCommandType.update_texture => new UpdateTextureCommand(),
 				eCommandType.version => new VersionCommand(),

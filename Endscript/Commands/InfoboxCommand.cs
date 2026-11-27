@@ -16,7 +16,7 @@ namespace Endscript.Commands
 	{
 		private string _description = String.Empty;
 
-		public override eCommandType Type => eCommandType.checkbox;
+		public override eCommandType Type => eCommandType.infobox;
 		public string Description => this._description;
 		public int LastCommand { get; set; }
 

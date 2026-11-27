@@ -1,0 +1,1146 @@
+game	old_group	old_subpart	old_property	new_group	new_subpart	new_property	offset	status	note	old_copies
+UG1			ManufacturerName			ManufacturerName	0x0C0	same		
+UG1			DefaultBasePaint			DefaultBasePaint	0xC5C	same		
+UG1			Unknown1			UnlockRequired	0xC58	rename		
+UG1			Unknown2			UnknownC5A	0xC5A	rename		
+UG1			Unknown3			IsSUV	0xC8A	rename, see note	type Int16 -> eBoolean	
+UG1			AerodynamicsForceX			CenterOfGravityX	0x110	rename		
+UG1			AerodynamicsForceY			CenterOfGravityY	0x114	rename		
+UG1			AerodynamicsForceZ			CenterOfGravityZ	0x118	rename		
+UG1			AerodynamicsForceW				0x11C	drop	padding the game never reads	
+UG1			UsageType			UsageType	0xC54	same		
+UG1			IsSkinnable			IsSkinnable	0xC8C	same		
+UG1			HeadlightFOV			HeadlightFOV	0x0D4	same		
+UG1			PadHighPerformance			PadHighPerformance	0x0D8	same		
+UG1			NumAvailableSkinNumbers			NumAvailableSkinNumbers	0x0D9	same		
+UG1			WhatGame			WhatGame	0x0DA	same		
+UG1			ConvertibleFlag			ConvertibleFlag	0x0DB	same		
+UG1			WheelOuterRadius			WheelOuterRadius	0x0DC	same		
+UG1			WheelInnerRadiusMin			WheelInnerRadiusMin	0x0DD	same		
+UG1			WheelInnerRadiusMax			WheelInnerRadiusMax	0x0DE	same		
+UG1			HeadlightPositionX			HeadlightPositionX	0x0E0	same		
+UG1			HeadlightPositionY			HeadlightPositionY	0x0E4	same		
+UG1			HeadlightPositionZ			HeadlightPositionZ	0x0E8	same		
+UG1			HeadlightPositionW			HeadlightPositionW	0x0EC	same		
+UG1			DriverRenderingOffsetX			DriverRenderingOffsetX	0x0F0	same		
+UG1			DriverRenderingOffsetY			DriverRenderingOffsetY	0x0F4	same		
+UG1			DriverRenderingOffsetZ			DriverRenderingOffsetZ	0x0F8	same		
+UG1			DriverRenderingOffsetW			DriverRenderingOffsetW	0x0FC	same		
+UG1			SteeringWheelRenderingX			SteeringWheelRenderingX	0x100	same		
+UG1			SteeringWheelRenderingY			SteeringWheelRenderingY	0x104	same		
+UG1			SteeringWheelRenderingZ			SteeringWheelRenderingZ	0x108	same		
+UG1			SteeringWheelRenderingW			SteeringWheelRenderingW	0x10C	same		
+UG1			MaxInstances1					drop	not saved by old code	
+UG1			MaxInstances2					drop	not saved by old code	
+UG1			MaxInstances3					drop	not saved by old code	
+UG1			MaxInstances4					drop	not saved by old code	
+UG1			MaxInstances5					drop	not saved by old code	
+UG1			KeepLoaded1					drop	not saved by old code	
+UG1			KeepLoaded2					drop	not saved by old code	
+UG1			KeepLoaded3					drop	not saved by old code	
+UG1			KeepLoaded4					drop	not saved by old code	
+UG1			KeepLoaded5					drop	not saved by old code	
+UG1			MinTimeBetweenUses1			MinTimeBetweenUses1	0xC60	same		
+UG1			MinTimeBetweenUses2			MinTimeBetweenUses2	0xC64	same		
+UG1			MinTimeBetweenUses3			MinTimeBetweenUses3	0xC68	same		
+UG1			MinTimeBetweenUses4			MinTimeBetweenUses4	0xC6C	same		
+UG1			MinTimeBetweenUses5			MinTimeBetweenUses5	0xC70	same		
+UG1			AvailableSkinNumbers01			AvailableSkinNumbers01	0xC80	same		
+UG1			AvailableSkinNumbers02			AvailableSkinNumbers02	0xC81	same		
+UG1			AvailableSkinNumbers03			AvailableSkinNumbers03	0xC82	same		
+UG1			AvailableSkinNumbers04			AvailableSkinNumbers04	0xC83	same		
+UG1			AvailableSkinNumbers05			AvailableSkinNumbers05	0xC84	same		
+UG1			AvailableSkinNumbers06			AvailableSkinNumbers06	0xC85	same		
+UG1			AvailableSkinNumbers07			AvailableSkinNumbers07	0xC86	same		
+UG1			AvailableSkinNumbers08			AvailableSkinNumbers08	0xC87	same		
+UG1			AvailableSkinNumbers09			AvailableSkinNumbers09	0xC88	same		
+UG1			AvailableSkinNumbers10			AvailableSkinNumbers10	0xC89	same		
+UG1			DefaultSkinNumber			DefaultSkinNumber	0xC74	same		
+UG1	General	ECAR	Unknown1	Body	BODY	InertiaTensor1Y	0x244	rename		
+UG1	General	ECAR	Unknown2	Body	BODY	InertiaTensor2Z	0x258	rename		
+UG1	General	ECAR	HandlingBuffer					drop	not saved by old code	
+UG1	General	ECAR	TopSuspFrontHeightReduce					drop	not saved by old code	
+UG1	General	ECAR	TopSuspRearHeightReduce					drop	not saved by old code	
+UG1	General	ECAR	NumPlayerCameras			NumPlayerCameras	0xB50	drop	read-only now	
+UG1	General	ECAR	NumAICameras			NumAICameras	0xB54	drop	read-only now	
+UG1	General	ECAR	Cost			Cost	0xC7C	rename		
+UG1	General	PVEHICLE	Massx1000Multiplier	Body	BODY	Mass	0x220	rename		
+UG1	General	PVEHICLE	TensorScaleX	Body	BODY	Xdim	0x224	rename		
+UG1	General	PVEHICLE	TensorScaleY	Body	BODY	Ydim	0x228	rename		
+UG1	General	PVEHICLE	TensorScaleZ	Body	BODY	Zdim	0x22C	rename		
+UG1	General	PVEHICLE	TensorScaleW	Body	BODY	InertiaTensor0X	0x230	rename		
+UG1	General	PVEHICLE	InitialHandlingRating	Body	BODY	InertiaTensorZExtend	0x270	rename		
+UG1	General	PVEHICLE	TopSpeedUnderflow	Aero	AERO	Drag	0x370	rename		
+UG1	General	PVEHICLE	StockTopSpeedLimiter	Brake	BRAKE	SpeedLimiter	0x3A0	rename		
+UG1	General	PVEHICLE	Unknown1	Body	BODY	InertiaTensor3W	0x26C	rename		
+UG1	General	PVEHICLE	Unknown2	Brake	BRAKE	YawControlNFS	0x394	rename		
+UG1	General	PVEHICLE	Unknown3	Brake	BRAKE	MaxZMomentAcc	0x398	rename		
+UG1	General	RIGID_CONTROLS	Unknown01	HUD	HUD_INFO	Style	0xC00	rename, see note	type Single -> Int32 (same bits: reinterpret, do not convert the number)	
+UG1	General	RIGID_CONTROLS	Unknown02	HUD	HUD_INFO	NeedleStartAngle	0xC04	rename		
+UG1	General	RIGID_CONTROLS	Unknown03	HUD	HUD_INFO	NeedleEndAngle	0xC08	rename		
+UG1	General	RIGID_CONTROLS	Unknown04	HUD	HUD_INFO	NeedleStartAngleAlt	0xC0C	rename		
+UG1	General	RIGID_CONTROLS	Unknown05	HUD	HUD_INFO	NeedleEndAngleAlt	0xC10	rename		
+UG1	General	RIGID_CONTROLS	Unknown06	HUD	HUD_INFO	Unknown14	0xC14	rename		
+UG1	General	RIGID_CONTROLS	Unknown07	HUD	HUD_INFO	Unknown18	0xC18	rename		
+UG1	General	RIGID_CONTROLS	Unknown08	HUD	HUD_INFO	Unknown1C1	0xC1C	rename		
+UG1	General	RIGID_CONTROLS	Unknown09	HUD	HUD_INFO	Unknown1C2	0xC1E	rename		
+UG1	General	RIGID_CONTROLS	Unknown10	HUD	HUD_INFO	Unknown20_1	0xC20	rename		
+UG1	General	RIGID_CONTROLS	Unknown11	HUD	HUD_INFO	Unknown20_2	0xC24	rename		
+UG1	General	RIGID_CONTROLS	Unknown12	HUD	HUD_INFO	Unknown20_3	0xC28	rename		
+UG1	General	RIGID_CONTROLS	Unknown13	HUD	HUD_INFO	Unknown20_4	0xC2C	rename		
+UG1	General	RIGID_CONTROLS	Unknown14	HUD	HUD_INFO	Unknown20_5	0xC30	rename		
+UG1	General	RIGID_CONTROLS	Unknown15	HUD	HUD_INFO	Unknown20_6	0xC34	rename		
+UG1	General	RIGID_CONTROLS	Unknown16	HUD	HUD_INFO	Unknown20_7	0xC38	rename		
+UG1	General	RIGID_CONTROLS	Unknown17	HUD	HUD_INFO	Unknown20_8	0xC3C	rename		
+UG1	General	RIGID_CONTROLS	Unknown18	HUD	HUD_INFO	Unknown40_1	0xC40	rename		
+UG1	General	RIGID_CONTROLS	Unknown19	HUD	HUD_INFO	Unknown40_2	0xC42	rename		
+UG1	General	RIGID_CONTROLS	Unknown20	HUD	HUD_INFO	Unknown40_3	0xC44	rename		
+UG1	General	RIGID_CONTROLS	Unknown21	HUD	HUD_INFO	Unknown40_4	0xC46	rename		
+UG1	General	RIGID_CONTROLS	Unknown22	HUD	HUD_INFO	Unknown40_5	0xC48	rename		
+UG1	General	RIGID_CONTROLS	Unknown23	HUD	HUD_INFO	Unknown40_6	0xC4A	rename		
+UG1	General	RIGID_CONTROLS	Unknown24				0xC4C	drop	padding the game never reads	
+UG1	Wheels	WHEEL_FRONT_LEFT	XValue	Wheels	WHEEL_FRONT_LEFT	PositionX	0x120	rename		
+UG1	Wheels	WHEEL_FRONT_LEFT	Springs	Wheels	WHEEL_FRONT_LEFT	PositionY	0x124	rename		
+UG1	Wheels	WHEEL_FRONT_LEFT	RideHeight	Wheels	WHEEL_FRONT_LEFT	PositionZ	0x128	rename		
+UG1	Wheels	WHEEL_FRONT_LEFT	UnknownVal				0x12C	drop	padding the game never reads	
+UG1	Wheels	WHEEL_FRONT_LEFT	Diameter	Wheels	WHEEL_FRONT_LEFT	Radius	0x130	rename		
+UG1	Wheels	WHEEL_FRONT_LEFT	TireSkidWidth	Wheels	WHEEL_FRONT_LEFT	Width	0x134	rename		
+UG1	Wheels	WHEEL_FRONT_LEFT	YValue	Wheels	WHEEL_FRONT_LEFT	YRenderOffset	0x13C	rename		
+UG1	Wheels	WHEEL_FRONT_LEFT	WideBodyYValue	Wheels	WHEEL_FRONT_LEFT	WideBodyYRenderOffset	0x140	rename		
+UG1	Wheels	WHEEL_FRONT_RIGHT	XValue	Wheels	WHEEL_FRONT_RIGHT	PositionX	0x150	rename		
+UG1	Wheels	WHEEL_FRONT_RIGHT	Springs	Wheels	WHEEL_FRONT_RIGHT	PositionY	0x154	rename		
+UG1	Wheels	WHEEL_FRONT_RIGHT	RideHeight	Wheels	WHEEL_FRONT_RIGHT	PositionZ	0x158	rename		
+UG1	Wheels	WHEEL_FRONT_RIGHT	UnknownVal				0x15C	drop	padding the game never reads	
+UG1	Wheels	WHEEL_FRONT_RIGHT	Diameter	Wheels	WHEEL_FRONT_RIGHT	Radius	0x160	rename		
+UG1	Wheels	WHEEL_FRONT_RIGHT	TireSkidWidth	Wheels	WHEEL_FRONT_RIGHT	Width	0x164	rename		
+UG1	Wheels	WHEEL_FRONT_RIGHT	YValue	Wheels	WHEEL_FRONT_RIGHT	YRenderOffset	0x16C	rename		
+UG1	Wheels	WHEEL_FRONT_RIGHT	WideBodyYValue	Wheels	WHEEL_FRONT_RIGHT	WideBodyYRenderOffset	0x170	rename		
+UG1	Wheels	WHEEL_REAR_RIGHT	XValue	Wheels	WHEEL_REAR_RIGHT	PositionX	0x180	rename		
+UG1	Wheels	WHEEL_REAR_RIGHT	Springs	Wheels	WHEEL_REAR_RIGHT	PositionY	0x184	rename		
+UG1	Wheels	WHEEL_REAR_RIGHT	RideHeight	Wheels	WHEEL_REAR_RIGHT	PositionZ	0x188	rename		
+UG1	Wheels	WHEEL_REAR_RIGHT	UnknownVal				0x18C	drop	padding the game never reads	
+UG1	Wheels	WHEEL_REAR_RIGHT	Diameter	Wheels	WHEEL_REAR_RIGHT	Radius	0x190	rename		
+UG1	Wheels	WHEEL_REAR_RIGHT	TireSkidWidth	Wheels	WHEEL_REAR_RIGHT	Width	0x194	rename		
+UG1	Wheels	WHEEL_REAR_RIGHT	YValue	Wheels	WHEEL_REAR_RIGHT	YRenderOffset	0x19C	rename		
+UG1	Wheels	WHEEL_REAR_RIGHT	WideBodyYValue	Wheels	WHEEL_REAR_RIGHT	WideBodyYRenderOffset	0x1A0	rename		
+UG1	Wheels	WHEEL_REAR_LEFT	XValue	Wheels	WHEEL_REAR_LEFT	PositionX	0x1B0	rename		
+UG1	Wheels	WHEEL_REAR_LEFT	Springs	Wheels	WHEEL_REAR_LEFT	PositionY	0x1B4	rename		
+UG1	Wheels	WHEEL_REAR_LEFT	RideHeight	Wheels	WHEEL_REAR_LEFT	PositionZ	0x1B8	rename		
+UG1	Wheels	WHEEL_REAR_LEFT	UnknownVal				0x1BC	drop	padding the game never reads	
+UG1	Wheels	WHEEL_REAR_LEFT	Diameter	Wheels	WHEEL_REAR_LEFT	Radius	0x1C0	rename		
+UG1	Wheels	WHEEL_REAR_LEFT	TireSkidWidth	Wheels	WHEEL_REAR_LEFT	Width	0x1C4	rename		
+UG1	Wheels	WHEEL_REAR_LEFT	YValue	Wheels	WHEEL_REAR_LEFT	YRenderOffset	0x1CC	rename		
+UG1	Wheels	WHEEL_REAR_LEFT	WideBodyYValue	Wheels	WHEEL_REAR_LEFT	WideBodyYRenderOffset	0x1D0	rename		
+UG1	PlayerCamera	PLAYER_CAMERA_FAR	CameraAngle	PlayerCamera	PLAYER_CAMERA_FAR	CameraAngle	0xB62	same		
+UG1	PlayerCamera	PLAYER_CAMERA_FAR	CameraLag	PlayerCamera	PLAYER_CAMERA_FAR	CameraLag	0xB64	same		
+UG1	PlayerCamera	PLAYER_CAMERA_FAR	CameraHeight	PlayerCamera	PLAYER_CAMERA_FAR	CameraHeight	0xB68	same		
+UG1	PlayerCamera	PLAYER_CAMERA_FAR	CameraLatOffset	PlayerCamera	PLAYER_CAMERA_FAR	CameraLatOffset	0xB6C	same		
+UG1	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraAngle	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraAngle	0xB72	same		
+UG1	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraLag	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraLag	0xB74	same		
+UG1	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraHeight	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraHeight	0xB78	same		
+UG1	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraLatOffset	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraLatOffset	0xB7C	same		
+UG1	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraAngle	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraAngle	0xB82	same		
+UG1	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraLag	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraLag	0xB84	same		
+UG1	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraHeight	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraHeight	0xB88	same		
+UG1	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraLatOffset	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraLatOffset	0xB8C	same		
+UG1	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraAngle	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraAngle	0xB92	same		
+UG1	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraLag	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraLag	0xB94	same		
+UG1	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraHeight	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraHeight	0xB98	same		
+UG1	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraLatOffset	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraLatOffset	0xB9C	same		
+UG1	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraAngle	PlayerCamera	PLAYER_CAMERA_HOOD	CameraAngle	0xBA2	rename		
+UG1	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraLag	PlayerCamera	PLAYER_CAMERA_HOOD	CameraLag	0xBA4	rename		
+UG1	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraHeight	PlayerCamera	PLAYER_CAMERA_HOOD	CameraHeight	0xBA8	rename		
+UG1	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraLatOffset	PlayerCamera	PLAYER_CAMERA_HOOD	CameraLatOffset	0xBAC	rename		
+UG1	AICamera	AI_CAMERA_FAR	CameraAngle	AICamera	AI_CAMERA_FAR	CameraAngle	0xBB2	same		
+UG1	AICamera	AI_CAMERA_FAR	CameraLag	AICamera	AI_CAMERA_FAR	CameraLag	0xBB4	same		
+UG1	AICamera	AI_CAMERA_FAR	CameraHeight	AICamera	AI_CAMERA_FAR	CameraHeight	0xBB8	same		
+UG1	AICamera	AI_CAMERA_FAR	CameraLatOffset	AICamera	AI_CAMERA_FAR	CameraLatOffset	0xBBC	same		
+UG1	AICamera	AI_CAMERA_CLOSE	CameraAngle	AICamera	AI_CAMERA_CLOSE	CameraAngle	0xBC2	same		
+UG1	AICamera	AI_CAMERA_CLOSE	CameraLag	AICamera	AI_CAMERA_CLOSE	CameraLag	0xBC4	same		
+UG1	AICamera	AI_CAMERA_CLOSE	CameraHeight	AICamera	AI_CAMERA_CLOSE	CameraHeight	0xBC8	same		
+UG1	AICamera	AI_CAMERA_CLOSE	CameraLatOffset	AICamera	AI_CAMERA_CLOSE	CameraLatOffset	0xBCC	same		
+UG1	AICamera	AI_CAMERA_BUMPER	CameraAngle	AICamera	AI_CAMERA_BUMPER	CameraAngle	0xBD2	same		
+UG1	AICamera	AI_CAMERA_BUMPER	CameraLag	AICamera	AI_CAMERA_BUMPER	CameraLag	0xBD4	same		
+UG1	AICamera	AI_CAMERA_BUMPER	CameraHeight	AICamera	AI_CAMERA_BUMPER	CameraHeight	0xBD8	same		
+UG1	AICamera	AI_CAMERA_BUMPER	CameraLatOffset	AICamera	AI_CAMERA_BUMPER	CameraLatOffset	0xBDC	same		
+UG1	AICamera	AI_CAMERA_DRIVER	CameraAngle	AICamera	AI_CAMERA_DRIVER	CameraAngle	0xBE2	same		
+UG1	AICamera	AI_CAMERA_DRIVER	CameraLag	AICamera	AI_CAMERA_DRIVER	CameraLag	0xBE4	same		
+UG1	AICamera	AI_CAMERA_DRIVER	CameraHeight	AICamera	AI_CAMERA_DRIVER	CameraHeight	0xBE8	same		
+UG1	AICamera	AI_CAMERA_DRIVER	CameraLatOffset	AICamera	AI_CAMERA_DRIVER	CameraLatOffset	0xBEC	same		
+UG1	AICamera	AI_CAMERA_DRIFT	CameraAngle	AICamera	AI_CAMERA_HOOD	CameraAngle	0xBF2	rename		
+UG1	AICamera	AI_CAMERA_DRIFT	CameraLag	AICamera	AI_CAMERA_HOOD	CameraLag	0xBF4	rename		
+UG1	AICamera	AI_CAMERA_DRIFT	CameraHeight	AICamera	AI_CAMERA_HOOD	CameraHeight	0xBF8	rename		
+UG1	AICamera	AI_CAMERA_DRIFT	CameraLatOffset	AICamera	AI_CAMERA_HOOD	CameraLatOffset	0xBFC	rename		
+UG1	Tires	BASE_TIRES	StaticGripScale	Tire	TIRE_FRONT	MaxSlipAngle	0x1E0	rename		
+UG1	Tires	BASE_TIRES	YawSpeedScale	Tire	TIRE_FRONT	MaxLoad	0x1E4	rename		
+UG1	Tires	BASE_TIRES	SteeringAmplifier	Tire	TIRE_FRONT	ForceScale	0x1E8	rename		
+UG1	Tires	BASE_TIRES	DynamicGripScale	Tire	TIRE_FRONT	StaticFrictionCoefficient	0x1EC	rename		
+UG1	Tires	BASE_TIRES	SteeringResponse	Tire	TIRE_FRONT	DynamicFrictionCoefficient	0x1F0	rename		
+UG1	Tires	BASE_TIRES	DriftYawControl	Tire	TIRE_REAR	MaxSlipAngle	0x200	rename		
+UG1	Tires	BASE_TIRES	DriftCounterSteerBuildUp	Tire	TIRE_REAR	MaxLoad	0x204	rename		
+UG1	Tires	BASE_TIRES	DriftCounterSteerReduction	Tire	TIRE_REAR	ForceScale	0x208	rename		
+UG1	Tires	BASE_TIRES	PowerSlideBreakThru1	Tire	TIRE_REAR	StaticFrictionCoefficient	0x20C	rename		
+UG1	Tires	BASE_TIRES	PowerSlideBreakThru2	Tire	TIRE_REAR	DynamicFrictionCoefficient	0x210	rename		
+UG1	Tires	STREET_TIRES	StaticGripScale	TireUpgrade	TIRE_UPGRADE_FRONT_STREET	MaxSlipAngle	0x6C0	rename		
+UG1	Tires	STREET_TIRES	YawSpeedScale	TireUpgrade	TIRE_UPGRADE_FRONT_STREET	MaxLoad	0x6C4	rename		
+UG1	Tires	STREET_TIRES	SteeringAmplifier	TireUpgrade	TIRE_UPGRADE_FRONT_STREET	ForceScale	0x6C8	rename		
+UG1	Tires	STREET_TIRES	DynamicGripScale	TireUpgrade	TIRE_UPGRADE_FRONT_STREET	StaticFrictionCoefficient	0x6CC	rename		
+UG1	Tires	STREET_TIRES	SteeringResponse	TireUpgrade	TIRE_UPGRADE_FRONT_STREET	DynamicFrictionCoefficient	0x6D0	rename		
+UG1	Tires	STREET_TIRES	DriftYawControl	TireUpgrade	TIRE_UPGRADE_REAR_STREET	MaxSlipAngle	0x6E0	rename		
+UG1	Tires	STREET_TIRES	DriftCounterSteerBuildUp	TireUpgrade	TIRE_UPGRADE_REAR_STREET	MaxLoad	0x6E4	rename		
+UG1	Tires	STREET_TIRES	DriftCounterSteerReduction	TireUpgrade	TIRE_UPGRADE_REAR_STREET	ForceScale	0x6E8	rename		
+UG1	Tires	STREET_TIRES	PowerSlideBreakThru1	TireUpgrade	TIRE_UPGRADE_REAR_STREET	StaticFrictionCoefficient	0x6EC	rename		
+UG1	Tires	STREET_TIRES	PowerSlideBreakThru2	TireUpgrade	TIRE_UPGRADE_REAR_STREET	DynamicFrictionCoefficient	0x6F0	rename		
+UG1	Tires	PRO_TIRES	StaticGripScale	TireUpgrade	TIRE_UPGRADE_FRONT_PRO	MaxSlipAngle	0x700	rename		
+UG1	Tires	PRO_TIRES	YawSpeedScale	TireUpgrade	TIRE_UPGRADE_FRONT_PRO	MaxLoad	0x704	rename		
+UG1	Tires	PRO_TIRES	SteeringAmplifier	TireUpgrade	TIRE_UPGRADE_FRONT_PRO	ForceScale	0x708	rename		
+UG1	Tires	PRO_TIRES	DynamicGripScale	TireUpgrade	TIRE_UPGRADE_FRONT_PRO	StaticFrictionCoefficient	0x70C	rename		
+UG1	Tires	PRO_TIRES	SteeringResponse	TireUpgrade	TIRE_UPGRADE_FRONT_PRO	DynamicFrictionCoefficient	0x710	rename		
+UG1	Tires	PRO_TIRES	DriftYawControl	TireUpgrade	TIRE_UPGRADE_REAR_PRO	MaxSlipAngle	0x720	rename		
+UG1	Tires	PRO_TIRES	DriftCounterSteerBuildUp	TireUpgrade	TIRE_UPGRADE_REAR_PRO	MaxLoad	0x724	rename		
+UG1	Tires	PRO_TIRES	DriftCounterSteerReduction	TireUpgrade	TIRE_UPGRADE_REAR_PRO	ForceScale	0x728	rename		
+UG1	Tires	PRO_TIRES	PowerSlideBreakThru1	TireUpgrade	TIRE_UPGRADE_REAR_PRO	StaticFrictionCoefficient	0x72C	rename		
+UG1	Tires	PRO_TIRES	PowerSlideBreakThru2	TireUpgrade	TIRE_UPGRADE_REAR_PRO	DynamicFrictionCoefficient	0x730	rename		
+UG1	Tires	TOP_TIRES	StaticGripScale	TireUpgrade	TIRE_UPGRADE_FRONT_EXTREME	MaxSlipAngle	0x740	rename		
+UG1	Tires	TOP_TIRES	YawSpeedScale	TireUpgrade	TIRE_UPGRADE_FRONT_EXTREME	MaxLoad	0x744	rename		
+UG1	Tires	TOP_TIRES	SteeringAmplifier	TireUpgrade	TIRE_UPGRADE_FRONT_EXTREME	ForceScale	0x748	rename		
+UG1	Tires	TOP_TIRES	DynamicGripScale	TireUpgrade	TIRE_UPGRADE_FRONT_EXTREME	StaticFrictionCoefficient	0x74C	rename		
+UG1	Tires	TOP_TIRES	SteeringResponse	TireUpgrade	TIRE_UPGRADE_FRONT_EXTREME	DynamicFrictionCoefficient	0x750	rename		
+UG1	Tires	TOP_TIRES	DriftYawControl	TireUpgrade	TIRE_UPGRADE_REAR_EXTREME	MaxSlipAngle	0x760	rename		
+UG1	Tires	TOP_TIRES	DriftCounterSteerBuildUp	TireUpgrade	TIRE_UPGRADE_REAR_EXTREME	MaxLoad	0x764	rename		
+UG1	Tires	TOP_TIRES	DriftCounterSteerReduction	TireUpgrade	TIRE_UPGRADE_REAR_EXTREME	ForceScale	0x768	rename		
+UG1	Tires	TOP_TIRES	PowerSlideBreakThru1	TireUpgrade	TIRE_UPGRADE_REAR_EXTREME	StaticFrictionCoefficient	0x76C	rename		
+UG1	Tires	TOP_TIRES	PowerSlideBreakThru2	TireUpgrade	TIRE_UPGRADE_REAR_EXTREME	DynamicFrictionCoefficient	0x770	rename		
+UG1	Suspension	BASE_SUSPENSION	ShockStiffnessFront	Suspension	SUSPENSION_FRONT	Progression	0x280	rename		
+UG1	Suspension	BASE_SUSPENSION	ShockExtStiffnessFront	Suspension	SUSPENSION_FRONT	Stiffness	0x284	rename		
+UG1	Suspension	BASE_SUSPENSION	SpringProgressionFront	Suspension	SUSPENSION_FRONT	Damping1	0x288	rename		
+UG1	Suspension	BASE_SUSPENSION	ShockValvingFront	Suspension	SUSPENSION_FRONT	Damping2	0x28C	rename		
+UG1	Suspension	BASE_SUSPENSION	SwayBarFront	Suspension	SUSPENSION_FRONT	SwayBarStiffness	0x290	rename		
+UG1	Suspension	BASE_SUSPENSION	TrackWidthFront	Suspension	SUSPENSION_FRONT	BumpStop1	0x294	rename		
+UG1	Suspension	BASE_SUSPENSION	CounterBiasFront	Suspension	SUSPENSION_FRONT	BumpStop2	0x298	rename		
+UG1	Suspension	BASE_SUSPENSION	ShockDigressionFront	Suspension	SUSPENSION_FRONT	MaxRenderingCompression	0x29C	rename		
+UG1	Suspension	BASE_SUSPENSION	ShockStiffnessRear	Suspension	SUSPENSION_REAR	Progression	0x2A0	rename		
+UG1	Suspension	BASE_SUSPENSION	ShockExtStiffnessRear	Suspension	SUSPENSION_REAR	Stiffness	0x2A4	rename		
+UG1	Suspension	BASE_SUSPENSION	SpringProgressionRear	Suspension	SUSPENSION_REAR	Damping1	0x2A8	rename		
+UG1	Suspension	BASE_SUSPENSION	ShockValvingRear	Suspension	SUSPENSION_REAR	Damping2	0x2AC	rename		
+UG1	Suspension	BASE_SUSPENSION	SwayBarRear	Suspension	SUSPENSION_REAR	SwayBarStiffness	0x2B0	rename		
+UG1	Suspension	BASE_SUSPENSION	TrackWidthRear	Suspension	SUSPENSION_REAR	BumpStop1	0x2B4	rename		
+UG1	Suspension	BASE_SUSPENSION	CounterBiasRear	Suspension	SUSPENSION_REAR	BumpStop2	0x2B8	rename		
+UG1	Suspension	BASE_SUSPENSION	ShockDigressionRear	Suspension	SUSPENSION_REAR	MaxRenderingCompression	0x2BC	rename		
+UG1	Suspension	BASE_SUSPENSION	HandlingBuffer					drop	not saved by old code	
+UG1	Suspension	BASE_SUSPENSION	SuspFrontHeightReduce					drop	not saved by old code	
+UG1	Suspension	BASE_SUSPENSION	SuspRearHeightReduce					drop	not saved by old code	
+UG1	Suspension	STREET_SUSPENSION	ShockStiffnessFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_STREET	Progression	0x840	rename		
+UG1	Suspension	STREET_SUSPENSION	ShockExtStiffnessFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_STREET	Stiffness	0x844	rename		
+UG1	Suspension	STREET_SUSPENSION	SpringProgressionFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_STREET	Damping1	0x848	rename		
+UG1	Suspension	STREET_SUSPENSION	ShockValvingFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_STREET	Damping2	0x84C	rename		
+UG1	Suspension	STREET_SUSPENSION	SwayBarFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_STREET	SwayBarStiffness	0x850	rename		
+UG1	Suspension	STREET_SUSPENSION	TrackWidthFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_STREET	BumpStop1	0x854	rename		
+UG1	Suspension	STREET_SUSPENSION	CounterBiasFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_STREET	BumpStop2	0x858	rename		
+UG1	Suspension	STREET_SUSPENSION	ShockDigressionFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_STREET	MaxRenderingCompression	0x85C	rename		
+UG1	Suspension	STREET_SUSPENSION	ShockStiffnessRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_STREET	Progression	0x860	rename		
+UG1	Suspension	STREET_SUSPENSION	ShockExtStiffnessRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_STREET	Stiffness	0x864	rename		
+UG1	Suspension	STREET_SUSPENSION	SpringProgressionRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_STREET	Damping1	0x868	rename		
+UG1	Suspension	STREET_SUSPENSION	ShockValvingRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_STREET	Damping2	0x86C	rename		
+UG1	Suspension	STREET_SUSPENSION	SwayBarRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_STREET	SwayBarStiffness	0x870	rename		
+UG1	Suspension	STREET_SUSPENSION	TrackWidthRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_STREET	BumpStop1	0x874	rename		
+UG1	Suspension	STREET_SUSPENSION	CounterBiasRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_STREET	BumpStop2	0x878	rename		
+UG1	Suspension	STREET_SUSPENSION	ShockDigressionRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_STREET	MaxRenderingCompression	0x87C	rename		
+UG1	Suspension	STREET_SUSPENSION	HandlingBuffer	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING_STREET	COGLowering	0x880	rename		
+UG1	Suspension	STREET_SUSPENSION	SuspFrontHeightReduce	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING_STREET	FrontLowering	0x884	rename		
+UG1	Suspension	STREET_SUSPENSION	SuspRearHeightReduce	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING_STREET	RearLowering	0x888	rename		
+UG1	Suspension	PRO_SUSPENSION	ShockStiffnessFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_PRO	Progression	0x890	rename		
+UG1	Suspension	PRO_SUSPENSION	ShockExtStiffnessFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_PRO	Stiffness	0x894	rename		
+UG1	Suspension	PRO_SUSPENSION	SpringProgressionFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_PRO	Damping1	0x898	rename		
+UG1	Suspension	PRO_SUSPENSION	ShockValvingFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_PRO	Damping2	0x89C	rename		
+UG1	Suspension	PRO_SUSPENSION	SwayBarFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_PRO	SwayBarStiffness	0x8A0	rename		
+UG1	Suspension	PRO_SUSPENSION	TrackWidthFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_PRO	BumpStop1	0x8A4	rename		
+UG1	Suspension	PRO_SUSPENSION	CounterBiasFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_PRO	BumpStop2	0x8A8	rename		
+UG1	Suspension	PRO_SUSPENSION	ShockDigressionFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_PRO	MaxRenderingCompression	0x8AC	rename		
+UG1	Suspension	PRO_SUSPENSION	ShockStiffnessRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_PRO	Progression	0x8B0	rename		
+UG1	Suspension	PRO_SUSPENSION	ShockExtStiffnessRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_PRO	Stiffness	0x8B4	rename		
+UG1	Suspension	PRO_SUSPENSION	SpringProgressionRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_PRO	Damping1	0x8B8	rename		
+UG1	Suspension	PRO_SUSPENSION	ShockValvingRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_PRO	Damping2	0x8BC	rename		
+UG1	Suspension	PRO_SUSPENSION	SwayBarRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_PRO	SwayBarStiffness	0x8C0	rename		
+UG1	Suspension	PRO_SUSPENSION	TrackWidthRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_PRO	BumpStop1	0x8C4	rename		
+UG1	Suspension	PRO_SUSPENSION	CounterBiasRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_PRO	BumpStop2	0x8C8	rename		
+UG1	Suspension	PRO_SUSPENSION	ShockDigressionRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_PRO	MaxRenderingCompression	0x8CC	rename		
+UG1	Suspension	PRO_SUSPENSION	HandlingBuffer	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING_PRO	COGLowering	0x8D0	rename		
+UG1	Suspension	PRO_SUSPENSION	SuspFrontHeightReduce	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING_PRO	FrontLowering	0x8D4	rename		
+UG1	Suspension	PRO_SUSPENSION	SuspRearHeightReduce	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING_PRO	RearLowering	0x8D8	rename		
+UG1	Suspension	TOP_SUSPENSION	ShockStiffnessFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_EXTREME	Progression	0x8E0	rename		
+UG1	Suspension	TOP_SUSPENSION	ShockExtStiffnessFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_EXTREME	Stiffness	0x8E4	rename		
+UG1	Suspension	TOP_SUSPENSION	SpringProgressionFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_EXTREME	Damping1	0x8E8	rename		
+UG1	Suspension	TOP_SUSPENSION	ShockValvingFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_EXTREME	Damping2	0x8EC	rename		
+UG1	Suspension	TOP_SUSPENSION	SwayBarFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_EXTREME	SwayBarStiffness	0x8F0	rename		
+UG1	Suspension	TOP_SUSPENSION	TrackWidthFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_EXTREME	BumpStop1	0x8F4	rename		
+UG1	Suspension	TOP_SUSPENSION	CounterBiasFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_EXTREME	BumpStop2	0x8F8	rename		
+UG1	Suspension	TOP_SUSPENSION	ShockDigressionFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT_EXTREME	MaxRenderingCompression	0x8FC	rename		
+UG1	Suspension	TOP_SUSPENSION	ShockStiffnessRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_EXTREME	Progression	0x900	rename		
+UG1	Suspension	TOP_SUSPENSION	ShockExtStiffnessRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_EXTREME	Stiffness	0x904	rename		
+UG1	Suspension	TOP_SUSPENSION	SpringProgressionRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_EXTREME	Damping1	0x908	rename		
+UG1	Suspension	TOP_SUSPENSION	ShockValvingRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_EXTREME	Damping2	0x90C	rename		
+UG1	Suspension	TOP_SUSPENSION	SwayBarRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_EXTREME	SwayBarStiffness	0x910	rename		
+UG1	Suspension	TOP_SUSPENSION	TrackWidthRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_EXTREME	BumpStop1	0x914	rename		
+UG1	Suspension	TOP_SUSPENSION	CounterBiasRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_EXTREME	BumpStop2	0x918	rename		
+UG1	Suspension	TOP_SUSPENSION	ShockDigressionRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR_EXTREME	MaxRenderingCompression	0x91C	rename		
+UG1	Suspension	TOP_SUSPENSION	HandlingBuffer	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING_EXTREME	COGLowering	0x920	rename		
+UG1	Suspension	TOP_SUSPENSION	SuspFrontHeightReduce	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING_EXTREME	FrontLowering	0x924	rename		
+UG1	Suspension	TOP_SUSPENSION	SuspRearHeightReduce	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING_EXTREME	RearLowering	0x928	rename		
+UG1	Transmission	BASE_TRANSMISSION	ClutchSlip	Transmission	TRANSMISSION	ShiftUpPoint	0x2C0	rename		
+UG1	Transmission	BASE_TRANSMISSION	OptimalShift	Transmission	TRANSMISSION	ShiftDownRPM	0x2C4	rename		
+UG1	Transmission	BASE_TRANSMISSION	FinalDriveRatio	Transmission	TRANSMISSION	FinalDrive1	0x2C8	rename		
+UG1	Transmission	BASE_TRANSMISSION	FinalDriveRatio2	Transmission	TRANSMISSION	FinalDrive2	0x2CC	rename		
+UG1	Transmission	BASE_TRANSMISSION	TorqueSplit	Transmission	TRANSMISSION	TorqueSplit	0x2D0	rename		
+UG1	Transmission	BASE_TRANSMISSION	BurnoutStrength	Transmission	TRANSMISSION	ClutchStiffness	0x2D4	rename		
+UG1	Transmission	BASE_TRANSMISSION	NumberOfGears	Transmission	TRANSMISSION	NumGears	0x2D8	rename		
+UG1	Transmission	BASE_TRANSMISSION	GearEfficiency	Transmission	TRANSMISSION	ShiftSpeed	0x2DC	rename		
+UG1	Transmission	BASE_TRANSMISSION	GearRatioR	Transmission	TRANSMISSION	GearRatioR	0x2E0	rename		
+UG1	Transmission	BASE_TRANSMISSION	GearRatioN	Transmission	TRANSMISSION	GearRatioN	0x2E4	rename		
+UG1	Transmission	BASE_TRANSMISSION	GearRatio1	Transmission	TRANSMISSION	GearRatio1	0x2E8	rename		
+UG1	Transmission	BASE_TRANSMISSION	GearRatio2	Transmission	TRANSMISSION	GearRatio2	0x2EC	rename		
+UG1	Transmission	BASE_TRANSMISSION	GearRatio3	Transmission	TRANSMISSION	GearRatio3	0x2F0	rename		
+UG1	Transmission	BASE_TRANSMISSION	GearRatio4	Transmission	TRANSMISSION	GearRatio4	0x2F4	rename		
+UG1	Transmission	BASE_TRANSMISSION	GearRatio5	Transmission	TRANSMISSION	GearRatio5	0x2F8	rename		
+UG1	Transmission	BASE_TRANSMISSION	GearRatio6	Transmission	TRANSMISSION	GearRatio6	0x2FC	rename		
+UG1	Transmission	STREET_TRANSMISSION	ClutchSlip	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	ShiftUpPoint	0x3F0	rename		
+UG1	Transmission	STREET_TRANSMISSION	OptimalShift	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	ShiftDownRPM	0x3F4	rename		
+UG1	Transmission	STREET_TRANSMISSION	FinalDriveRatio	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	FinalDrive1	0x3F8	rename		
+UG1	Transmission	STREET_TRANSMISSION	FinalDriveRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	FinalDrive2	0x3FC	rename		
+UG1	Transmission	STREET_TRANSMISSION	TorqueSplit	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	TorqueSplit	0x400	rename		
+UG1	Transmission	STREET_TRANSMISSION	BurnoutStrength	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	ClutchStiffness	0x404	rename		
+UG1	Transmission	STREET_TRANSMISSION	NumberOfGears	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	NumGears	0x408	rename		
+UG1	Transmission	STREET_TRANSMISSION	GearEfficiency	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	ShiftSpeed	0x40C	rename		
+UG1	Transmission	STREET_TRANSMISSION	GearRatioR	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatioR	0x410	rename		
+UG1	Transmission	STREET_TRANSMISSION	GearRatioN	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatioN	0x414	rename		
+UG1	Transmission	STREET_TRANSMISSION	GearRatio1	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio1	0x418	rename		
+UG1	Transmission	STREET_TRANSMISSION	GearRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio2	0x41C	rename		
+UG1	Transmission	STREET_TRANSMISSION	GearRatio3	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio3	0x420	rename		
+UG1	Transmission	STREET_TRANSMISSION	GearRatio4	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio4	0x424	rename		
+UG1	Transmission	STREET_TRANSMISSION	GearRatio5	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio5	0x428	rename		
+UG1	Transmission	STREET_TRANSMISSION	GearRatio6	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio6	0x42C	rename		
+UG1	Transmission	PRO_TRANSMISSION	ClutchSlip	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	ShiftUpPoint	0x430	rename		
+UG1	Transmission	PRO_TRANSMISSION	OptimalShift	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	ShiftDownRPM	0x434	rename		
+UG1	Transmission	PRO_TRANSMISSION	FinalDriveRatio	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	FinalDrive1	0x438	rename		
+UG1	Transmission	PRO_TRANSMISSION	FinalDriveRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	FinalDrive2	0x43C	rename		
+UG1	Transmission	PRO_TRANSMISSION	TorqueSplit	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	TorqueSplit	0x440	rename		
+UG1	Transmission	PRO_TRANSMISSION	BurnoutStrength	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	ClutchStiffness	0x444	rename		
+UG1	Transmission	PRO_TRANSMISSION	NumberOfGears	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	NumGears	0x448	rename		
+UG1	Transmission	PRO_TRANSMISSION	GearEfficiency	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	ShiftSpeed	0x44C	rename		
+UG1	Transmission	PRO_TRANSMISSION	GearRatioR	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatioR	0x450	rename		
+UG1	Transmission	PRO_TRANSMISSION	GearRatioN	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatioN	0x454	rename		
+UG1	Transmission	PRO_TRANSMISSION	GearRatio1	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio1	0x458	rename		
+UG1	Transmission	PRO_TRANSMISSION	GearRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio2	0x45C	rename		
+UG1	Transmission	PRO_TRANSMISSION	GearRatio3	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio3	0x460	rename		
+UG1	Transmission	PRO_TRANSMISSION	GearRatio4	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio4	0x464	rename		
+UG1	Transmission	PRO_TRANSMISSION	GearRatio5	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio5	0x468	rename		
+UG1	Transmission	PRO_TRANSMISSION	GearRatio6	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio6	0x46C	rename		
+UG1	Transmission	TOP_TRANSMISSION	ClutchSlip	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	ShiftUpPoint	0x470	rename		
+UG1	Transmission	TOP_TRANSMISSION	OptimalShift	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	ShiftDownRPM	0x474	rename		
+UG1	Transmission	TOP_TRANSMISSION	FinalDriveRatio	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	FinalDrive1	0x478	rename		
+UG1	Transmission	TOP_TRANSMISSION	FinalDriveRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	FinalDrive2	0x47C	rename		
+UG1	Transmission	TOP_TRANSMISSION	TorqueSplit	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	TorqueSplit	0x480	rename		
+UG1	Transmission	TOP_TRANSMISSION	BurnoutStrength	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	ClutchStiffness	0x484	rename		
+UG1	Transmission	TOP_TRANSMISSION	NumberOfGears	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	NumGears	0x488	rename		
+UG1	Transmission	TOP_TRANSMISSION	GearEfficiency	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	ShiftSpeed	0x48C	rename		
+UG1	Transmission	TOP_TRANSMISSION	GearRatioR	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatioR	0x490	rename		
+UG1	Transmission	TOP_TRANSMISSION	GearRatioN	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatioN	0x494	rename		
+UG1	Transmission	TOP_TRANSMISSION	GearRatio1	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio1	0x498	rename		
+UG1	Transmission	TOP_TRANSMISSION	GearRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio2	0x49C	rename		
+UG1	Transmission	TOP_TRANSMISSION	GearRatio3	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio3	0x4A0	rename		
+UG1	Transmission	TOP_TRANSMISSION	GearRatio4	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio4	0x4A4	rename		
+UG1	Transmission	TOP_TRANSMISSION	GearRatio5	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio5	0x4A8	rename		
+UG1	Transmission	TOP_TRANSMISSION	GearRatio6	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio6	0x4AC	rename		
+UG1	RPM	BASE_RPM	IdleRPMAdd	Engine	ENGINE	IdleRPM	0x300	rename		
+UG1	RPM	BASE_RPM	RedLineRPMAdd	Engine	ENGINE	RedLineRPM	0x304	rename		
+UG1	RPM	BASE_RPM	MaxRPMAdd	Engine	ENGINE	MaxRPM	0x308	rename		
+UG1	RPM	STREET_RPM	IdleRPMAdd	ECUUpgrade	ECU_UPGRADE_STREET	IdleRPMAdjust	0x570	rename		
+UG1	RPM	STREET_RPM	RedLineRPMAdd	ECUUpgrade	ECU_UPGRADE_STREET	RedLineRPMAdjust	0x574	rename		
+UG1	RPM	STREET_RPM	MaxRPMAdd	ECUUpgrade	ECU_UPGRADE_STREET	MaxRPMAdjust	0x578	rename		
+UG1	RPM	PRO_RPM	IdleRPMAdd	ECUUpgrade	ECU_UPGRADE_PRO	IdleRPMAdjust	0x5B0	rename		
+UG1	RPM	PRO_RPM	RedLineRPMAdd	ECUUpgrade	ECU_UPGRADE_PRO	RedLineRPMAdjust	0x5B4	rename		
+UG1	RPM	PRO_RPM	MaxRPMAdd	ECUUpgrade	ECU_UPGRADE_PRO	MaxRPMAdjust	0x5B8	rename		
+UG1	RPM	TOP_RPM	IdleRPMAdd	ECUUpgrade	ECU_UPGRADE_EXTREME	IdleRPMAdjust	0x5F0	rename		
+UG1	RPM	TOP_RPM	RedLineRPMAdd	ECUUpgrade	ECU_UPGRADE_EXTREME	RedLineRPMAdjust	0x5F4	rename		
+UG1	RPM	TOP_RPM	MaxRPMAdd	ECUUpgrade	ECU_UPGRADE_EXTREME	MaxRPMAdjust	0x5F8	rename		
+UG1	ECU	STREET_ECU	ECUTorque1	ECUUpgrade	ECU_UPGRADE_STREET	TorqueCurveAdjust1	0x580	rename		
+UG1	ECU	STREET_ECU	ECUTorque2	ECUUpgrade	ECU_UPGRADE_STREET	TorqueCurveAdjust2	0x584	rename		
+UG1	ECU	STREET_ECU	ECUTorque3	ECUUpgrade	ECU_UPGRADE_STREET	TorqueCurveAdjust3	0x588	rename		
+UG1	ECU	STREET_ECU	ECUTorque4	ECUUpgrade	ECU_UPGRADE_STREET	TorqueCurveAdjust4	0x58C	rename		
+UG1	ECU	STREET_ECU	ECUTorque5	ECUUpgrade	ECU_UPGRADE_STREET	TorqueCurveAdjust5	0x590	rename		
+UG1	ECU	STREET_ECU	ECUTorque6	ECUUpgrade	ECU_UPGRADE_STREET	TorqueCurveAdjust6	0x594	rename		
+UG1	ECU	STREET_ECU	ECUTorque7	ECUUpgrade	ECU_UPGRADE_STREET	TorqueCurveAdjust7	0x598	rename		
+UG1	ECU	STREET_ECU	ECUTorque8	ECUUpgrade	ECU_UPGRADE_STREET	TorqueCurveAdjust8	0x59C	rename		
+UG1	ECU	STREET_ECU	ECUTorque9	ECUUpgrade	ECU_UPGRADE_STREET	TorqueCurveAdjust9	0x5A0	rename		
+UG1	ECU	STREET_ECU	ECUBraking1	ECUUpgrade	ECU_UPGRADE_STREET	EngineBrakingAdjust1	0x5A4	rename		
+UG1	ECU	STREET_ECU	ECUBraking2	ECUUpgrade	ECU_UPGRADE_STREET	EngineBrakingAdjust2	0x5A8	rename		
+UG1	ECU	STREET_ECU	ECUBraking3	ECUUpgrade	ECU_UPGRADE_STREET	EngineBrakingAdjust3	0x5AC	rename		
+UG1	ECU	PRO_ECU	ECUTorque1	ECUUpgrade	ECU_UPGRADE_PRO	TorqueCurveAdjust1	0x5C0	rename		
+UG1	ECU	PRO_ECU	ECUTorque2	ECUUpgrade	ECU_UPGRADE_PRO	TorqueCurveAdjust2	0x5C4	rename		
+UG1	ECU	PRO_ECU	ECUTorque3	ECUUpgrade	ECU_UPGRADE_PRO	TorqueCurveAdjust3	0x5C8	rename		
+UG1	ECU	PRO_ECU	ECUTorque4	ECUUpgrade	ECU_UPGRADE_PRO	TorqueCurveAdjust4	0x5CC	rename		
+UG1	ECU	PRO_ECU	ECUTorque5	ECUUpgrade	ECU_UPGRADE_PRO	TorqueCurveAdjust5	0x5D0	rename		
+UG1	ECU	PRO_ECU	ECUTorque6	ECUUpgrade	ECU_UPGRADE_PRO	TorqueCurveAdjust6	0x5D4	rename		
+UG1	ECU	PRO_ECU	ECUTorque7	ECUUpgrade	ECU_UPGRADE_PRO	TorqueCurveAdjust7	0x5D8	rename		
+UG1	ECU	PRO_ECU	ECUTorque8	ECUUpgrade	ECU_UPGRADE_PRO	TorqueCurveAdjust8	0x5DC	rename		
+UG1	ECU	PRO_ECU	ECUTorque9	ECUUpgrade	ECU_UPGRADE_PRO	TorqueCurveAdjust9	0x5E0	rename		
+UG1	ECU	PRO_ECU	ECUBraking1	ECUUpgrade	ECU_UPGRADE_PRO	EngineBrakingAdjust1	0x5E4	rename		
+UG1	ECU	PRO_ECU	ECUBraking2	ECUUpgrade	ECU_UPGRADE_PRO	EngineBrakingAdjust2	0x5E8	rename		
+UG1	ECU	PRO_ECU	ECUBraking3	ECUUpgrade	ECU_UPGRADE_PRO	EngineBrakingAdjust3	0x5EC	rename		
+UG1	ECU	TOP_ECU	ECUTorque1	ECUUpgrade	ECU_UPGRADE_EXTREME	TorqueCurveAdjust1	0x600	rename		
+UG1	ECU	TOP_ECU	ECUTorque2	ECUUpgrade	ECU_UPGRADE_EXTREME	TorqueCurveAdjust2	0x604	rename		
+UG1	ECU	TOP_ECU	ECUTorque3	ECUUpgrade	ECU_UPGRADE_EXTREME	TorqueCurveAdjust3	0x608	rename		
+UG1	ECU	TOP_ECU	ECUTorque4	ECUUpgrade	ECU_UPGRADE_EXTREME	TorqueCurveAdjust4	0x60C	rename		
+UG1	ECU	TOP_ECU	ECUTorque5	ECUUpgrade	ECU_UPGRADE_EXTREME	TorqueCurveAdjust5	0x610	rename		
+UG1	ECU	TOP_ECU	ECUTorque6	ECUUpgrade	ECU_UPGRADE_EXTREME	TorqueCurveAdjust6	0x614	rename		
+UG1	ECU	TOP_ECU	ECUTorque7	ECUUpgrade	ECU_UPGRADE_EXTREME	TorqueCurveAdjust7	0x618	rename		
+UG1	ECU	TOP_ECU	ECUTorque8	ECUUpgrade	ECU_UPGRADE_EXTREME	TorqueCurveAdjust8	0x61C	rename		
+UG1	ECU	TOP_ECU	ECUTorque9	ECUUpgrade	ECU_UPGRADE_EXTREME	TorqueCurveAdjust9	0x620	rename		
+UG1	ECU	TOP_ECU	ECUBraking1	ECUUpgrade	ECU_UPGRADE_EXTREME	EngineBrakingAdjust1	0x624	rename		
+UG1	ECU	TOP_ECU	ECUBraking2	ECUUpgrade	ECU_UPGRADE_EXTREME	EngineBrakingAdjust2	0x628	rename		
+UG1	ECU	TOP_ECU	ECUBraking3	ECUUpgrade	ECU_UPGRADE_EXTREME	EngineBrakingAdjust3	0x62C	rename		
+UG1	Engine	BASE_ENGINE	SpeedRefreshRate	Engine	ENGINE	MomentOfInertia	0x30C	rename		
+UG1	Engine	BASE_ENGINE	EngineTorque1	Engine	ENGINE	TorqueCurve1	0x310	rename		
+UG1	Engine	BASE_ENGINE	EngineTorque2	Engine	ENGINE	TorqueCurve2	0x314	rename		
+UG1	Engine	BASE_ENGINE	EngineTorque3	Engine	ENGINE	TorqueCurve3	0x318	rename		
+UG1	Engine	BASE_ENGINE	EngineTorque4	Engine	ENGINE	TorqueCurve4	0x31C	rename		
+UG1	Engine	BASE_ENGINE	EngineTorque5	Engine	ENGINE	TorqueCurve5	0x320	rename		
+UG1	Engine	BASE_ENGINE	EngineTorque6	Engine	ENGINE	TorqueCurve6	0x324	rename		
+UG1	Engine	BASE_ENGINE	EngineTorque7	Engine	ENGINE	TorqueCurve7	0x328	rename		
+UG1	Engine	BASE_ENGINE	EngineTorque8	Engine	ENGINE	TorqueCurve8	0x32C	rename		
+UG1	Engine	BASE_ENGINE	EngineTorque9	Engine	ENGINE	TorqueCurve9	0x330	rename		
+UG1	Engine	BASE_ENGINE	EngineBraking1	Engine	ENGINE	TurboTorqueCurve1	0x334	rename		
+UG1	Engine	BASE_ENGINE	EngineBraking2	Engine	ENGINE	TurboTorqueCurve2	0x338	rename		
+UG1	Engine	BASE_ENGINE	EngineBraking3	Engine	ENGINE	TurboTorqueCurve3	0x33C	rename		
+UG1	Engine	STREET_ENGINE	SpeedRefreshRate	EngineUpgrade	ENGINE_UPGRADE_STREET	MomentOfInertiaAdjust	0x4BC	rename, see note	old code also wrote copies at 0x57C (x 1); those offsets are now their own fields	ECUUpgrade|ECU_UPGRADE_STREET|MomentOfInertiaAdjust|*1/1
+UG1	Engine	STREET_ENGINE	EngineTorque1	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust1	0x4C0	rename		
+UG1	Engine	STREET_ENGINE	EngineTorque2	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust2	0x4C4	rename		
+UG1	Engine	STREET_ENGINE	EngineTorque3	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust3	0x4C8	rename		
+UG1	Engine	STREET_ENGINE	EngineTorque4	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust4	0x4CC	rename		
+UG1	Engine	STREET_ENGINE	EngineTorque5	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust5	0x4D0	rename		
+UG1	Engine	STREET_ENGINE	EngineTorque6	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust6	0x4D4	rename		
+UG1	Engine	STREET_ENGINE	EngineTorque7	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust7	0x4D8	rename		
+UG1	Engine	STREET_ENGINE	EngineTorque8	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust8	0x4DC	rename		
+UG1	Engine	STREET_ENGINE	EngineTorque9	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust9	0x4E0	rename		
+UG1	Engine	STREET_ENGINE	EngineBraking1	EngineUpgrade	ENGINE_UPGRADE_STREET	EngineBrakingAdjust1	0x4E4	rename		
+UG1	Engine	STREET_ENGINE	EngineBraking2	EngineUpgrade	ENGINE_UPGRADE_STREET	EngineBrakingAdjust2	0x4E8	rename		
+UG1	Engine	STREET_ENGINE	EngineBraking3	EngineUpgrade	ENGINE_UPGRADE_STREET	EngineBrakingAdjust3	0x4EC	rename		
+UG1	Engine	PRO_ENGINE	SpeedRefreshRate	EngineUpgrade	ENGINE_UPGRADE_PRO	MomentOfInertiaAdjust	0x4FC	rename, see note	old code also wrote copies at 0x5BC (x 1); those offsets are now their own fields	ECUUpgrade|ECU_UPGRADE_PRO|MomentOfInertiaAdjust|*1/1
+UG1	Engine	PRO_ENGINE	EngineTorque1	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust1	0x500	rename		
+UG1	Engine	PRO_ENGINE	EngineTorque2	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust2	0x504	rename		
+UG1	Engine	PRO_ENGINE	EngineTorque3	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust3	0x508	rename		
+UG1	Engine	PRO_ENGINE	EngineTorque4	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust4	0x50C	rename		
+UG1	Engine	PRO_ENGINE	EngineTorque5	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust5	0x510	rename		
+UG1	Engine	PRO_ENGINE	EngineTorque6	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust6	0x514	rename		
+UG1	Engine	PRO_ENGINE	EngineTorque7	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust7	0x518	rename		
+UG1	Engine	PRO_ENGINE	EngineTorque8	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust8	0x51C	rename		
+UG1	Engine	PRO_ENGINE	EngineTorque9	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust9	0x520	rename		
+UG1	Engine	PRO_ENGINE	EngineBraking1	EngineUpgrade	ENGINE_UPGRADE_PRO	EngineBrakingAdjust1	0x524	rename		
+UG1	Engine	PRO_ENGINE	EngineBraking2	EngineUpgrade	ENGINE_UPGRADE_PRO	EngineBrakingAdjust2	0x528	rename		
+UG1	Engine	PRO_ENGINE	EngineBraking3	EngineUpgrade	ENGINE_UPGRADE_PRO	EngineBrakingAdjust3	0x52C	rename		
+UG1	Engine	TOP_ENGINE	SpeedRefreshRate	EngineUpgrade	ENGINE_UPGRADE_EXTREME	MomentOfInertiaAdjust	0x53C	rename, see note	old code also wrote copies at 0x5FC (x 1); those offsets are now their own fields	ECUUpgrade|ECU_UPGRADE_EXTREME|MomentOfInertiaAdjust|*1/1
+UG1	Engine	TOP_ENGINE	EngineTorque1	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust1	0x540	rename		
+UG1	Engine	TOP_ENGINE	EngineTorque2	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust2	0x544	rename		
+UG1	Engine	TOP_ENGINE	EngineTorque3	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust3	0x548	rename		
+UG1	Engine	TOP_ENGINE	EngineTorque4	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust4	0x54C	rename		
+UG1	Engine	TOP_ENGINE	EngineTorque5	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust5	0x550	rename		
+UG1	Engine	TOP_ENGINE	EngineTorque6	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust6	0x554	rename		
+UG1	Engine	TOP_ENGINE	EngineTorque7	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust7	0x558	rename		
+UG1	Engine	TOP_ENGINE	EngineTorque8	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust8	0x55C	rename		
+UG1	Engine	TOP_ENGINE	EngineTorque9	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust9	0x560	rename		
+UG1	Engine	TOP_ENGINE	EngineBraking1	EngineUpgrade	ENGINE_UPGRADE_EXTREME	EngineBrakingAdjust1	0x564	rename		
+UG1	Engine	TOP_ENGINE	EngineBraking2	EngineUpgrade	ENGINE_UPGRADE_EXTREME	EngineBrakingAdjust2	0x568	rename		
+UG1	Engine	TOP_ENGINE	EngineBraking3	EngineUpgrade	ENGINE_UPGRADE_EXTREME	EngineBrakingAdjust3	0x56C	rename		
+UG1	Turbo	BASE_TURBO	TurboTorque1	Engine	ENGINE	TurboTorqueCurve4	0x340	rename		
+UG1	Turbo	BASE_TURBO	TurboTorque2	Engine	ENGINE	TurboTorqueCurve5	0x344	rename		
+UG1	Turbo	BASE_TURBO	TurboTorque3	Engine	ENGINE	TurboTorqueCurve6	0x348	rename		
+UG1	Turbo	BASE_TURBO	TurboTorque4	Engine	ENGINE	TurboTorqueCurve7	0x34C	rename		
+UG1	Turbo	BASE_TURBO	TurboTorque5	Engine	ENGINE	TurboTorqueCurve8	0x350	rename		
+UG1	Turbo	BASE_TURBO	TurboTorque6	Engine	ENGINE	TurboTorqueCurve9	0x354	rename		
+UG1	Turbo	BASE_TURBO	TurboTorque7	Engine	ENGINE	EngineBraking1	0x358	rename		
+UG1	Turbo	BASE_TURBO	TurboTorque8	Engine	ENGINE	EngineBraking2	0x35C	rename		
+UG1	Turbo	BASE_TURBO	TurboTorque9	Engine	ENGINE	EngineBraking3	0x360	rename		
+UG1	Turbo	STREET_TURBO	TurboTorque1	TurboUpgrade	TURBO_UPGRADE_STREET	TorqueAdditive1	0x630	rename		
+UG1	Turbo	STREET_TURBO	TurboTorque2	TurboUpgrade	TURBO_UPGRADE_STREET	TorqueAdditive2	0x634	rename		
+UG1	Turbo	STREET_TURBO	TurboTorque3	TurboUpgrade	TURBO_UPGRADE_STREET	TorqueAdditive3	0x638	rename		
+UG1	Turbo	STREET_TURBO	TurboTorque4	TurboUpgrade	TURBO_UPGRADE_STREET	TorqueAdditive4	0x63C	rename		
+UG1	Turbo	STREET_TURBO	TurboTorque5	TurboUpgrade	TURBO_UPGRADE_STREET	TorqueAdditive5	0x640	rename		
+UG1	Turbo	STREET_TURBO	TurboTorque6	TurboUpgrade	TURBO_UPGRADE_STREET	TorqueAdditive6	0x644	rename		
+UG1	Turbo	STREET_TURBO	TurboTorque7	TurboUpgrade	TURBO_UPGRADE_STREET	TorqueAdditive7	0x648	rename		
+UG1	Turbo	STREET_TURBO	TurboTorque8	TurboUpgrade	TURBO_UPGRADE_STREET	TorqueAdditive8	0x64C	rename		
+UG1	Turbo	STREET_TURBO	TurboTorque9	TurboUpgrade	TURBO_UPGRADE_STREET	TorqueAdditive9	0x650	rename		
+UG1	Turbo	PRO_TURBO	TurboTorque1	TurboUpgrade	TURBO_UPGRADE_PRO	TorqueAdditive1	0x660	rename		
+UG1	Turbo	PRO_TURBO	TurboTorque2	TurboUpgrade	TURBO_UPGRADE_PRO	TorqueAdditive2	0x664	rename		
+UG1	Turbo	PRO_TURBO	TurboTorque3	TurboUpgrade	TURBO_UPGRADE_PRO	TorqueAdditive3	0x668	rename		
+UG1	Turbo	PRO_TURBO	TurboTorque4	TurboUpgrade	TURBO_UPGRADE_PRO	TorqueAdditive4	0x66C	rename		
+UG1	Turbo	PRO_TURBO	TurboTorque5	TurboUpgrade	TURBO_UPGRADE_PRO	TorqueAdditive5	0x670	rename		
+UG1	Turbo	PRO_TURBO	TurboTorque6	TurboUpgrade	TURBO_UPGRADE_PRO	TorqueAdditive6	0x674	rename		
+UG1	Turbo	PRO_TURBO	TurboTorque7	TurboUpgrade	TURBO_UPGRADE_PRO	TorqueAdditive7	0x678	rename		
+UG1	Turbo	PRO_TURBO	TurboTorque8	TurboUpgrade	TURBO_UPGRADE_PRO	TorqueAdditive8	0x67C	rename		
+UG1	Turbo	PRO_TURBO	TurboTorque9	TurboUpgrade	TURBO_UPGRADE_PRO	TorqueAdditive9	0x680	rename		
+UG1	Turbo	TOP_TURBO	TurboTorque1	TurboUpgrade	TURBO_UPGRADE_EXTREME	TorqueAdditive1	0x690	rename		
+UG1	Turbo	TOP_TURBO	TurboTorque2	TurboUpgrade	TURBO_UPGRADE_EXTREME	TorqueAdditive2	0x694	rename		
+UG1	Turbo	TOP_TURBO	TurboTorque3	TurboUpgrade	TURBO_UPGRADE_EXTREME	TorqueAdditive3	0x698	rename		
+UG1	Turbo	TOP_TURBO	TurboTorque4	TurboUpgrade	TURBO_UPGRADE_EXTREME	TorqueAdditive4	0x69C	rename		
+UG1	Turbo	TOP_TURBO	TurboTorque5	TurboUpgrade	TURBO_UPGRADE_EXTREME	TorqueAdditive5	0x6A0	rename		
+UG1	Turbo	TOP_TURBO	TurboTorque6	TurboUpgrade	TURBO_UPGRADE_EXTREME	TorqueAdditive6	0x6A4	rename		
+UG1	Turbo	TOP_TURBO	TurboTorque7	TurboUpgrade	TURBO_UPGRADE_EXTREME	TorqueAdditive7	0x6A8	rename		
+UG1	Turbo	TOP_TURBO	TurboTorque8	TurboUpgrade	TURBO_UPGRADE_EXTREME	TorqueAdditive8	0x6AC	rename		
+UG1	Turbo	TOP_TURBO	TurboTorque9	TurboUpgrade	TURBO_UPGRADE_EXTREME	TorqueAdditive9	0x6B0	rename		
+UG1	Brakes	BASE_BRAKES	FrontDownForce	Aero	AERO	FrontDownforce	0x374	rename		
+UG1	Brakes	BASE_BRAKES	RearDownForce	Aero	AERO	RearDownforce	0x378	rename		
+UG1	Brakes	BASE_BRAKES	BumpJumpForce	Aero	AERO	AutoBalanceDownforce	0x37C	rename		
+UG1	Brakes	BASE_BRAKES	SteeringRatio	Brake	BRAKE	Steering	0x380	rename		
+UG1	Brakes	BASE_BRAKES	BrakeStrength	Brake	BRAKE	Brake	0x384	rename		
+UG1	Brakes	BASE_BRAKES	HandBrakeStrength	Brake	BRAKE	EBrake	0x388	rename		
+UG1	Brakes	BASE_BRAKES	BrakeBias	Brake	BRAKE	BrakeBias	0x38C	rename		
+UG1	Brakes	STREET_BRAKES	FrontDownForce	GroundEffectsUpgrade	GROUND_EFFECTS_UPGRADE_STREET	FrontDownforceAdjust	0x7E0	rename		
+UG1	Brakes	STREET_BRAKES	RearDownForce	GroundEffectsUpgrade	GROUND_EFFECTS_UPGRADE_STREET	RearDownforceAdjust	0x7E4	rename		
+UG1	Brakes	STREET_BRAKES	BumpJumpForce	GroundEffectsUpgrade	GROUND_EFFECTS_UPGRADE_STREET	AutoBalanceAdjust	0x7E8	rename		
+UG1	Brakes	STREET_BRAKES	SteeringRatio	BrakeUpgrade	BRAKE_UPGRADE_STREET	Steering	0x81C	rename		
+UG1	Brakes	STREET_BRAKES	BrakeStrength	BrakeUpgrade	BRAKE_UPGRADE_STREET	Brake	0x810	rename		
+UG1	Brakes	STREET_BRAKES	HandBrakeStrength	BrakeUpgrade	BRAKE_UPGRADE_STREET	EBrake	0x814	rename		
+UG1	Brakes	STREET_BRAKES	BrakeBias	BrakeUpgrade	BRAKE_UPGRADE_STREET	BrakeBias	0x818	rename		
+UG1	Brakes	PRO_BRAKES	FrontDownForce	GroundEffectsUpgrade	GROUND_EFFECTS_UPGRADE_PRO	FrontDownforceAdjust	0x7F0	rename		
+UG1	Brakes	PRO_BRAKES	RearDownForce	GroundEffectsUpgrade	GROUND_EFFECTS_UPGRADE_PRO	RearDownforceAdjust	0x7F4	rename		
+UG1	Brakes	PRO_BRAKES	BumpJumpForce	GroundEffectsUpgrade	GROUND_EFFECTS_UPGRADE_PRO	AutoBalanceAdjust	0x7F8	rename		
+UG1	Brakes	PRO_BRAKES	SteeringRatio	BrakeUpgrade	BRAKE_UPGRADE_PRO	Steering	0x82C	rename		
+UG1	Brakes	PRO_BRAKES	BrakeStrength	BrakeUpgrade	BRAKE_UPGRADE_PRO	Brake	0x820	rename		
+UG1	Brakes	PRO_BRAKES	HandBrakeStrength	BrakeUpgrade	BRAKE_UPGRADE_PRO	EBrake	0x824	rename		
+UG1	Brakes	PRO_BRAKES	BrakeBias	BrakeUpgrade	BRAKE_UPGRADE_PRO	BrakeBias	0x828	rename		
+UG1	Brakes	TOP_BRAKES	FrontDownForce	GroundEffectsUpgrade	GROUND_EFFECTS_UPGRADE_EXTREME	FrontDownforceAdjust	0x800	rename		
+UG1	Brakes	TOP_BRAKES	RearDownForce	GroundEffectsUpgrade	GROUND_EFFECTS_UPGRADE_EXTREME	RearDownforceAdjust	0x804	rename		
+UG1	Brakes	TOP_BRAKES	BumpJumpForce	GroundEffectsUpgrade	GROUND_EFFECTS_UPGRADE_EXTREME	AutoBalanceAdjust	0x808	rename		
+UG1	Brakes	TOP_BRAKES	SteeringRatio	BrakeUpgrade	BRAKE_UPGRADE_EXTREME	Steering	0x83C	rename		
+UG1	Brakes	TOP_BRAKES	BrakeStrength	BrakeUpgrade	BRAKE_UPGRADE_EXTREME	Brake	0x830	rename		
+UG1	Brakes	TOP_BRAKES	HandBrakeStrength	BrakeUpgrade	BRAKE_UPGRADE_EXTREME	EBrake	0x834	rename		
+UG1	Brakes	TOP_BRAKES	BrakeBias	BrakeUpgrade	BRAKE_UPGRADE_EXTREME	BrakeBias	0x838	rename		
+UG1	WeightReduction	STREET_WEIGHT_REDUCTION	WeightReductionMassMultiplier	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE_STREET	FractionOfBaseWeight	0x3C0	rename		
+UG1	WeightReduction	STREET_WEIGHT_REDUCTION	WeightReductionGripAddon	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE_STREET	ForwardCOGAdjustment	0x3C4	rename		
+UG1	WeightReduction	STREET_WEIGHT_REDUCTION	WeightReductionHandlingRating	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE_STREET	InertiaTensorZExtend	0x3C8	rename		
+UG1	WeightReduction	PRO_WEIGHT_REDUCTION	WeightReductionMassMultiplier	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE_PRO	FractionOfBaseWeight	0x3D0	rename		
+UG1	WeightReduction	PRO_WEIGHT_REDUCTION	WeightReductionGripAddon	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE_PRO	ForwardCOGAdjustment	0x3D4	rename		
+UG1	WeightReduction	PRO_WEIGHT_REDUCTION	WeightReductionHandlingRating	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE_PRO	InertiaTensorZExtend	0x3D8	rename		
+UG1	WeightReduction	TOP_WEIGHT_REDUCTION	WeightReductionMassMultiplier	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE_EXTREME	FractionOfBaseWeight	0x3E0	rename		
+UG1	WeightReduction	TOP_WEIGHT_REDUCTION	WeightReductionGripAddon	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE_EXTREME	ForwardCOGAdjustment	0x3E4	rename		
+UG1	WeightReduction	TOP_WEIGHT_REDUCTION	WeightReductionHandlingRating	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE_EXTREME	InertiaTensorZExtend	0x3E8	rename		
+UG1	NOS	STREET_NITROUS	NOSCapacity	NitrousUpgrade	NITROUS_UPGRADE_STREET	TotalNOS	0x780	rename		
+UG1	NOS	STREET_NITROUS	NOSUnknown	NitrousUpgrade	NITROUS_UPGRADE_STREET	NumBursts	0x784	rename		
+UG1	NOS	STREET_NITROUS	NOSTorqueBoost	NitrousUpgrade	NITROUS_UPGRADE_STREET	TorqueAdditive	0x78C	rename		
+UG1	NOS	PRO_NITROUS	NOSCapacity	NitrousUpgrade	NITROUS_UPGRADE_PRO	TotalNOS	0x790	rename		
+UG1	NOS	PRO_NITROUS	NOSUnknown	NitrousUpgrade	NITROUS_UPGRADE_PRO	NumBursts	0x794	rename		
+UG1	NOS	PRO_NITROUS	NOSTorqueBoost	NitrousUpgrade	NITROUS_UPGRADE_PRO	TorqueAdditive	0x79C	rename		
+UG1	NOS	TOP_NITROUS	NOSCapacity	NitrousUpgrade	NITROUS_UPGRADE_EXTREME	TotalNOS	0x7A0	rename		
+UG1	NOS	TOP_NITROUS	NOSUnknown	NitrousUpgrade	NITROUS_UPGRADE_EXTREME	NumBursts	0x7A4	rename		
+UG1	NOS	TOP_NITROUS	NOSTorqueBoost	NitrousUpgrade	NITROUS_UPGRADE_EXTREME	TorqueAdditive	0x7AC	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x00	EngineAudio	ENGINE_AUDIO_STOCK	Vol_TurboSpool	0x9C0	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x02	EngineAudio	ENGINE_AUDIO_STOCK	Vol_TurboBlowoff1	0x9C2	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x04	EngineAudio	ENGINE_AUDIO_STOCK	Vol_TurboBlowoff2	0x9C4	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x06	EngineAudio	ENGINE_AUDIO_STOCK	Vol_Nitrous	0x9C6	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x08	EngineAudio	ENGINE_AUDIO_STOCK	Vol_Shift	0x9C8	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x0A	EngineAudio	ENGINE_AUDIO_STOCK	Vol_EngineDecel	0x9CA	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x0C	EngineAudio	ENGINE_AUDIO_STOCK	Vol_EngineAccel	0x9CC	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x0E				0x9CE	drop	padding the game never reads	
+UG1	PartSpecs	BASE_PART_SPECS	Value0x10	EngineAudio	ENGINE_AUDIO_STOCK	TurboMaxCharge	0x9D0	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x14	EngineAudio	ENGINE_AUDIO_STOCK	Up_Disengage_Fall_RPM	0x9D4	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x16	EngineAudio	ENGINE_AUDIO_STOCK	Up_Disengage_Fall_T	0x9D6	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x18	EngineAudio	ENGINE_AUDIO_STOCK	Up_Engaging_Rise_RPM	0x9D8	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x1A	EngineAudio	ENGINE_AUDIO_STOCK	Up_Engaging_Rise_T	0x9DA	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x1C	EngineAudio	ENGINE_AUDIO_STOCK	Up_Engaging_Attack_T	0x9DC	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x1E				0x9DE	drop	padding the game never reads	
+UG1	PartSpecs	BASE_PART_SPECS	Value0x20	EngineAudio	ENGINE_AUDIO_STOCK	Up_Engaging_Attack_Vol	0x9E0	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x24	EngineAudio	ENGINE_AUDIO_STOCK	Up_Shift_Sound_Delay	0x9E4	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x28	EngineAudio	ENGINE_AUDIO_STOCK	Down_Disengage_Fall_RPM	0x9E8	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x2A	EngineAudio	ENGINE_AUDIO_STOCK	Down_Disengage_Fall_T	0x9EA	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x2C	EngineAudio	ENGINE_AUDIO_STOCK	Down_Engaging_Rise_RPM	0x9EC	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x2E	EngineAudio	ENGINE_AUDIO_STOCK	Down_Engaging_Rise_T	0x9EE	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x30	EngineAudio	ENGINE_AUDIO_STOCK	Down_Engaging_Fall_RPM	0x9F0	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x32	EngineAudio	ENGINE_AUDIO_STOCK	Down_Engaging_Fall_T	0x9F2	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x34	EngineAudio	ENGINE_AUDIO_STOCK	Down_Reattach_Scale	0x9F4	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x38	EngineAudio	ENGINE_AUDIO_STOCK	Down_Shift_Sound_Delay	0x9F8	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x3C	EngineAudio	ENGINE_AUDIO_STOCK	AI_Throttle	0x9FC	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x3E	EngineAudio	ENGINE_AUDIO_STOCK	Unknown3E	0x9FE	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x40	EngineAudio	ENGINE_AUDIO_STOCK	TurboChargeTime	0xA00	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x44	EngineAudio	ENGINE_AUDIO_STOCK	TurboRespoolDrop	0xA04	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x48	EngineAudio	ENGINE_AUDIO_STOCK	Vol_TurboEngineBoost	0xA08	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x4C	EngineAudio	ENGINE_AUDIO_STOCK	TurboDecelVolMix	0xA0C	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x50	EngineAudio	ENGINE_AUDIO_STOCK	TurboLeakTime	0xA10	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x52	EngineAudio	ENGINE_AUDIO_STOCK	PitchOffset	0xA12	rename		
+UG1	PartSpecs	BASE_PART_SPECS	Value0x54				0xA14	drop	padding the game never reads	
+UG1	PartSpecs	BASE_PART_SPECS	Value0x58				0xA18	drop	padding the game never reads	
+UG1	PartSpecs	BASE_PART_SPECS	Value0x5C				0xA1C	drop	padding the game never reads	
+UG1	PartSpecs	BASE_PART_SPECS	Value0x60				0xA20	drop	padding the game never reads	
+UG1	PartSpecs	STREET_PART_SPECS	Value0x00	EngineAudio	ENGINE_AUDIO_STREET	Vol_TurboSpool	0xA24	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x02	EngineAudio	ENGINE_AUDIO_STREET	Vol_TurboBlowoff1	0xA26	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x04	EngineAudio	ENGINE_AUDIO_STREET	Vol_TurboBlowoff2	0xA28	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x06	EngineAudio	ENGINE_AUDIO_STREET	Vol_Nitrous	0xA2A	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x08	EngineAudio	ENGINE_AUDIO_STREET	Vol_Shift	0xA2C	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x0A	EngineAudio	ENGINE_AUDIO_STREET	Vol_EngineDecel	0xA2E	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x0C	EngineAudio	ENGINE_AUDIO_STREET	Vol_EngineAccel	0xA30	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x0E				0xA32	drop	padding the game never reads	
+UG1	PartSpecs	STREET_PART_SPECS	Value0x10	EngineAudio	ENGINE_AUDIO_STREET	TurboMaxCharge	0xA34	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x14	EngineAudio	ENGINE_AUDIO_STREET	Up_Disengage_Fall_RPM	0xA38	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x16	EngineAudio	ENGINE_AUDIO_STREET	Up_Disengage_Fall_T	0xA3A	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x18	EngineAudio	ENGINE_AUDIO_STREET	Up_Engaging_Rise_RPM	0xA3C	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x1A	EngineAudio	ENGINE_AUDIO_STREET	Up_Engaging_Rise_T	0xA3E	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x1C	EngineAudio	ENGINE_AUDIO_STREET	Up_Engaging_Attack_T	0xA40	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x1E				0xA42	drop	padding the game never reads	
+UG1	PartSpecs	STREET_PART_SPECS	Value0x20	EngineAudio	ENGINE_AUDIO_STREET	Up_Engaging_Attack_Vol	0xA44	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x24	EngineAudio	ENGINE_AUDIO_STREET	Up_Shift_Sound_Delay	0xA48	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x28	EngineAudio	ENGINE_AUDIO_STREET	Down_Disengage_Fall_RPM	0xA4C	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x2A	EngineAudio	ENGINE_AUDIO_STREET	Down_Disengage_Fall_T	0xA4E	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x2C	EngineAudio	ENGINE_AUDIO_STREET	Down_Engaging_Rise_RPM	0xA50	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x2E	EngineAudio	ENGINE_AUDIO_STREET	Down_Engaging_Rise_T	0xA52	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x30	EngineAudio	ENGINE_AUDIO_STREET	Down_Engaging_Fall_RPM	0xA54	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x32	EngineAudio	ENGINE_AUDIO_STREET	Down_Engaging_Fall_T	0xA56	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x34	EngineAudio	ENGINE_AUDIO_STREET	Down_Reattach_Scale	0xA58	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x38	EngineAudio	ENGINE_AUDIO_STREET	Down_Shift_Sound_Delay	0xA5C	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x3C	EngineAudio	ENGINE_AUDIO_STREET	AI_Throttle	0xA60	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x3E	EngineAudio	ENGINE_AUDIO_STREET	Unknown3E	0xA62	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x40	EngineAudio	ENGINE_AUDIO_STREET	TurboChargeTime	0xA64	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x44	EngineAudio	ENGINE_AUDIO_STREET	TurboRespoolDrop	0xA68	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x48	EngineAudio	ENGINE_AUDIO_STREET	Vol_TurboEngineBoost	0xA6C	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x4C	EngineAudio	ENGINE_AUDIO_STREET	TurboDecelVolMix	0xA70	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x50	EngineAudio	ENGINE_AUDIO_STREET	TurboLeakTime	0xA74	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x52	EngineAudio	ENGINE_AUDIO_STREET	PitchOffset	0xA76	rename		
+UG1	PartSpecs	STREET_PART_SPECS	Value0x54				0xA78	drop	padding the game never reads	
+UG1	PartSpecs	STREET_PART_SPECS	Value0x58				0xA7C	drop	padding the game never reads	
+UG1	PartSpecs	STREET_PART_SPECS	Value0x5C				0xA80	drop	padding the game never reads	
+UG1	PartSpecs	STREET_PART_SPECS	Value0x60				0xA84	drop	padding the game never reads	
+UG1	PartSpecs	PRO_PART_SPECS	Value0x00	EngineAudio	ENGINE_AUDIO_PRO	Vol_TurboSpool	0xA88	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x02	EngineAudio	ENGINE_AUDIO_PRO	Vol_TurboBlowoff1	0xA8A	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x04	EngineAudio	ENGINE_AUDIO_PRO	Vol_TurboBlowoff2	0xA8C	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x06	EngineAudio	ENGINE_AUDIO_PRO	Vol_Nitrous	0xA8E	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x08	EngineAudio	ENGINE_AUDIO_PRO	Vol_Shift	0xA90	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x0A	EngineAudio	ENGINE_AUDIO_PRO	Vol_EngineDecel	0xA92	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x0C	EngineAudio	ENGINE_AUDIO_PRO	Vol_EngineAccel	0xA94	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x0E				0xA96	drop	padding the game never reads	
+UG1	PartSpecs	PRO_PART_SPECS	Value0x10	EngineAudio	ENGINE_AUDIO_PRO	TurboMaxCharge	0xA98	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x14	EngineAudio	ENGINE_AUDIO_PRO	Up_Disengage_Fall_RPM	0xA9C	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x16	EngineAudio	ENGINE_AUDIO_PRO	Up_Disengage_Fall_T	0xA9E	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x18	EngineAudio	ENGINE_AUDIO_PRO	Up_Engaging_Rise_RPM	0xAA0	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x1A	EngineAudio	ENGINE_AUDIO_PRO	Up_Engaging_Rise_T	0xAA2	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x1C	EngineAudio	ENGINE_AUDIO_PRO	Up_Engaging_Attack_T	0xAA4	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x1E				0xAA6	drop	padding the game never reads	
+UG1	PartSpecs	PRO_PART_SPECS	Value0x20	EngineAudio	ENGINE_AUDIO_PRO	Up_Engaging_Attack_Vol	0xAA8	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x24	EngineAudio	ENGINE_AUDIO_PRO	Up_Shift_Sound_Delay	0xAAC	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x28	EngineAudio	ENGINE_AUDIO_PRO	Down_Disengage_Fall_RPM	0xAB0	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x2A	EngineAudio	ENGINE_AUDIO_PRO	Down_Disengage_Fall_T	0xAB2	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x2C	EngineAudio	ENGINE_AUDIO_PRO	Down_Engaging_Rise_RPM	0xAB4	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x2E	EngineAudio	ENGINE_AUDIO_PRO	Down_Engaging_Rise_T	0xAB6	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x30	EngineAudio	ENGINE_AUDIO_PRO	Down_Engaging_Fall_RPM	0xAB8	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x32	EngineAudio	ENGINE_AUDIO_PRO	Down_Engaging_Fall_T	0xABA	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x34	EngineAudio	ENGINE_AUDIO_PRO	Down_Reattach_Scale	0xABC	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x38	EngineAudio	ENGINE_AUDIO_PRO	Down_Shift_Sound_Delay	0xAC0	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x3C	EngineAudio	ENGINE_AUDIO_PRO	AI_Throttle	0xAC4	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x3E	EngineAudio	ENGINE_AUDIO_PRO	Unknown3E	0xAC6	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x40	EngineAudio	ENGINE_AUDIO_PRO	TurboChargeTime	0xAC8	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x44	EngineAudio	ENGINE_AUDIO_PRO	TurboRespoolDrop	0xACC	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x48	EngineAudio	ENGINE_AUDIO_PRO	Vol_TurboEngineBoost	0xAD0	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x4C	EngineAudio	ENGINE_AUDIO_PRO	TurboDecelVolMix	0xAD4	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x50	EngineAudio	ENGINE_AUDIO_PRO	TurboLeakTime	0xAD8	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x52	EngineAudio	ENGINE_AUDIO_PRO	PitchOffset	0xADA	rename		
+UG1	PartSpecs	PRO_PART_SPECS	Value0x54				0xADC	drop	padding the game never reads	
+UG1	PartSpecs	PRO_PART_SPECS	Value0x58				0xAE0	drop	padding the game never reads	
+UG1	PartSpecs	PRO_PART_SPECS	Value0x5C				0xAE4	drop	padding the game never reads	
+UG1	PartSpecs	PRO_PART_SPECS	Value0x60				0xAE8	drop	padding the game never reads	
+UG1	PartSpecs	TOP_PART_SPECS	Value0x00	EngineAudio	ENGINE_AUDIO_EXTREME	Vol_TurboSpool	0xAEC	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x02	EngineAudio	ENGINE_AUDIO_EXTREME	Vol_TurboBlowoff1	0xAEE	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x04	EngineAudio	ENGINE_AUDIO_EXTREME	Vol_TurboBlowoff2	0xAF0	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x06	EngineAudio	ENGINE_AUDIO_EXTREME	Vol_Nitrous	0xAF2	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x08	EngineAudio	ENGINE_AUDIO_EXTREME	Vol_Shift	0xAF4	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x0A	EngineAudio	ENGINE_AUDIO_EXTREME	Vol_EngineDecel	0xAF6	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x0C	EngineAudio	ENGINE_AUDIO_EXTREME	Vol_EngineAccel	0xAF8	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x0E				0xAFA	drop	padding the game never reads	
+UG1	PartSpecs	TOP_PART_SPECS	Value0x10	EngineAudio	ENGINE_AUDIO_EXTREME	TurboMaxCharge	0xAFC	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x14	EngineAudio	ENGINE_AUDIO_EXTREME	Up_Disengage_Fall_RPM	0xB00	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x16	EngineAudio	ENGINE_AUDIO_EXTREME	Up_Disengage_Fall_T	0xB02	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x18	EngineAudio	ENGINE_AUDIO_EXTREME	Up_Engaging_Rise_RPM	0xB04	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x1A	EngineAudio	ENGINE_AUDIO_EXTREME	Up_Engaging_Rise_T	0xB06	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x1C	EngineAudio	ENGINE_AUDIO_EXTREME	Up_Engaging_Attack_T	0xB08	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x1E				0xB0A	drop	padding the game never reads	
+UG1	PartSpecs	TOP_PART_SPECS	Value0x20	EngineAudio	ENGINE_AUDIO_EXTREME	Up_Engaging_Attack_Vol	0xB0C	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x24	EngineAudio	ENGINE_AUDIO_EXTREME	Up_Shift_Sound_Delay	0xB10	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x28	EngineAudio	ENGINE_AUDIO_EXTREME	Down_Disengage_Fall_RPM	0xB14	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x2A	EngineAudio	ENGINE_AUDIO_EXTREME	Down_Disengage_Fall_T	0xB16	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x2C	EngineAudio	ENGINE_AUDIO_EXTREME	Down_Engaging_Rise_RPM	0xB18	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x2E	EngineAudio	ENGINE_AUDIO_EXTREME	Down_Engaging_Rise_T	0xB1A	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x30	EngineAudio	ENGINE_AUDIO_EXTREME	Down_Engaging_Fall_RPM	0xB1C	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x32	EngineAudio	ENGINE_AUDIO_EXTREME	Down_Engaging_Fall_T	0xB1E	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x34	EngineAudio	ENGINE_AUDIO_EXTREME	Down_Reattach_Scale	0xB20	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x38	EngineAudio	ENGINE_AUDIO_EXTREME	Down_Shift_Sound_Delay	0xB24	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x3C	EngineAudio	ENGINE_AUDIO_EXTREME	AI_Throttle	0xB28	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x3E	EngineAudio	ENGINE_AUDIO_EXTREME	Unknown3E	0xB2A	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x40	EngineAudio	ENGINE_AUDIO_EXTREME	TurboChargeTime	0xB2C	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x44	EngineAudio	ENGINE_AUDIO_EXTREME	TurboRespoolDrop	0xB30	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x48	EngineAudio	ENGINE_AUDIO_EXTREME	Vol_TurboEngineBoost	0xB34	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x4C	EngineAudio	ENGINE_AUDIO_EXTREME	TurboDecelVolMix	0xB38	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x50	EngineAudio	ENGINE_AUDIO_EXTREME	TurboLeakTime	0xB3C	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x52	EngineAudio	ENGINE_AUDIO_EXTREME	PitchOffset	0xB3E	rename		
+UG1	PartSpecs	TOP_PART_SPECS	Value0x54				0xB40	drop	padding the game never reads	
+UG1	PartSpecs	TOP_PART_SPECS	Value0x58				0xB44	drop	padding the game never reads	
+UG1	PartSpecs	TOP_PART_SPECS	Value0x5C				0xB48	drop	padding the game never reads	
+UG1	PartSpecs	TOP_PART_SPECS	Value0x60				0xB4C	drop	padding the game never reads	
+UG1	DriftControl	BASE_DRIFT_ADD	DriftAdditionalYawControl1	JunkmanUpgrade	JUNKMAN_UPGRADE	WeightReduction	0x930	rename		
+UG1	DriftControl	BASE_DRIFT_ADD	DriftAdditionalYawControl2	JunkmanUpgrade	JUNKMAN_UPGRADE	DriveTrainTorqueSplit	0x934	rename		
+UG1	DriftControl	BASE_DRIFT_ADD	DriftAdditionalYawControl3	JunkmanUpgrade	JUNKMAN_UPGRADE	NOSTorqueAdditive	0x938	rename		
+UG1	DriftControl	BASE_DRIFT_ADD	DriftAdditionalYawControl4	JunkmanUpgrade	JUNKMAN_UPGRADE	BrakeAdditive	0x93C	rename		
+UG1	DriftControl	BASE_DRIFT_ADD	DriftAdditionalYawControl5	JunkmanUpgrade	JUNKMAN_UPGRADE	StaticFrictionAdditive1	0x940	rename		
+UG1	DriftControl	BASE_DRIFT_ADD	DriftAdditionalYawControl6	JunkmanUpgrade	JUNKMAN_UPGRADE	StaticFrictionAdditive2	0x944	rename		
+UG1	DriftControl	BASE_DRIFT_ADD	DriftAdditionalYawControl7	JunkmanUpgrade	JUNKMAN_UPGRADE	DynamicFrictionAdditive1	0x948	rename		
+UG1	DriftControl	BASE_DRIFT_ADD	DriftAdditionalYawControl8	JunkmanUpgrade	JUNKMAN_UPGRADE	DynamicFrictionAdditive2	0x94C	rename		
+UG1	DriftControl	BASE_DRIFT_ADD	DriftAdditionalYawControl9	JunkmanUpgrade	JUNKMAN_UPGRADE	EngineTorqueAdditive1	0x950	rename		
+UG1	DriftControl	STREET_DRIFT_ADD	DriftAdditionalYawControl1	JunkmanUpgrade	JUNKMAN_UPGRADE	EngineTorqueAdditive2	0x954	rename		
+UG1	DriftControl	STREET_DRIFT_ADD	DriftAdditionalYawControl2	JunkmanUpgrade	JUNKMAN_UPGRADE	EngineTorqueAdditive3	0x958	rename		
+UG1	DriftControl	STREET_DRIFT_ADD	DriftAdditionalYawControl3	JunkmanUpgrade	JUNKMAN_UPGRADE	EngineTorqueAdditive4	0x95C	rename		
+UG1	DriftControl	STREET_DRIFT_ADD	DriftAdditionalYawControl4	JunkmanUpgrade	JUNKMAN_UPGRADE	EngineTorqueAdditive5	0x960	rename		
+UG1	DriftControl	STREET_DRIFT_ADD	DriftAdditionalYawControl5	JunkmanUpgrade	JUNKMAN_UPGRADE	EngineTorqueAdditive6	0x964	rename		
+UG1	DriftControl	STREET_DRIFT_ADD	DriftAdditionalYawControl6	JunkmanUpgrade	JUNKMAN_UPGRADE	EngineTorqueAdditive7	0x968	rename		
+UG1	DriftControl	STREET_DRIFT_ADD	DriftAdditionalYawControl7	JunkmanUpgrade	JUNKMAN_UPGRADE	EngineTorqueAdditive8	0x96C	rename		
+UG1	DriftControl	STREET_DRIFT_ADD	DriftAdditionalYawControl8	JunkmanUpgrade	JUNKMAN_UPGRADE	EngineTorqueAdditive9	0x970	rename		
+UG1	DriftControl	STREET_DRIFT_ADD	DriftAdditionalYawControl9	JunkmanUpgrade	JUNKMAN_UPGRADE	ECUTorqueAdditive1	0x974	rename		
+UG1	DriftControl	PRO_DRIFT_ADD	DriftAdditionalYawControl1	JunkmanUpgrade	JUNKMAN_UPGRADE	ECUTorqueAdditive2	0x978	rename		
+UG1	DriftControl	PRO_DRIFT_ADD	DriftAdditionalYawControl2	JunkmanUpgrade	JUNKMAN_UPGRADE	ECUTorqueAdditive3	0x97C	rename		
+UG1	DriftControl	PRO_DRIFT_ADD	DriftAdditionalYawControl3	JunkmanUpgrade	JUNKMAN_UPGRADE	ECUTorqueAdditive4	0x980	rename		
+UG1	DriftControl	PRO_DRIFT_ADD	DriftAdditionalYawControl4	JunkmanUpgrade	JUNKMAN_UPGRADE	ECUTorqueAdditive5	0x984	rename		
+UG1	DriftControl	PRO_DRIFT_ADD	DriftAdditionalYawControl5	JunkmanUpgrade	JUNKMAN_UPGRADE	ECUTorqueAdditive6	0x988	rename		
+UG1	DriftControl	PRO_DRIFT_ADD	DriftAdditionalYawControl6	JunkmanUpgrade	JUNKMAN_UPGRADE	ECUTorqueAdditive7	0x98C	rename		
+UG1	DriftControl	PRO_DRIFT_ADD	DriftAdditionalYawControl7	JunkmanUpgrade	JUNKMAN_UPGRADE	ECUTorqueAdditive8	0x990	rename		
+UG1	DriftControl	PRO_DRIFT_ADD	DriftAdditionalYawControl8	JunkmanUpgrade	JUNKMAN_UPGRADE	ECUTorqueAdditive9	0x994	rename		
+UG1	DriftControl	PRO_DRIFT_ADD	DriftAdditionalYawControl9	JunkmanUpgrade	JUNKMAN_UPGRADE	TurboTorqueAdditive1	0x998	rename		
+UG1	DriftControl	TOP_DRIFT_ADD	DriftAdditionalYawControl1	JunkmanUpgrade	JUNKMAN_UPGRADE	TurboTorqueAdditive2	0x99C	rename		
+UG1	DriftControl	TOP_DRIFT_ADD	DriftAdditionalYawControl2	JunkmanUpgrade	JUNKMAN_UPGRADE	TurboTorqueAdditive3	0x9A0	rename		
+UG1	DriftControl	TOP_DRIFT_ADD	DriftAdditionalYawControl3	JunkmanUpgrade	JUNKMAN_UPGRADE	TurboTorqueAdditive4	0x9A4	rename		
+UG1	DriftControl	TOP_DRIFT_ADD	DriftAdditionalYawControl4	JunkmanUpgrade	JUNKMAN_UPGRADE	TurboTorqueAdditive5	0x9A8	rename		
+UG1	DriftControl	TOP_DRIFT_ADD	DriftAdditionalYawControl5	JunkmanUpgrade	JUNKMAN_UPGRADE	TurboTorqueAdditive6	0x9AC	rename		
+UG1	DriftControl	TOP_DRIFT_ADD	DriftAdditionalYawControl6	JunkmanUpgrade	JUNKMAN_UPGRADE	TurboTorqueAdditive7	0x9B0	rename		
+UG1	DriftControl	TOP_DRIFT_ADD	DriftAdditionalYawControl7	JunkmanUpgrade	JUNKMAN_UPGRADE	TurboTorqueAdditive8	0x9B4	rename		
+UG1	DriftControl	TOP_DRIFT_ADD	DriftAdditionalYawControl8	JunkmanUpgrade	JUNKMAN_UPGRADE	TurboTorqueAdditive9	0x9B8	rename		
+UG1	DriftControl	TOP_DRIFT_ADD	DriftAdditionalYawControl9				0x9BC	drop	padding the game never reads	
+UG1	Unknown	STREET_UNKNOWN	Unknown1	SpoilerUpgrade	SPOILER_UPGRADE_STREET	FrontDownforceAdjust	0x7B0	rename		
+UG1	Unknown	STREET_UNKNOWN	Unknown2	SpoilerUpgrade	SPOILER_UPGRADE_STREET	RearDownforceAdjust	0x7B4	rename		
+UG1	Unknown	STREET_UNKNOWN	Unknown3	SpoilerUpgrade	SPOILER_UPGRADE_STREET	AutoBalanceAdjust	0x7B8	rename		
+UG1	Unknown	STREET_UNKNOWN	Unknown4				0x7BC	drop	padding the game never reads	
+UG1	Unknown	PRO_UNKNOWN	Unknown1	SpoilerUpgrade	SPOILER_UPGRADE_PRO	FrontDownforceAdjust	0x7C0	rename		
+UG1	Unknown	PRO_UNKNOWN	Unknown2	SpoilerUpgrade	SPOILER_UPGRADE_PRO	RearDownforceAdjust	0x7C4	rename		
+UG1	Unknown	PRO_UNKNOWN	Unknown3	SpoilerUpgrade	SPOILER_UPGRADE_PRO	AutoBalanceAdjust	0x7C8	rename		
+UG1	Unknown	PRO_UNKNOWN	Unknown4				0x7CC	drop	padding the game never reads	
+UG1	Unknown	TOP_UNKNOWN	Unknown1	SpoilerUpgrade	SPOILER_UPGRADE_EXTREME	FrontDownforceAdjust	0x7D0	rename		
+UG1	Unknown	TOP_UNKNOWN	Unknown2	SpoilerUpgrade	SPOILER_UPGRADE_EXTREME	RearDownforceAdjust	0x7D4	rename		
+UG1	Unknown	TOP_UNKNOWN	Unknown3	SpoilerUpgrade	SPOILER_UPGRADE_EXTREME	AutoBalanceAdjust	0x7D8	rename		
+UG1	Unknown	TOP_UNKNOWN	Unknown4				0x7DC	drop	padding the game never reads	
+UG2			ManufacturerName			ManufacturerName	0x0C0	same		
+UG2			DefaultBasePaint			DefaultBasePaint	0x84C	same		
+UG2			DefaultBasePaint2			DefaultBasePaint2	0x850	same		
+UG2			IsSUV			IsSUV	0x88A	same		
+UG2			AerodynamicsForceX			CenterOfGravityX	0x110	rename		
+UG2			AerodynamicsForceY			CenterOfGravityY	0x114	rename		
+UG2			AerodynamicsForceZ			CenterOfGravityZ	0x118	rename		
+UG2			AerodynamicsForceW				0x11C	drop	padding the game never reads	
+UG2			UsageType			UsageType	0x844	same		
+UG2			IsSkinnable			IsSkinnable	0x88C	same		
+UG2			HeadlightFOV			HeadlightFOV	0x0D4	same		
+UG2			PadHighPerformance			PadHighPerformance	0x0D8	same		
+UG2			NumAvailableSkinNumbers			NumAvailableSkinNumbers	0x0D9	same		
+UG2			WhatGame			WhatGame	0x0DA	same		
+UG2			ConvertibleFlag			ConvertibleFlag	0x0DB	same		
+UG2			WheelOuterRadius			WheelOuterRadius	0x0DC	same		
+UG2			WheelInnerRadiusMin			WheelInnerRadiusMin	0x0DD	same		
+UG2			WheelInnerRadiusMax			WheelInnerRadiusMax	0x0DE	same		
+UG2			HeadlightPositionX			HeadlightPositionX	0x0E0	same		
+UG2			HeadlightPositionY			HeadlightPositionY	0x0E4	same		
+UG2			HeadlightPositionZ			HeadlightPositionZ	0x0E8	same		
+UG2			HeadlightPositionW			HeadlightPositionW	0x0EC	same		
+UG2			DriverRenderingOffsetX			DriverRenderingOffsetX	0x0F0	same		
+UG2			DriverRenderingOffsetY			DriverRenderingOffsetY	0x0F4	same		
+UG2			DriverRenderingOffsetZ			DriverRenderingOffsetZ	0x0F8	same		
+UG2			DriverRenderingOffsetW			DriverRenderingOffsetW	0x0FC	same		
+UG2			SteeringWheelRenderingX			SteeringWheelRenderingX	0x100	same		
+UG2			SteeringWheelRenderingY			SteeringWheelRenderingY	0x104	same		
+UG2			SteeringWheelRenderingZ			SteeringWheelRenderingZ	0x108	same		
+UG2			SteeringWheelRenderingW			SteeringWheelRenderingW	0x10C	same		
+UG2			MaxInstances1			MaxInstances1	0x854	same		
+UG2			MaxInstances2			MaxInstances2	0x855	same		
+UG2			MaxInstances3			MaxInstances3	0x856	same		
+UG2			MaxInstances4			MaxInstances4	0x857	same		
+UG2			MaxInstances5			MaxInstances5	0x858	same		
+UG2			KeepLoaded1			KeepLoaded1	0x859	same		
+UG2			KeepLoaded2			KeepLoaded2	0x85A	same		
+UG2			KeepLoaded3			KeepLoaded3	0x85B	same		
+UG2			KeepLoaded4			KeepLoaded4	0x85C	same		
+UG2			KeepLoaded5			KeepLoaded5	0x85D	same		
+UG2			MinTimeBetweenUses1			MinTimeBetweenUses1	0x860	same		
+UG2			MinTimeBetweenUses2			MinTimeBetweenUses2	0x864	same		
+UG2			MinTimeBetweenUses3			MinTimeBetweenUses3	0x868	same		
+UG2			MinTimeBetweenUses4			MinTimeBetweenUses4	0x86C	same		
+UG2			MinTimeBetweenUses5			MinTimeBetweenUses5	0x870	same		
+UG2			AvailableSkinNumbers01			AvailableSkinNumbers01	0x880	same		
+UG2			AvailableSkinNumbers02			AvailableSkinNumbers02	0x881	same		
+UG2			AvailableSkinNumbers03			AvailableSkinNumbers03	0x882	same		
+UG2			AvailableSkinNumbers04			AvailableSkinNumbers04	0x883	same		
+UG2			AvailableSkinNumbers05			AvailableSkinNumbers05	0x884	same		
+UG2			AvailableSkinNumbers06			AvailableSkinNumbers06	0x885	same		
+UG2			AvailableSkinNumbers07			AvailableSkinNumbers07	0x886	same		
+UG2			AvailableSkinNumbers08			AvailableSkinNumbers08	0x887	same		
+UG2			AvailableSkinNumbers09			AvailableSkinNumbers09	0x888	same		
+UG2			AvailableSkinNumbers10			AvailableSkinNumbers10	0x889	same		
+UG2			DefaultSkinNumber			DefaultSkinNumber	0x874	same		
+UG2	General	ECAR	Unknown1	Body	BODY	InertiaTensor1Y	0x244	rename		
+UG2	General	ECAR	Unknown2	Body	BODY	InertiaTensor2Z	0x258	rename		
+UG2	General	ECAR	HandlingBuffer	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING	COGLowering	0x710	rename		
+UG2	General	ECAR	TopSuspFrontHeightReduce	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING	FrontLowering	0x714	rename		
+UG2	General	ECAR	TopSuspRearHeightReduce	SuspensionUpgrade	SUSPENSION_UPGRADE_LOWERING	RearLowering	0x718	rename		
+UG2	General	ECAR	NumPlayerCameras			NumPlayerCameras	0x720	drop	read-only now	
+UG2	General	ECAR	NumAICameras			NumAICameras	0x724	drop	read-only now	
+UG2	General	ECAR	Cost			Cost	0x87C	rename		
+UG2	General	PVEHICLE	Massx1000Multiplier	Body	BODY	Mass	0x220	rename		
+UG2	General	PVEHICLE	TensorScaleX	Body	BODY	Xdim	0x224	rename		
+UG2	General	PVEHICLE	TensorScaleY	Body	BODY	Ydim	0x228	rename		
+UG2	General	PVEHICLE	TensorScaleZ	Body	BODY	Zdim	0x22C	rename		
+UG2	General	PVEHICLE	TensorScaleW	Body	BODY	InertiaTensor0X	0x230	rename		
+UG2	General	PVEHICLE	InitialHandlingRating	Body	BODY	InertiaTensorZExtend	0x270	rename		
+UG2	General	PVEHICLE	TopSpeedUnderflow	Aero	AERO	Drag	0x370	rename		
+UG2	General	PVEHICLE	StockTopSpeedLimiter	Brake	BRAKE	SpeedLimiter	0x3A0	rename		
+UG2	General	PVEHICLE	Unknown1	Body	BODY	InertiaTensor3W	0x26C	rename		
+UG2	General	PVEHICLE	Unknown2	Brake	BRAKE	YawControlNFS	0x394	rename		
+UG2	General	PVEHICLE	Unknown3	Brake	BRAKE	MaxZMomentAcc	0x398	rename		
+UG2	General	RIGID_CONTROLS	Unknown01	HUD	HUD_INFO	Style	0x7F0	rename, see note	type Single -> Int32 (same bits: reinterpret, do not convert the number)	
+UG2	General	RIGID_CONTROLS	Unknown02	HUD	HUD_INFO	NeedleStartAngle	0x7F4	rename		
+UG2	General	RIGID_CONTROLS	Unknown03	HUD	HUD_INFO	NeedleEndAngle	0x7F8	rename		
+UG2	General	RIGID_CONTROLS	Unknown04	HUD	HUD_INFO	NeedleStartAngleAlt	0x7FC	rename		
+UG2	General	RIGID_CONTROLS	Unknown05	HUD	HUD_INFO	NeedleEndAngleAlt	0x800	rename		
+UG2	General	RIGID_CONTROLS	Unknown06	HUD	HUD_INFO	Unknown14	0x804	rename		
+UG2	General	RIGID_CONTROLS	Unknown07	HUD	HUD_INFO	Unknown18	0x808	rename		
+UG2	General	RIGID_CONTROLS	Unknown08	HUD	HUD_INFO	Unknown1C1	0x80C	rename		
+UG2	General	RIGID_CONTROLS	Unknown09	HUD	HUD_INFO	Unknown1C2	0x80E	rename		
+UG2	General	RIGID_CONTROLS	Unknown10	HUD	HUD_INFO	Unknown20_1	0x810	rename		
+UG2	General	RIGID_CONTROLS	Unknown11	HUD	HUD_INFO	Unknown20_2	0x814	rename		
+UG2	General	RIGID_CONTROLS	Unknown12	HUD	HUD_INFO	Unknown20_3	0x818	rename		
+UG2	General	RIGID_CONTROLS	Unknown13	HUD	HUD_INFO	Unknown20_4	0x81C	rename		
+UG2	General	RIGID_CONTROLS	Unknown14	HUD	HUD_INFO	Unknown20_5	0x820	rename		
+UG2	General	RIGID_CONTROLS	Unknown15	HUD	HUD_INFO	Unknown20_6	0x824	rename		
+UG2	General	RIGID_CONTROLS	Unknown16	HUD	HUD_INFO	Unknown20_7	0x828	rename		
+UG2	General	RIGID_CONTROLS	Unknown17	HUD	HUD_INFO	Unknown20_8	0x82C	rename		
+UG2	General	RIGID_CONTROLS	Unknown18	HUD	HUD_INFO	Unknown40_1	0x830	rename		
+UG2	General	RIGID_CONTROLS	Unknown19	HUD	HUD_INFO	Unknown40_2	0x832	rename		
+UG2	General	RIGID_CONTROLS	Unknown20	HUD	HUD_INFO	Unknown40_3	0x834	rename		
+UG2	General	RIGID_CONTROLS	Unknown21	HUD	HUD_INFO	Unknown40_4	0x836	rename		
+UG2	General	RIGID_CONTROLS	Unknown22	HUD	HUD_INFO	Unknown40_5	0x838	rename		
+UG2	General	RIGID_CONTROLS	Unknown23	HUD	HUD_INFO	Unknown40_6	0x83A	rename		
+UG2	General	RIGID_CONTROLS	Unknown24				0x83C	drop	padding the game never reads	
+UG2	Wheels	WHEEL_FRONT_LEFT	XValue	Wheels	WHEEL_FRONT_LEFT	PositionX	0x120	rename		
+UG2	Wheels	WHEEL_FRONT_LEFT	Springs	Wheels	WHEEL_FRONT_LEFT	PositionY	0x124	rename		
+UG2	Wheels	WHEEL_FRONT_LEFT	RideHeight	Wheels	WHEEL_FRONT_LEFT	PositionZ	0x128	rename		
+UG2	Wheels	WHEEL_FRONT_LEFT	UnknownVal				0x12C	drop	padding the game never reads	
+UG2	Wheels	WHEEL_FRONT_LEFT	Diameter	Wheels	WHEEL_FRONT_LEFT	Radius	0x130	rename		
+UG2	Wheels	WHEEL_FRONT_LEFT	TireSkidWidth	Wheels	WHEEL_FRONT_LEFT	Width	0x134	rename		
+UG2	Wheels	WHEEL_FRONT_LEFT	YValue	Wheels	WHEEL_FRONT_LEFT	YRenderOffset	0x13C	rename		
+UG2	Wheels	WHEEL_FRONT_LEFT	WideBodyYValue	Wheels	WHEEL_FRONT_LEFT	WideBodyYRenderOffset	0x140	rename		
+UG2	Wheels	WHEEL_FRONT_RIGHT	XValue	Wheels	WHEEL_FRONT_RIGHT	PositionX	0x150	rename		
+UG2	Wheels	WHEEL_FRONT_RIGHT	Springs	Wheels	WHEEL_FRONT_RIGHT	PositionY	0x154	rename		
+UG2	Wheels	WHEEL_FRONT_RIGHT	RideHeight	Wheels	WHEEL_FRONT_RIGHT	PositionZ	0x158	rename		
+UG2	Wheels	WHEEL_FRONT_RIGHT	UnknownVal				0x15C	drop	padding the game never reads	
+UG2	Wheels	WHEEL_FRONT_RIGHT	Diameter	Wheels	WHEEL_FRONT_RIGHT	Radius	0x160	rename		
+UG2	Wheels	WHEEL_FRONT_RIGHT	TireSkidWidth	Wheels	WHEEL_FRONT_RIGHT	Width	0x164	rename		
+UG2	Wheels	WHEEL_FRONT_RIGHT	YValue	Wheels	WHEEL_FRONT_RIGHT	YRenderOffset	0x16C	rename		
+UG2	Wheels	WHEEL_FRONT_RIGHT	WideBodyYValue	Wheels	WHEEL_FRONT_RIGHT	WideBodyYRenderOffset	0x170	rename		
+UG2	Wheels	WHEEL_REAR_RIGHT	XValue	Wheels	WHEEL_REAR_RIGHT	PositionX	0x180	rename		
+UG2	Wheels	WHEEL_REAR_RIGHT	Springs	Wheels	WHEEL_REAR_RIGHT	PositionY	0x184	rename		
+UG2	Wheels	WHEEL_REAR_RIGHT	RideHeight	Wheels	WHEEL_REAR_RIGHT	PositionZ	0x188	rename		
+UG2	Wheels	WHEEL_REAR_RIGHT	UnknownVal				0x18C	drop	padding the game never reads	
+UG2	Wheels	WHEEL_REAR_RIGHT	Diameter	Wheels	WHEEL_REAR_RIGHT	Radius	0x190	rename		
+UG2	Wheels	WHEEL_REAR_RIGHT	TireSkidWidth	Wheels	WHEEL_REAR_RIGHT	Width	0x194	rename		
+UG2	Wheels	WHEEL_REAR_RIGHT	YValue	Wheels	WHEEL_REAR_RIGHT	YRenderOffset	0x19C	rename		
+UG2	Wheels	WHEEL_REAR_RIGHT	WideBodyYValue	Wheels	WHEEL_REAR_RIGHT	WideBodyYRenderOffset	0x1A0	rename		
+UG2	Wheels	WHEEL_REAR_LEFT	XValue	Wheels	WHEEL_REAR_LEFT	PositionX	0x1B0	rename		
+UG2	Wheels	WHEEL_REAR_LEFT	Springs	Wheels	WHEEL_REAR_LEFT	PositionY	0x1B4	rename		
+UG2	Wheels	WHEEL_REAR_LEFT	RideHeight	Wheels	WHEEL_REAR_LEFT	PositionZ	0x1B8	rename		
+UG2	Wheels	WHEEL_REAR_LEFT	UnknownVal				0x1BC	drop	padding the game never reads	
+UG2	Wheels	WHEEL_REAR_LEFT	Diameter	Wheels	WHEEL_REAR_LEFT	Radius	0x1C0	rename		
+UG2	Wheels	WHEEL_REAR_LEFT	TireSkidWidth	Wheels	WHEEL_REAR_LEFT	Width	0x1C4	rename		
+UG2	Wheels	WHEEL_REAR_LEFT	YValue	Wheels	WHEEL_REAR_LEFT	YRenderOffset	0x1CC	rename		
+UG2	Wheels	WHEEL_REAR_LEFT	WideBodyYValue	Wheels	WHEEL_REAR_LEFT	WideBodyYRenderOffset	0x1D0	rename		
+UG2	PlayerCamera	PLAYER_CAMERA_FAR	CameraAngle	PlayerCamera	PLAYER_CAMERA_FAR	CameraAngle	0x732	same		
+UG2	PlayerCamera	PLAYER_CAMERA_FAR	CameraLag	PlayerCamera	PLAYER_CAMERA_FAR	CameraLag	0x734	same		
+UG2	PlayerCamera	PLAYER_CAMERA_FAR	CameraHeight	PlayerCamera	PLAYER_CAMERA_FAR	CameraHeight	0x738	same		
+UG2	PlayerCamera	PLAYER_CAMERA_FAR	CameraLatOffset	PlayerCamera	PLAYER_CAMERA_FAR	CameraLatOffset	0x73C	same		
+UG2	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraAngle	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraAngle	0x742	same		
+UG2	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraLag	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraLag	0x744	same		
+UG2	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraHeight	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraHeight	0x748	same		
+UG2	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraLatOffset	PlayerCamera	PLAYER_CAMERA_CLOSE	CameraLatOffset	0x74C	same		
+UG2	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraAngle	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraAngle	0x752	same		
+UG2	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraLag	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraLag	0x754	same		
+UG2	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraHeight	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraHeight	0x758	same		
+UG2	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraLatOffset	PlayerCamera	PLAYER_CAMERA_BUMPER	CameraLatOffset	0x75C	same		
+UG2	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraAngle	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraAngle	0x762	same		
+UG2	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraLag	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraLag	0x764	same		
+UG2	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraHeight	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraHeight	0x768	same		
+UG2	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraLatOffset	PlayerCamera	PLAYER_CAMERA_DRIVER	CameraLatOffset	0x76C	same		
+UG2	PlayerCamera	PLAYER_CAMERA_HOOD	CameraAngle	PlayerCamera	PLAYER_CAMERA_HOOD	CameraAngle	0x772	same		
+UG2	PlayerCamera	PLAYER_CAMERA_HOOD	CameraLag	PlayerCamera	PLAYER_CAMERA_HOOD	CameraLag	0x774	same		
+UG2	PlayerCamera	PLAYER_CAMERA_HOOD	CameraHeight	PlayerCamera	PLAYER_CAMERA_HOOD	CameraHeight	0x778	same		
+UG2	PlayerCamera	PLAYER_CAMERA_HOOD	CameraLatOffset	PlayerCamera	PLAYER_CAMERA_HOOD	CameraLatOffset	0x77C	same		
+UG2	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraAngle	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraAngle	0x782	same		
+UG2	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraLag	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraLag	0x784	same		
+UG2	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraHeight	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraHeight	0x788	same		
+UG2	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraLatOffset	PlayerCamera	PLAYER_CAMERA_DRIFT	CameraLatOffset	0x78C	same		
+UG2	AICamera	AI_CAMERA_FAR	CameraAngle	AICamera	AI_CAMERA_FAR	CameraAngle	0x792	same		
+UG2	AICamera	AI_CAMERA_FAR	CameraLag	AICamera	AI_CAMERA_FAR	CameraLag	0x794	same		
+UG2	AICamera	AI_CAMERA_FAR	CameraHeight	AICamera	AI_CAMERA_FAR	CameraHeight	0x798	same		
+UG2	AICamera	AI_CAMERA_FAR	CameraLatOffset	AICamera	AI_CAMERA_FAR	CameraLatOffset	0x79C	same		
+UG2	AICamera	AI_CAMERA_CLOSE	CameraAngle	AICamera	AI_CAMERA_CLOSE	CameraAngle	0x7A2	same		
+UG2	AICamera	AI_CAMERA_CLOSE	CameraLag	AICamera	AI_CAMERA_CLOSE	CameraLag	0x7A4	same		
+UG2	AICamera	AI_CAMERA_CLOSE	CameraHeight	AICamera	AI_CAMERA_CLOSE	CameraHeight	0x7A8	same		
+UG2	AICamera	AI_CAMERA_CLOSE	CameraLatOffset	AICamera	AI_CAMERA_CLOSE	CameraLatOffset	0x7AC	same		
+UG2	AICamera	AI_CAMERA_BUMPER	CameraAngle	AICamera	AI_CAMERA_BUMPER	CameraAngle	0x7B2	same		
+UG2	AICamera	AI_CAMERA_BUMPER	CameraLag	AICamera	AI_CAMERA_BUMPER	CameraLag	0x7B4	same		
+UG2	AICamera	AI_CAMERA_BUMPER	CameraHeight	AICamera	AI_CAMERA_BUMPER	CameraHeight	0x7B8	same		
+UG2	AICamera	AI_CAMERA_BUMPER	CameraLatOffset	AICamera	AI_CAMERA_BUMPER	CameraLatOffset	0x7BC	same		
+UG2	AICamera	AI_CAMERA_DRIVER	CameraAngle	AICamera	AI_CAMERA_DRIVER	CameraAngle	0x7C2	same		
+UG2	AICamera	AI_CAMERA_DRIVER	CameraLag	AICamera	AI_CAMERA_DRIVER	CameraLag	0x7C4	same		
+UG2	AICamera	AI_CAMERA_DRIVER	CameraHeight	AICamera	AI_CAMERA_DRIVER	CameraHeight	0x7C8	same		
+UG2	AICamera	AI_CAMERA_DRIVER	CameraLatOffset	AICamera	AI_CAMERA_DRIVER	CameraLatOffset	0x7CC	same		
+UG2	AICamera	AI_CAMERA_HOOD	CameraAngle	AICamera	AI_CAMERA_HOOD	CameraAngle	0x7D2	same		
+UG2	AICamera	AI_CAMERA_HOOD	CameraLag	AICamera	AI_CAMERA_HOOD	CameraLag	0x7D4	same		
+UG2	AICamera	AI_CAMERA_HOOD	CameraHeight	AICamera	AI_CAMERA_HOOD	CameraHeight	0x7D8	same		
+UG2	AICamera	AI_CAMERA_HOOD	CameraLatOffset	AICamera	AI_CAMERA_HOOD	CameraLatOffset	0x7DC	same		
+UG2	AICamera	AI_CAMERA_DRIFT	CameraAngle	AICamera	AI_CAMERA_DRIFT	CameraAngle	0x7E2	same		
+UG2	AICamera	AI_CAMERA_DRIFT	CameraLag	AICamera	AI_CAMERA_DRIFT	CameraLag	0x7E4	same		
+UG2	AICamera	AI_CAMERA_DRIFT	CameraHeight	AICamera	AI_CAMERA_DRIFT	CameraHeight	0x7E8	same		
+UG2	AICamera	AI_CAMERA_DRIFT	CameraLatOffset	AICamera	AI_CAMERA_DRIFT	CameraLatOffset	0x7EC	same		
+UG2	Tires	BASE_TIRES	StaticGripScale	Tire	TIRE_FRONT	MaxSlipAngle	0x1E0	rename		
+UG2	Tires	BASE_TIRES	YawSpeedScale	Tire	TIRE_FRONT	MaxLoad	0x1E4	rename		
+UG2	Tires	BASE_TIRES	SteeringAmplifier	Tire	TIRE_FRONT	ForceScale	0x1E8	rename		
+UG2	Tires	BASE_TIRES	DynamicGripScale	Tire	TIRE_FRONT	StaticFrictionCoefficient	0x1EC	rename		
+UG2	Tires	BASE_TIRES	SteeringResponse	Tire	TIRE_FRONT	DynamicFrictionCoefficient	0x1F0	rename		
+UG2	Tires	BASE_TIRES	DriftYawControl	Tire	TIRE_REAR	MaxSlipAngle	0x200	rename		
+UG2	Tires	BASE_TIRES	DriftCounterSteerBuildUp	Tire	TIRE_REAR	MaxLoad	0x204	rename		
+UG2	Tires	BASE_TIRES	DriftCounterSteerReduction	Tire	TIRE_REAR	ForceScale	0x208	rename		
+UG2	Tires	BASE_TIRES	PowerSlideBreakThru1	Tire	TIRE_REAR	StaticFrictionCoefficient	0x20C	rename		
+UG2	Tires	BASE_TIRES	PowerSlideBreakThru2	Tire	TIRE_REAR	DynamicFrictionCoefficient	0x210	rename		
+UG2	Tires	TOP_TIRES	StaticGripScale	TireUpgrade	TIRE_UPGRADE_FRONT	MaxSlipAngle	0x650	rename		
+UG2	Tires	TOP_TIRES	YawSpeedScale	TireUpgrade	TIRE_UPGRADE_FRONT	MaxLoad	0x654	rename		
+UG2	Tires	TOP_TIRES	SteeringAmplifier	TireUpgrade	TIRE_UPGRADE_FRONT	ForceScale	0x658	rename		
+UG2	Tires	TOP_TIRES	DynamicGripScale	TireUpgrade	TIRE_UPGRADE_FRONT	StaticFrictionCoefficient	0x65C	rename		
+UG2	Tires	TOP_TIRES	SteeringResponse	TireUpgrade	TIRE_UPGRADE_FRONT	DynamicFrictionCoefficient	0x660	rename		
+UG2	Tires	TOP_TIRES	DriftYawControl	TireUpgrade	TIRE_UPGRADE_REAR	MaxSlipAngle	0x670	rename		
+UG2	Tires	TOP_TIRES	DriftCounterSteerBuildUp	TireUpgrade	TIRE_UPGRADE_REAR	MaxLoad	0x674	rename		
+UG2	Tires	TOP_TIRES	DriftCounterSteerReduction	TireUpgrade	TIRE_UPGRADE_REAR	ForceScale	0x678	rename		
+UG2	Tires	TOP_TIRES	PowerSlideBreakThru1	TireUpgrade	TIRE_UPGRADE_REAR	StaticFrictionCoefficient	0x67C	rename		
+UG2	Tires	TOP_TIRES	PowerSlideBreakThru2	TireUpgrade	TIRE_UPGRADE_REAR	DynamicFrictionCoefficient	0x680	rename		
+UG2	Suspension	BASE_SUSPENSION	ShockStiffnessFront	Suspension	SUSPENSION_FRONT	Progression	0x280	rename		
+UG2	Suspension	BASE_SUSPENSION	ShockExtStiffnessFront	Suspension	SUSPENSION_FRONT	Stiffness	0x284	rename		
+UG2	Suspension	BASE_SUSPENSION	SpringProgressionFront	Suspension	SUSPENSION_FRONT	Damping1	0x288	rename		
+UG2	Suspension	BASE_SUSPENSION	ShockValvingFront	Suspension	SUSPENSION_FRONT	Damping2	0x28C	rename		
+UG2	Suspension	BASE_SUSPENSION	SwayBarFront	Suspension	SUSPENSION_FRONT	SwayBarStiffness	0x290	rename		
+UG2	Suspension	BASE_SUSPENSION	TrackWidthFront	Suspension	SUSPENSION_FRONT	BumpStop1	0x294	rename		
+UG2	Suspension	BASE_SUSPENSION	CounterBiasFront	Suspension	SUSPENSION_FRONT	BumpStop2	0x298	rename		
+UG2	Suspension	BASE_SUSPENSION	ShockDigressionFront	Suspension	SUSPENSION_FRONT	MaxRenderingCompression	0x29C	rename		
+UG2	Suspension	BASE_SUSPENSION	ShockStiffnessRear	Suspension	SUSPENSION_REAR	Progression	0x2A0	rename		
+UG2	Suspension	BASE_SUSPENSION	ShockExtStiffnessRear	Suspension	SUSPENSION_REAR	Stiffness	0x2A4	rename		
+UG2	Suspension	BASE_SUSPENSION	SpringProgressionRear	Suspension	SUSPENSION_REAR	Damping1	0x2A8	rename		
+UG2	Suspension	BASE_SUSPENSION	ShockValvingRear	Suspension	SUSPENSION_REAR	Damping2	0x2AC	rename		
+UG2	Suspension	BASE_SUSPENSION	SwayBarRear	Suspension	SUSPENSION_REAR	SwayBarStiffness	0x2B0	rename		
+UG2	Suspension	BASE_SUSPENSION	TrackWidthRear	Suspension	SUSPENSION_REAR	BumpStop1	0x2B4	rename		
+UG2	Suspension	BASE_SUSPENSION	CounterBiasRear	Suspension	SUSPENSION_REAR	BumpStop2	0x2B8	rename		
+UG2	Suspension	BASE_SUSPENSION	ShockDigressionRear	Suspension	SUSPENSION_REAR	MaxRenderingCompression	0x2BC	rename		
+UG2	Suspension	TOP_SUSPENSION	ShockStiffnessFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT	Progression	0x6D0	rename		
+UG2	Suspension	TOP_SUSPENSION	ShockExtStiffnessFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT	Stiffness	0x6D4	rename		
+UG2	Suspension	TOP_SUSPENSION	SpringProgressionFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT	Damping1	0x6D8	rename		
+UG2	Suspension	TOP_SUSPENSION	ShockValvingFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT	Damping2	0x6DC	rename		
+UG2	Suspension	TOP_SUSPENSION	SwayBarFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT	SwayBarStiffness	0x6E0	rename		
+UG2	Suspension	TOP_SUSPENSION	TrackWidthFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT	BumpStop1	0x6E4	rename		
+UG2	Suspension	TOP_SUSPENSION	CounterBiasFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT	BumpStop2	0x6E8	rename		
+UG2	Suspension	TOP_SUSPENSION	ShockDigressionFront	SuspensionUpgrade	SUSPENSION_UPGRADE_FRONT	MaxRenderingCompression	0x6EC	rename		
+UG2	Suspension	TOP_SUSPENSION	ShockStiffnessRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR	Progression	0x6F0	rename		
+UG2	Suspension	TOP_SUSPENSION	ShockExtStiffnessRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR	Stiffness	0x6F4	rename		
+UG2	Suspension	TOP_SUSPENSION	SpringProgressionRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR	Damping1	0x6F8	rename		
+UG2	Suspension	TOP_SUSPENSION	ShockValvingRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR	Damping2	0x6FC	rename		
+UG2	Suspension	TOP_SUSPENSION	SwayBarRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR	SwayBarStiffness	0x700	rename		
+UG2	Suspension	TOP_SUSPENSION	TrackWidthRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR	BumpStop1	0x704	rename		
+UG2	Suspension	TOP_SUSPENSION	CounterBiasRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR	BumpStop2	0x708	rename		
+UG2	Suspension	TOP_SUSPENSION	ShockDigressionRear	SuspensionUpgrade	SUSPENSION_UPGRADE_REAR	MaxRenderingCompression	0x70C	rename		
+UG2	Transmission	BASE_TRANSMISSION	ClutchSlip	Transmission	TRANSMISSION	ShiftUpPoint	0x2C0	rename		
+UG2	Transmission	BASE_TRANSMISSION	OptimalShift	Transmission	TRANSMISSION	ShiftDownRPM	0x2C4	rename		
+UG2	Transmission	BASE_TRANSMISSION	FinalDriveRatio	Transmission	TRANSMISSION	FinalDrive1	0x2C8	rename		
+UG2	Transmission	BASE_TRANSMISSION	FinalDriveRatio2	Transmission	TRANSMISSION	FinalDrive2	0x2CC	rename		
+UG2	Transmission	BASE_TRANSMISSION	TorqueSplit	Transmission	TRANSMISSION	TorqueSplit	0x2D0	rename		
+UG2	Transmission	BASE_TRANSMISSION	BurnoutStrength	Transmission	TRANSMISSION	ClutchStiffness	0x2D4	rename		
+UG2	Transmission	BASE_TRANSMISSION	NumberOfGears	Transmission	TRANSMISSION	NumGears	0x2D8	rename		
+UG2	Transmission	BASE_TRANSMISSION	GearEfficiency	Transmission	TRANSMISSION	ShiftSpeed	0x2DC	rename		
+UG2	Transmission	BASE_TRANSMISSION	GearRatioR	Transmission	TRANSMISSION	GearRatioR	0x2E0	rename		
+UG2	Transmission	BASE_TRANSMISSION	GearRatioN	Transmission	TRANSMISSION	GearRatioN	0x2E4	rename		
+UG2	Transmission	BASE_TRANSMISSION	GearRatio1	Transmission	TRANSMISSION	GearRatio1	0x2E8	rename		
+UG2	Transmission	BASE_TRANSMISSION	GearRatio2	Transmission	TRANSMISSION	GearRatio2	0x2EC	rename		
+UG2	Transmission	BASE_TRANSMISSION	GearRatio3	Transmission	TRANSMISSION	GearRatio3	0x2F0	rename		
+UG2	Transmission	BASE_TRANSMISSION	GearRatio4	Transmission	TRANSMISSION	GearRatio4	0x2F4	rename		
+UG2	Transmission	BASE_TRANSMISSION	GearRatio5	Transmission	TRANSMISSION	GearRatio5	0x2F8	rename		
+UG2	Transmission	BASE_TRANSMISSION	GearRatio6	Transmission	TRANSMISSION	GearRatio6	0x2FC	rename		
+UG2	Transmission	STREET_TRANSMISSION	ClutchSlip	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	ShiftUpPoint	0x460	rename		
+UG2	Transmission	STREET_TRANSMISSION	OptimalShift	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	ShiftDownRPM	0x464	rename		
+UG2	Transmission	STREET_TRANSMISSION	FinalDriveRatio	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	FinalDrive1	0x468	rename		
+UG2	Transmission	STREET_TRANSMISSION	FinalDriveRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	FinalDrive2	0x46C	rename		
+UG2	Transmission	STREET_TRANSMISSION	TorqueSplit	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	TorqueSplit	0x470	rename		
+UG2	Transmission	STREET_TRANSMISSION	BurnoutStrength	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	ClutchStiffness	0x474	rename		
+UG2	Transmission	STREET_TRANSMISSION	NumberOfGears	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	NumGears	0x478	rename		
+UG2	Transmission	STREET_TRANSMISSION	GearEfficiency	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	ShiftSpeed	0x47C	rename		
+UG2	Transmission	STREET_TRANSMISSION	GearRatioR	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatioR	0x480	rename		
+UG2	Transmission	STREET_TRANSMISSION	GearRatioN	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatioN	0x484	rename		
+UG2	Transmission	STREET_TRANSMISSION	GearRatio1	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio1	0x488	rename		
+UG2	Transmission	STREET_TRANSMISSION	GearRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio2	0x48C	rename		
+UG2	Transmission	STREET_TRANSMISSION	GearRatio3	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio3	0x490	rename		
+UG2	Transmission	STREET_TRANSMISSION	GearRatio4	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio4	0x494	rename		
+UG2	Transmission	STREET_TRANSMISSION	GearRatio5	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio5	0x498	rename		
+UG2	Transmission	STREET_TRANSMISSION	GearRatio6	TransmissionUpgrade	TRANSMISSION_UPGRADE_STREET	GearRatio6	0x49C	rename		
+UG2	Transmission	PRO_TRANSMISSION	ClutchSlip	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	ShiftUpPoint	0x4A0	rename		
+UG2	Transmission	PRO_TRANSMISSION	OptimalShift	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	ShiftDownRPM	0x4A4	rename		
+UG2	Transmission	PRO_TRANSMISSION	FinalDriveRatio	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	FinalDrive1	0x4A8	rename		
+UG2	Transmission	PRO_TRANSMISSION	FinalDriveRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	FinalDrive2	0x4AC	rename		
+UG2	Transmission	PRO_TRANSMISSION	TorqueSplit	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	TorqueSplit	0x4B0	rename		
+UG2	Transmission	PRO_TRANSMISSION	BurnoutStrength	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	ClutchStiffness	0x4B4	rename		
+UG2	Transmission	PRO_TRANSMISSION	NumberOfGears	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	NumGears	0x4B8	rename		
+UG2	Transmission	PRO_TRANSMISSION	GearEfficiency	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	ShiftSpeed	0x4BC	rename		
+UG2	Transmission	PRO_TRANSMISSION	GearRatioR	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatioR	0x4C0	rename		
+UG2	Transmission	PRO_TRANSMISSION	GearRatioN	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatioN	0x4C4	rename		
+UG2	Transmission	PRO_TRANSMISSION	GearRatio1	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio1	0x4C8	rename		
+UG2	Transmission	PRO_TRANSMISSION	GearRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio2	0x4CC	rename		
+UG2	Transmission	PRO_TRANSMISSION	GearRatio3	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio3	0x4D0	rename		
+UG2	Transmission	PRO_TRANSMISSION	GearRatio4	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio4	0x4D4	rename		
+UG2	Transmission	PRO_TRANSMISSION	GearRatio5	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio5	0x4D8	rename		
+UG2	Transmission	PRO_TRANSMISSION	GearRatio6	TransmissionUpgrade	TRANSMISSION_UPGRADE_PRO	GearRatio6	0x4DC	rename		
+UG2	Transmission	TOP_TRANSMISSION	ClutchSlip	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	ShiftUpPoint	0x4E0	rename		
+UG2	Transmission	TOP_TRANSMISSION	OptimalShift	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	ShiftDownRPM	0x4E4	rename		
+UG2	Transmission	TOP_TRANSMISSION	FinalDriveRatio	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	FinalDrive1	0x4E8	rename		
+UG2	Transmission	TOP_TRANSMISSION	FinalDriveRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	FinalDrive2	0x4EC	rename		
+UG2	Transmission	TOP_TRANSMISSION	TorqueSplit	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	TorqueSplit	0x4F0	rename		
+UG2	Transmission	TOP_TRANSMISSION	BurnoutStrength	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	ClutchStiffness	0x4F4	rename		
+UG2	Transmission	TOP_TRANSMISSION	NumberOfGears	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	NumGears	0x4F8	rename		
+UG2	Transmission	TOP_TRANSMISSION	GearEfficiency	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	ShiftSpeed	0x4FC	rename		
+UG2	Transmission	TOP_TRANSMISSION	GearRatioR	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatioR	0x500	rename		
+UG2	Transmission	TOP_TRANSMISSION	GearRatioN	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatioN	0x504	rename		
+UG2	Transmission	TOP_TRANSMISSION	GearRatio1	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio1	0x508	rename		
+UG2	Transmission	TOP_TRANSMISSION	GearRatio2	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio2	0x50C	rename		
+UG2	Transmission	TOP_TRANSMISSION	GearRatio3	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio3	0x510	rename		
+UG2	Transmission	TOP_TRANSMISSION	GearRatio4	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio4	0x514	rename		
+UG2	Transmission	TOP_TRANSMISSION	GearRatio5	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio5	0x518	rename		
+UG2	Transmission	TOP_TRANSMISSION	GearRatio6	TransmissionUpgrade	TRANSMISSION_UPGRADE_EXTREME	GearRatio6	0x51C	rename		
+UG2	RPM	BASE_RPM	IdleRPMAdd	Engine	ENGINE	IdleRPM	0x300	rename		
+UG2	RPM	BASE_RPM	RedLineRPMAdd	Engine	ENGINE	RedLineRPM	0x304	rename		
+UG2	RPM	BASE_RPM	MaxRPMAdd	Engine	ENGINE	MaxRPM	0x308	rename		
+UG2	RPM	STREET_RPM	IdleRPMAdd	EngineUpgrade	ENGINE_UPGRADE_PRO	IdleRPMAdjust	0x560	rename		
+UG2	RPM	STREET_RPM	RedLineRPMAdd	EngineUpgrade	ENGINE_UPGRADE_PRO	RedLineRPMAdjust	0x564	rename		
+UG2	RPM	STREET_RPM	MaxRPMAdd	EngineUpgrade	ENGINE_UPGRADE_PRO	MaxRPMAdjust	0x568	rename		
+UG2	RPM	PRO_RPM	IdleRPMAdd	EngineUpgrade	ENGINE_UPGRADE_EXTREME	IdleRPMAdjust	0x5A0	rename		
+UG2	RPM	PRO_RPM	RedLineRPMAdd	EngineUpgrade	ENGINE_UPGRADE_EXTREME	RedLineRPMAdjust	0x5A4	rename		
+UG2	RPM	PRO_RPM	MaxRPMAdd	EngineUpgrade	ENGINE_UPGRADE_EXTREME	MaxRPMAdjust	0x5A8	rename		
+UG2	RPM	TOP_RPM	IdleRPMAdd	ECUUpgrade	ECU_UPGRADE	IdleRPMAdjust	0x5E0	rename		
+UG2	RPM	TOP_RPM	RedLineRPMAdd	ECUUpgrade	ECU_UPGRADE	RedLineRPMAdjust	0x5E4	rename		
+UG2	RPM	TOP_RPM	MaxRPMAdd	ECUUpgrade	ECU_UPGRADE	MaxRPMAdjust	0x5E8	rename		
+UG2	ECU	STREET_ECU	ECUx1000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust1	0x570	rename		
+UG2	ECU	STREET_ECU	ECUx2000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust2	0x574	rename		
+UG2	ECU	STREET_ECU	ECUx3000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust3	0x578	rename		
+UG2	ECU	STREET_ECU	ECUx4000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust4	0x57C	rename		
+UG2	ECU	STREET_ECU	ECUx5000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust5	0x580	rename		
+UG2	ECU	STREET_ECU	ECUx6000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust6	0x584	rename		
+UG2	ECU	STREET_ECU	ECUx7000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust7	0x588	rename		
+UG2	ECU	STREET_ECU	ECUx8000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust8	0x58C	rename		
+UG2	ECU	STREET_ECU	ECUx9000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	TorqueCurveAdjust9	0x590	rename		
+UG2	ECU	STREET_ECU	ECUx10000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	EngineBrakingAdjust1	0x594	rename		
+UG2	ECU	STREET_ECU	ECUx11000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	EngineBrakingAdjust2	0x598	rename		
+UG2	ECU	STREET_ECU	ECUx12000Add	EngineUpgrade	ENGINE_UPGRADE_PRO	EngineBrakingAdjust3	0x59C	rename		
+UG2	ECU	PRO_ECU	ECUx1000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust1	0x5B0	rename		
+UG2	ECU	PRO_ECU	ECUx2000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust2	0x5B4	rename		
+UG2	ECU	PRO_ECU	ECUx3000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust3	0x5B8	rename		
+UG2	ECU	PRO_ECU	ECUx4000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust4	0x5BC	rename		
+UG2	ECU	PRO_ECU	ECUx5000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust5	0x5C0	rename		
+UG2	ECU	PRO_ECU	ECUx6000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust6	0x5C4	rename		
+UG2	ECU	PRO_ECU	ECUx7000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust7	0x5C8	rename		
+UG2	ECU	PRO_ECU	ECUx8000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust8	0x5CC	rename		
+UG2	ECU	PRO_ECU	ECUx9000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	TorqueCurveAdjust9	0x5D0	rename		
+UG2	ECU	PRO_ECU	ECUx10000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	EngineBrakingAdjust1	0x5D4	rename		
+UG2	ECU	PRO_ECU	ECUx11000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	EngineBrakingAdjust2	0x5D8	rename		
+UG2	ECU	PRO_ECU	ECUx12000Add	EngineUpgrade	ENGINE_UPGRADE_EXTREME	EngineBrakingAdjust3	0x5DC	rename		
+UG2	ECU	TOP_ECU	ECUx1000Add	ECUUpgrade	ECU_UPGRADE	TorqueCurveAdjust1	0x5F0	rename		
+UG2	ECU	TOP_ECU	ECUx2000Add	ECUUpgrade	ECU_UPGRADE	TorqueCurveAdjust2	0x5F4	rename		
+UG2	ECU	TOP_ECU	ECUx3000Add	ECUUpgrade	ECU_UPGRADE	TorqueCurveAdjust3	0x5F8	rename		
+UG2	ECU	TOP_ECU	ECUx4000Add	ECUUpgrade	ECU_UPGRADE	TorqueCurveAdjust4	0x5FC	rename		
+UG2	ECU	TOP_ECU	ECUx5000Add	ECUUpgrade	ECU_UPGRADE	TorqueCurveAdjust5	0x600	rename		
+UG2	ECU	TOP_ECU	ECUx6000Add	ECUUpgrade	ECU_UPGRADE	TorqueCurveAdjust6	0x604	rename		
+UG2	ECU	TOP_ECU	ECUx7000Add	ECUUpgrade	ECU_UPGRADE	TorqueCurveAdjust7	0x608	rename		
+UG2	ECU	TOP_ECU	ECUx8000Add	ECUUpgrade	ECU_UPGRADE	TorqueCurveAdjust8	0x60C	rename		
+UG2	ECU	TOP_ECU	ECUx9000Add	ECUUpgrade	ECU_UPGRADE	TorqueCurveAdjust9	0x610	rename		
+UG2	ECU	TOP_ECU	ECUx10000Add	ECUUpgrade	ECU_UPGRADE	EngineBrakingAdjust1	0x614	rename		
+UG2	ECU	TOP_ECU	ECUx11000Add	ECUUpgrade	ECU_UPGRADE	EngineBrakingAdjust2	0x618	rename		
+UG2	ECU	TOP_ECU	ECUx12000Add	ECUUpgrade	ECU_UPGRADE	EngineBrakingAdjust3	0x61C	rename		
+UG2	Engine	BASE_ENGINE	SpeedRefreshRate	Engine	ENGINE	MomentOfInertia	0x30C	rename		
+UG2	Engine	BASE_ENGINE	EngineTorque1	Engine	ENGINE	TorqueCurve1	0x310	rename		
+UG2	Engine	BASE_ENGINE	EngineTorque2	Engine	ENGINE	TorqueCurve2	0x314	rename		
+UG2	Engine	BASE_ENGINE	EngineTorque3	Engine	ENGINE	TorqueCurve3	0x318	rename		
+UG2	Engine	BASE_ENGINE	EngineTorque4	Engine	ENGINE	TorqueCurve4	0x31C	rename		
+UG2	Engine	BASE_ENGINE	EngineTorque5	Engine	ENGINE	TorqueCurve5	0x320	rename		
+UG2	Engine	BASE_ENGINE	EngineTorque6	Engine	ENGINE	TorqueCurve6	0x324	rename		
+UG2	Engine	BASE_ENGINE	EngineTorque7	Engine	ENGINE	TorqueCurve7	0x328	rename		
+UG2	Engine	BASE_ENGINE	EngineTorque8	Engine	ENGINE	TorqueCurve8	0x32C	rename		
+UG2	Engine	BASE_ENGINE	EngineTorque9	Engine	ENGINE	TorqueCurve9	0x330	rename		
+UG2	Engine	BASE_ENGINE	EngineBraking1	Engine	ENGINE	TurboTorqueCurve1	0x334	rename		
+UG2	Engine	BASE_ENGINE	EngineBraking2	Engine	ENGINE	TurboTorqueCurve2	0x338	rename		
+UG2	Engine	BASE_ENGINE	EngineBraking3	Engine	ENGINE	TurboTorqueCurve3	0x33C	rename		
+UG2	Engine	TOP_ENGINE	SpeedRefreshRate	EngineUpgrade	ENGINE_UPGRADE_STREET	MomentOfInertiaAdjust	0x52C	rename, see note	old code also wrote copies at 0x56C (x 0.3333), 0x5AC (x 0.6667), 0x5EC (x 1); those offsets are now their own fields	EngineUpgrade|ENGINE_UPGRADE_PRO|MomentOfInertiaAdjust|*1/3;EngineUpgrade|ENGINE_UPGRADE_EXTREME|MomentOfInertiaAdjust|*2/3;ECUUpgrade|ECU_UPGRADE|MomentOfInertiaAdjust|*1/1
+UG2	Engine	TOP_ENGINE	EngineTorque1	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust1	0x530	rename, see note	old code also wrote copies at 0x3E0 (x 0.3333), 0x404 (x 0.3333); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|EngineTorqueAdditive1|*1/3;JunkmanUpgrade|JUNKMAN_UPGRADE|ECUTorqueAdditive1|*1/3
+UG2	Engine	TOP_ENGINE	EngineTorque2	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust2	0x534	rename, see note	old code also wrote copies at 0x3E4 (x 0.3333), 0x408 (x 0.3333); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|EngineTorqueAdditive2|*1/3;JunkmanUpgrade|JUNKMAN_UPGRADE|ECUTorqueAdditive2|*1/3
+UG2	Engine	TOP_ENGINE	EngineTorque3	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust3	0x538	rename, see note	old code also wrote copies at 0x3E8 (x 0.3333), 0x40C (x 0.3333); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|EngineTorqueAdditive3|*1/3;JunkmanUpgrade|JUNKMAN_UPGRADE|ECUTorqueAdditive3|*1/3
+UG2	Engine	TOP_ENGINE	EngineTorque4	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust4	0x53C	rename, see note	old code also wrote copies at 0x3EC (x 0.3333), 0x410 (x 0.3333); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|EngineTorqueAdditive4|*1/3;JunkmanUpgrade|JUNKMAN_UPGRADE|ECUTorqueAdditive4|*1/3
+UG2	Engine	TOP_ENGINE	EngineTorque5	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust5	0x540	rename, see note	old code also wrote copies at 0x3F0 (x 0.3333), 0x414 (x 0.3333); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|EngineTorqueAdditive5|*1/3;JunkmanUpgrade|JUNKMAN_UPGRADE|ECUTorqueAdditive5|*1/3
+UG2	Engine	TOP_ENGINE	EngineTorque6	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust6	0x544	rename, see note	old code also wrote copies at 0x3F4 (x 0.3333), 0x418 (x 0.3333); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|EngineTorqueAdditive6|*1/3;JunkmanUpgrade|JUNKMAN_UPGRADE|ECUTorqueAdditive6|*1/3
+UG2	Engine	TOP_ENGINE	EngineTorque7	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust7	0x548	rename, see note	old code also wrote copies at 0x3F8 (x 0.3333), 0x41C (x 0.3333); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|EngineTorqueAdditive7|*1/3;JunkmanUpgrade|JUNKMAN_UPGRADE|ECUTorqueAdditive7|*1/3
+UG2	Engine	TOP_ENGINE	EngineTorque8	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust8	0x54C	rename, see note	old code also wrote copies at 0x3FC (x 0.3333), 0x420 (x 0.3333); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|EngineTorqueAdditive8|*1/3;JunkmanUpgrade|JUNKMAN_UPGRADE|ECUTorqueAdditive8|*1/3
+UG2	Engine	TOP_ENGINE	EngineTorque9	EngineUpgrade	ENGINE_UPGRADE_STREET	TorqueCurveAdjust9	0x550	rename, see note	old code also wrote copies at 0x400 (x 0.3333), 0x424 (x 0.3333); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|EngineTorqueAdditive9|*1/3;JunkmanUpgrade|JUNKMAN_UPGRADE|ECUTorqueAdditive9|*1/3
+UG2	Engine	TOP_ENGINE	EngineBraking1	EngineUpgrade	ENGINE_UPGRADE_STREET	EngineBrakingAdjust1	0x554	rename		
+UG2	Engine	TOP_ENGINE	EngineBraking2	EngineUpgrade	ENGINE_UPGRADE_STREET	EngineBrakingAdjust2	0x558	rename		
+UG2	Engine	TOP_ENGINE	EngineBraking3	EngineUpgrade	ENGINE_UPGRADE_STREET	EngineBrakingAdjust3	0x55C	rename		
+UG2	Turbo	BASE_TURBO	TurboBraking	Engine	ENGINE	TurboTorqueCurve4	0x340	rename		
+UG2	Turbo	BASE_TURBO	TurboVacuum	Engine	ENGINE	TurboTorqueCurve5	0x344	rename		
+UG2	Turbo	BASE_TURBO	TurboHeatHigh	Engine	ENGINE	TurboTorqueCurve6	0x348	rename		
+UG2	Turbo	BASE_TURBO	TurboHeatLow	Engine	ENGINE	TurboTorqueCurve7	0x34C	rename		
+UG2	Turbo	BASE_TURBO	TurboHighBoost	Engine	ENGINE	TurboTorqueCurve8	0x350	rename		
+UG2	Turbo	BASE_TURBO	TurboLowBoost	Engine	ENGINE	TurboTorqueCurve9	0x354	rename		
+UG2	Turbo	BASE_TURBO	TurboSpool	Engine	ENGINE	EngineBraking1	0x358	rename		
+UG2	Turbo	BASE_TURBO	TurboSpoolTimeDown	Engine	ENGINE	EngineBraking2	0x35C	rename		
+UG2	Turbo	BASE_TURBO	TurboSpoolTimeUp	Engine	ENGINE	EngineBraking3	0x360	rename		
+UG2	Turbo	TOP_TURBO	TurboBraking	TurboUpgrade	TURBO_UPGRADE	TorqueAdditive1	0x620	rename, see note	old code also wrote copies at 0x428 (x 0.1); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|TurboTorqueAdditive1|*1/10
+UG2	Turbo	TOP_TURBO	TurboVacuum	TurboUpgrade	TURBO_UPGRADE	TorqueAdditive2	0x624	rename, see note	old code also wrote copies at 0x42C (x 0.1); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|TurboTorqueAdditive2|*1/10
+UG2	Turbo	TOP_TURBO	TurboHeatHigh	TurboUpgrade	TURBO_UPGRADE	TorqueAdditive3	0x628	rename, see note	old code also wrote copies at 0x430 (x 0.1); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|TurboTorqueAdditive3|*1/10
+UG2	Turbo	TOP_TURBO	TurboHeatLow	TurboUpgrade	TURBO_UPGRADE	TorqueAdditive4	0x62C	rename, see note	old code also wrote copies at 0x434 (x 0.1); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|TurboTorqueAdditive4|*1/10
+UG2	Turbo	TOP_TURBO	TurboHighBoost	TurboUpgrade	TURBO_UPGRADE	TorqueAdditive5	0x630	rename, see note	old code also wrote copies at 0x438 (x 0.1); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|TurboTorqueAdditive5|*1/10
+UG2	Turbo	TOP_TURBO	TurboLowBoost	TurboUpgrade	TURBO_UPGRADE	TorqueAdditive6	0x634	rename, see note	old code also wrote copies at 0x43C (x 0.1); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|TurboTorqueAdditive6|*1/10
+UG2	Turbo	TOP_TURBO	TurboSpool	TurboUpgrade	TURBO_UPGRADE	TorqueAdditive7	0x638	rename, see note	old code also wrote copies at 0x440 (x 0.1); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|TurboTorqueAdditive7|*1/10
+UG2	Turbo	TOP_TURBO	TurboSpoolTimeDown	TurboUpgrade	TURBO_UPGRADE	TorqueAdditive8	0x63C	rename, see note	old code also wrote copies at 0x444 (x 0.1); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|TurboTorqueAdditive8|*1/10
+UG2	Turbo	TOP_TURBO	TurboSpoolTimeUp	TurboUpgrade	TURBO_UPGRADE	TorqueAdditive9	0x640	rename, see note	old code also wrote copies at 0x448 (x 0.1); those offsets are now their own fields	JunkmanUpgrade|JUNKMAN_UPGRADE|TurboTorqueAdditive9|*1/10
+UG2	Brakes	BASE_BRAKES	FrontDownForce	Aero	AERO	FrontDownforce	0x374	rename		
+UG2	Brakes	BASE_BRAKES	RearDownForce	Aero	AERO	RearDownforce	0x378	rename		
+UG2	Brakes	BASE_BRAKES	BumpJumpForce	Aero	AERO	AutoBalanceDownforce	0x37C	rename		
+UG2	Brakes	BASE_BRAKES	SteeringRatio	Brake	BRAKE	Steering	0x380	rename		
+UG2	Brakes	BASE_BRAKES	BrakeStrength	Brake	BRAKE	Brake	0x384	rename		
+UG2	Brakes	BASE_BRAKES	HandBrakeStrength	Brake	BRAKE	EBrake	0x388	rename		
+UG2	Brakes	BASE_BRAKES	BrakeBias	Brake	BRAKE	BrakeBias	0x38C	rename		
+UG2	Brakes	TOP_BRAKES	FrontDownForce	GroundEffectsUpgrade	GROUND_EFFECTS_UPGRADE	FrontDownforceAdjust	0x6B0	rename		
+UG2	Brakes	TOP_BRAKES	RearDownForce	SpoilerUpgrade	SPOILER_UPGRADE	RearDownforceAdjust	0x6A4	rename, see note	old code also wrote copies at 0x6B4 (x 1); those offsets are now their own fields	GroundEffectsUpgrade|GROUND_EFFECTS_UPGRADE|RearDownforceAdjust|*1/1
+UG2	Brakes	TOP_BRAKES	BumpJumpForce	SpoilerUpgrade	SPOILER_UPGRADE	AutoBalanceAdjust	0x6A8	rename, see note	old code also wrote copies at 0x6B8 (x 1); those offsets are now their own fields	GroundEffectsUpgrade|GROUND_EFFECTS_UPGRADE|AutoBalanceAdjust|*1/1
+UG2	Brakes	TOP_BRAKES	SteeringRatio	BrakeUpgrade	BRAKE_UPGRADE	Steering	0x6CC	rename		
+UG2	Brakes	TOP_BRAKES	BrakeStrength	BrakeUpgrade	BRAKE_UPGRADE	Brake	0x6C0	rename		
+UG2	Brakes	TOP_BRAKES	HandBrakeStrength	BrakeUpgrade	BRAKE_UPGRADE	EBrake	0x6C4	rename		
+UG2	Brakes	TOP_BRAKES	BrakeBias	BrakeUpgrade	BRAKE_UPGRADE	BrakeBias	0x6C8	rename		
+UG2	WeightReduction	TOP_WEIGHT_REDUCTION	WeightReductionMassMultiplier	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE	FractionOfBaseWeight	0x450	rename		
+UG2	WeightReduction	TOP_WEIGHT_REDUCTION	WeightReductionGripAddon	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE	ForwardCOGAdjustment	0x454	rename		
+UG2	WeightReduction	TOP_WEIGHT_REDUCTION	WeightReductionHandlingRating	WeightReductionUpgrade	WEIGHT_REDUCTION_UPGRADE	InertiaTensorZExtend	0x458	rename		
+UG2	NOS	TOP_NITROUS	NOSCapacity	NitrousUpgrade	NITROUS_UPGRADE	TotalNOS	0x690	rename		
+UG2	NOS	TOP_NITROUS	NOSUnknown	NitrousUpgrade	NITROUS_UPGRADE	NumBursts	0x694	rename		
+UG2	NOS	TOP_NITROUS	NOSTorqueBoost	NitrousUpgrade	NITROUS_UPGRADE	TorqueAdditive	0x69C	rename		
+UG2	DriftControl	DRIFT_ADD_CONTROL	DriftAdditionalYawControl1	JunkmanUpgrade	JUNKMAN_UPGRADE	WeightReduction	0x3C0	rename		
+UG2	DriftControl	DRIFT_ADD_CONTROL	DriftAdditionalYawControl2	JunkmanUpgrade	JUNKMAN_UPGRADE	DriveTrainTorqueSplit	0x3C4	rename		
+UG2	DriftControl	DRIFT_ADD_CONTROL	DriftAdditionalYawControl3	JunkmanUpgrade	JUNKMAN_UPGRADE	NOSTorqueAdditive	0x3C8	rename		
+UG2	DriftControl	DRIFT_ADD_CONTROL	DriftAdditionalYawControl4	JunkmanUpgrade	JUNKMAN_UPGRADE	BrakeAdditive	0x3CC	rename		
+UG2	DriftControl	DRIFT_ADD_CONTROL	DriftAdditionalYawControl5	JunkmanUpgrade	JUNKMAN_UPGRADE	StaticFrictionAdditive1	0x3D0	rename		
+UG2	DriftControl	DRIFT_ADD_CONTROL	DriftAdditionalYawControl6	JunkmanUpgrade	JUNKMAN_UPGRADE	StaticFrictionAdditive2	0x3D4	rename		
+UG2	DriftControl	DRIFT_ADD_CONTROL	DriftAdditionalYawControl7	JunkmanUpgrade	JUNKMAN_UPGRADE	DynamicFrictionAdditive1	0x3D8	rename		
+UG2	DriftControl	DRIFT_ADD_CONTROL	DriftAdditionalYawControl8	JunkmanUpgrade	JUNKMAN_UPGRADE	DynamicFrictionAdditive2	0x3DC	rename		

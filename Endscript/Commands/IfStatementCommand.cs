@@ -66,6 +66,8 @@ namespace Endscript.Commands
 				eLogicType.incareer_value_equals => new InCareerValueEqualsLogicalCheck(),
 				eLogicType.texture_value_equals => new TextureValueEqualsLogicalCheck(),
 				eLogicType.string_value_equals => new StringValueEqualsLogicalCheck(),
+				eLogicType.ini_exists => new IniExistsLogicalCheck(),
+				eLogicType.ini_equals => new IniEqualsLogicalCheck(),
 				_ => new CollectionExistsLogicalCheck(),
 			};
 

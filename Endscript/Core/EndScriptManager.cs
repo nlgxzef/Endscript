@@ -19,6 +19,7 @@ namespace Endscript.Core
 		private readonly Stack<ISelectable> _stack;
 		private int _index = -1;
 		private bool _waiting_selection;
+		private bool _waiting_infobox;
 		private bool _stop_errors;
 
 		public IEnumerable<EndError> Errors => this._errors;
@@ -47,7 +48,8 @@ namespace Endscript.Core
 		/// means all commands have been executed without errors. When returns <see cref="false"/> 
 		/// that means <see cref="EndScriptManager"/> is waiting for user input in the current 
 		/// <see cref="ISelectable"/> command. When user makes selection, the method has to be 
-		/// called again in order to continue execution.
+		/// called again in order to continue execution. The same applies to <see cref="InfoboxCommand"/>:
+		/// execution pauses so the caller can show the message, then continues on the next call.
 		/// </summary>
 		/// <returns></returns>
 		public bool ProcessScript()
@@ -91,6 +93,14 @@ namespace Endscript.Core
 						var option = select.Options[select.Choice];
 						this._index = option.Start;
 						if (this._index == -1) throw new Exception($"Missing optional command '{option.Name}'");
+
+					}
+
+					else if (command is InfoboxCommand) // pause so the caller can display the message
+					{
+
+						if (this._waiting_infobox) this._waiting_infobox = false;
+						else { this._waiting_infobox = true; return false; }
 
 					}
 
@@ -203,6 +213,7 @@ namespace Endscript.Core
 					this._errors.Add(new EndError()
 					{
 						Error = e.GetLowestMessage(),
+						IsWarning = e is EndscriptWarningException,
 						Filename = command.Filename,
 						Line = command.Line,
 						Index = command.Index,

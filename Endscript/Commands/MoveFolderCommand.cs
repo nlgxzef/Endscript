@@ -54,57 +54,55 @@ namespace Endscript.Commands
 				? Path.Combine(map.Directory, this._path_to)
 				: Path.Combine(map.Profile.Directory, this._path_to);
 
-			if (!Directory.Exists(this._path_from))
+			if (!SaveRedirect.DirectoryExists(this._path_from))
 			{
 
 				throw new DirectoryNotFoundException($"Directory with path {this._path_from} does not exist");
 
 			}
 
-            CopyDirectory(this._path_from, this._path_to, true);
+            using var save = new SaveTransaction(map.Profile.Directory);
+            CopyDirectory(this._path_from, this._path_to, true, save);
+            save.Commit(); // the whole folder, or none of it
         }
 
-		public void CopyDirectory(string sourceDir, string destinationDir, bool recursive)
+		private void CopyDirectory(string sourceDir, string destinationDir, bool recursive, SaveTransaction save)
         {
-            // Get information about the source directory
-            var dir = new DirectoryInfo(sourceDir);
-
             // Cache directories before we start copying
-            DirectoryInfo[] dirs = dir.GetDirectories();
+            string[] dirs = SaveRedirect.GetDirectories(sourceDir);
 
             // Create the destination directory if it doesn't exist
-            if (!Directory.Exists(destinationDir))
+            if (!SaveRedirect.DirectoryExists(destinationDir))
             {
-                Directory.CreateDirectory(destinationDir);
+                SaveRedirect.CreateDirectory(destinationDir);
             }
 
             // Get the files in the source directory and copy to the destination directory
-            foreach (FileInfo file in dir.GetFiles())
+            foreach (string file in SaveRedirect.GetFiles(sourceDir))
             {
-                string targetFilePath = Path.Combine(destinationDir, file.Name);
+                string targetFilePath = Path.Combine(destinationDir, Path.GetFileName(file));
 
-				if (this._import == eImportType.negate && File.Exists(targetFilePath)) continue; // Skip existing files if negate
+				if (this._import == eImportType.negate && SaveRedirect.FileExists(targetFilePath)) continue; // Skip existing files if negate
 
                 // Override if the file exists in the destination
-				if (!File.Exists(targetFilePath))
+				if (!SaveRedirect.FileExists(targetFilePath))
 				{
-					file.CopyTo(targetFilePath, true);
+					save.Copy(file, targetFilePath, replaceProtected: true);
                 }
 				else
 				{
-					var info = new FileInfo(targetFilePath);
-					info.IsReadOnly = false;
-					file.CopyTo(targetFilePath, true);
+					// Clear read-only/hidden/system flags; Windows refuses to overwrite hidden files
+					save.Copy(file, targetFilePath, replaceProtected: true);
                 }
             }
 
             // If recursive and copying subdirectories, recursively call this method
             if (recursive)
             {
-                foreach (DirectoryInfo subDir in dirs)
+                foreach (string subDir in dirs)
                 {
-                    string newDestinationDir = Path.Combine(destinationDir, subDir.Name);
-                    CopyDirectory(subDir.FullName, newDestinationDir, true);
+                    string newDestinationDir = Path.Combine(destinationDir, Path.GetFileName(subDir));
+                    CopyDirectory(subDir, newDestinationDir, true, save);
                 }
             }
         }

@@ -7,6 +7,7 @@ using Endscript.Commands;
 using Endscript.Profiles;
 using Endscript.Exceptions;
 using CoreExtensions.Text;
+using Nikki.Utils;
 
 
 
@@ -199,7 +200,7 @@ namespace Endscript.Core
 
 			}
 
-			using var br = new BinaryReader(File.Open(filename, FileMode.Open, FileAccess.Read));
+			using var br = new EndiannessAwareBinaryReader(File.Open(filename, FileMode.Open, FileAccess.Read));
 			sdb.Database.Import(type, br);
 		}
 	}

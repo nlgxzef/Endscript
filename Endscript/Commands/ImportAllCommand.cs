@@ -5,6 +5,7 @@ using Endscript.Enums;
 using Endscript.Helpers;
 using Endscript.Exceptions;
 using Nikki.Reflection.Abstract;
+using Nikki.Utils;
 
 
 
@@ -60,23 +61,30 @@ namespace Endscript.Commands
 
 			var path = Path.Combine(map.Directory, this._path);
 
-			if (!Directory.Exists(path))
+			if (!SaveRedirect.DirectoryExists(path))
 			{
 
 				throw new DirectoryNotFoundException($"Directory with path {path} does not exist");
 
 			}
 
-			foreach (var file in Directory.GetFiles(path))
+			try
 			{
 
-				var count = manager.Count;
-				using var br = new BinaryReader(File.Open(file, FileMode.Open, FileAccess.Read));
-				manager.Import(EnumConverter.ImportToSerialize(this._type), br);
+				foreach (var file in SaveRedirect.GetFiles(path))
+				{
 
-				if (manager.Count == count) continue; // if was override/negated/synchronized
-				var collection = manager[^1] as Collectable; // if entirely new, add to the map
-				map.AddCollection(this._filename, this._manager, collection.CollectionName, collection);
+					using var br = new EndiannessAwareBinaryReader(File.Open(SaveRedirect.Read(file), FileMode.Open, FileAccess.Read));
+					manager.Import(EnumConverter.ImportToSerialize(this._type), br);
+
+				}
+
+			}
+			finally
+			{
+
+				// Also when a file fails, as the ones before it are imported
+				map.RefreshManager(this._filename, manager);
 
 			}
 		}

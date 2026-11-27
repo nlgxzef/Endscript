@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using Nikki.Core;
+using Endscript.Core;
 using Nikki.Utils;
 using Nikki.Reflection.Enum;
 using CoreExtensions.IO;
@@ -30,13 +31,14 @@ namespace Endscript.Streamable
             var lxry = Path.Combine(directory, this.LXRY);
             var streamlxry = Path.Combine(directory, this.STREAMLXRY);
 
-            if (!File.Exists(lxry)) throw new FileNotFoundException($"File {lxry} does not exist");
-            if (!File.Exists(streamlxry)) throw new FileNotFoundException($"File {streamlxry} does not exist");
+            if (!SaveRedirect.FileExists(lxry)) throw new FileNotFoundException($"File {lxry} does not exist");
+            if (!SaveRedirect.FileExists(streamlxry)) throw new FileNotFoundException($"File {streamlxry} does not exist");
 
             this._directory = Path.Combine(directory, dest);
-            Directory.CreateDirectory(this._directory);
+            SaveRedirect.CreateDirectory(this._directory);
+            using var save = new SaveTransaction(directory);
 
-            using (var br = new BinaryReader(File.Open(lxry, FileMode.Open, FileAccess.Read)))
+            using (var br = new BinaryReader(File.Open(SaveRedirect.Read(lxry), FileMode.Open, FileAccess.Read)))
 			{
 
                 while (br.BaseStream.Position < br.BaseStream.Length)
@@ -67,7 +69,7 @@ namespace Endscript.Streamable
 
 			}
 
-            using (var br = new BinaryReader(File.Open(streamlxry, FileMode.Open, FileAccess.Read)))
+            using (var br = new BinaryReader(File.Open(SaveRedirect.Read(streamlxry), FileMode.Open, FileAccess.Read)))
 			{
 
                 for (int i = 0; i < this._sections.Length; ++i)
@@ -75,7 +77,7 @@ namespace Endscript.Streamable
 
                     var section = this._sections[i];
                     var totalpath = Path.Combine(this._directory, section.GetName());
-                    Directory.CreateDirectory(totalpath);
+                    SaveRedirect.CreateDirectory(totalpath);
 
                     br.BaseStream.Position = section.FileOffset;
                     var array = br.ReadBytes(section.Size);
@@ -83,14 +85,14 @@ namespace Endscript.Streamable
                     var dataPath = Path.Combine(totalpath, "DATA.BIN");
                     var setsPath = Path.Combine(totalpath, "Settings.end");
 
-                    File.WriteAllBytes(dataPath, array);
-                    File.WriteAllText(setsPath, CarbonStreamingSection.Serialize(section));
+                    File.WriteAllBytes(save.Stage(dataPath), array);
+                    File.WriteAllText(save.Stage(setsPath), CarbonStreamingSection.Serialize(section));
 
 				}
 
 			}
 
-            using (var sw = new StreamWriter(File.Open(Path.Combine(this._directory, "Sections.end"), FileMode.Create, FileAccess.Write)))
+            using (var sw = new StreamWriter(File.Open(save.Stage(Path.Combine(this._directory, "Sections.end")), FileMode.Create, FileAccess.Write)))
 			{
 
                 sw.WriteLine("[VERSN5]");
@@ -104,6 +106,8 @@ namespace Endscript.Streamable
 				}
 
 			}
+
+            save.Commit();
         }
 
 		public override void Save(string directory, string src)
@@ -111,15 +115,15 @@ namespace Endscript.Streamable
             var lxry = Path.Combine(directory, this.LXRY);
             var streamlxry = Path.Combine(directory, this.STREAMLXRY);
 
-            if (!File.Exists(lxry)) throw new FileNotFoundException($"File {lxry} does not exist");
+            if (!SaveRedirect.FileExists(lxry)) throw new FileNotFoundException($"File {lxry} does not exist");
 
             this._directory = Path.Combine(directory, src);
-            if (!Directory.Exists(this._directory)) throw new DirectoryNotFoundException($"Folder {this._directory} does not exist");
+            if (!SaveRedirect.DirectoryExists(this._directory)) throw new DirectoryNotFoundException($"Folder {this._directory} does not exist");
 
             var sectionsPath = Path.Combine(this._directory, "Sections.end");
-            if (!File.Exists(sectionsPath)) throw new FileNotFoundException($"Section.end file does not exist");
+            if (!SaveRedirect.FileExists(sectionsPath)) throw new FileNotFoundException($"Section.end file does not exist");
 
-            var sectionList = File.ReadAllLines(sectionsPath);
+            var sectionList = File.ReadAllLines(SaveRedirect.Read(sectionsPath));
             if (sectionList is null || sectionList.Length < 1) throw new Exception("Sections.end has no information");
             if (sectionList[0] != "[VERSN5]") throw new Exception("Sections.end file is not a Version 5 endscript");
             
@@ -136,7 +140,10 @@ namespace Endscript.Streamable
 
             this._sections = new CarbonStreamingSection[sectionNames.Count];
 
-            using (var bw = new BinaryWriter(File.Open(streamlxry, FileMode.Create, FileAccess.Write)))
+            // The stream file and its location file only work as a pair
+            using var save = new SaveTransaction(directory);
+
+            using (var bw = new BinaryWriter(File.Open(save.Stage(streamlxry), FileMode.Create, FileAccess.Write)))
             {
 
                 for (int i = 0; i < sectionNames.Count; ++i)
@@ -146,8 +153,8 @@ namespace Endscript.Streamable
                     var dataPath = Path.Combine(dir, "DATA.BIN");
                     var setsPath = Path.Combine(dir, "Settings.end");
 
-                    var array = File.ReadAllBytes(dataPath);
-                    var section = CarbonStreamingSection.Deserialize(File.ReadAllText(setsPath));
+                    var array = File.ReadAllBytes(SaveRedirect.Read(dataPath));
+                    var section = CarbonStreamingSection.Deserialize(File.ReadAllText(SaveRedirect.Read(setsPath)));
 
                     section.FileOffset = (uint)bw.BaseStream.Position;
                     section.Size = array.Length;
@@ -161,11 +168,11 @@ namespace Endscript.Streamable
 
             }
 
-            var mainFile = File.ReadAllBytes(lxry);
+            var mainFile = File.ReadAllBytes(SaveRedirect.Read(lxry));
 
             using (var ms = new MemoryStream(mainFile))
             using (var br = new BinaryReader(ms))
-            using (var bw = new BinaryWriter(File.Open(lxry, FileMode.Create, FileAccess.Write)))
+            using (var bw = new BinaryWriter(File.Open(save.Stage(lxry), FileMode.Create, FileAccess.Write)))
 			{
 
                 while (br.BaseStream.Position < br.BaseStream.Length)
@@ -203,6 +210,8 @@ namespace Endscript.Streamable
 				}
 
 			}
+
+            save.Commit();
         }
     }
 

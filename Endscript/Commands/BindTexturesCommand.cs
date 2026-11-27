@@ -1,4 +1,5 @@
-﻿using System;
+﻿using System.Linq;
+using System;
 using System.IO;
 using Endscript.Core;
 using Endscript.Enums;
@@ -51,7 +52,7 @@ namespace Endscript.Commands
 
 				var directory = Path.Combine(map.Directory, this._path);
 				
-				if (!Directory.Exists(directory))
+				if (!SaveRedirect.DirectoryExists(directory))
 				{
 
 					throw new DirectoryNotFoundException($"Directory with path {directory} does not exist");
@@ -76,7 +77,7 @@ namespace Endscript.Commands
 			try
 			{
 
-				foreach (var file in Directory.GetFiles(directory))
+				foreach (var file in SaveRedirect.GetFiles(directory).Select(SaveRedirect.Read))
 				{
 
 					current = file;

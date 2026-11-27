@@ -44,11 +44,11 @@ namespace Endscript.Commands
 
 				this._path = Path.Combine(map.Directory, this._path);
 
-				if (File.Exists(this._path) && this._import == eImportType.negate) return;
+				if (SaveRedirect.FileExists(this._path) && this._import == eImportType.negate) return;
 
 				var directory = Path.GetDirectoryName(this._path);
-				Directory.CreateDirectory(directory);
-				File.Create(this._path);
+				SaveRedirect.CreateDirectory(directory);
+				SafeSave.Write(this._path, target => File.Create(target).Dispose());
 
 			}
 			else
@@ -56,11 +56,11 @@ namespace Endscript.Commands
 
 				this._path = Path.Combine(map.Profile.Directory, this._path);
 
-				if (File.Exists(this._path) && this._import == eImportType.negate) return;
+				if (SaveRedirect.FileExists(this._path) && this._import == eImportType.negate) return;
 
 				var directory = Path.GetDirectoryName(this._path);
-				Directory.CreateDirectory(directory);
-				File.Create(this._path);
+				SaveRedirect.CreateDirectory(directory);
+				SafeSave.Write(this._path, target => File.Create(target).Dispose());
 
 			}
 		}

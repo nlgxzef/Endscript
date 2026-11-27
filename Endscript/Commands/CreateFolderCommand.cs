@@ -35,14 +35,14 @@ namespace Endscript.Commands
 			{
 
 				this._path = Path.Combine(map.Directory, this._path);
-				Directory.CreateDirectory(this._path);
+				SaveRedirect.CreateDirectory(this._path);
 
 			}
 			else
 			{
 
 				this._path = Path.Combine(map.Profile.Directory, this._path);
-				Directory.CreateDirectory(this._path);
+				SaveRedirect.CreateDirectory(this._path);
 
 			}
 		}

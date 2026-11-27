@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Endscript.Core;
 using Endscript.Enums;
 using Endscript.Exceptions;
@@ -9,24 +10,48 @@ namespace Endscript.Commands
 {
 	/// <summary>
 	/// Command of type 'version [#.#.#.#] (forkname)'.
+	/// A script made for a newer version, or for another fork of Binary, does not stop the parser by itself: the
+	/// reason is put in <see cref="Mismatch"/>, and <see cref="EndScriptParser"/> asks whether to continue.
 	/// </summary>
 	public class VersionCommand : BaseCommand
 	{
+		/// <summary>
+		/// Name of this fork, as written in the version command.
+		/// </summary>
+		public const string ForkName = "Binarius";
+
 		private System.Version _version;
+		private string _fork;
 
 		public override eCommandType Type => eCommandType.version;
+
+		/// <summary>
+		/// Fork the script was made for, or null if it names none.
+		/// </summary>
+		public string ScriptFork => this._fork;
+
+		/// <summary>
+		/// Why the script may not work with this executable, or null if it matches.
+		/// </summary>
+		public string Mismatch { get; private set; }
 
 		public override void Prepare(string[] splits)
 		{
 			if (splits.Length != 2 && splits.Length != 3) throw new InvalidArgsNumberException(splits.Length, 2, 3);
 
 			this.CheckValidVersion(splits[1]);
+			this._fork = splits.Length == 3 ? splits[2] : null;
 
-            // Totally copied from Binercover so we throw a better exception when version command has the fork name included
-            if (splits.Length == 3 && splits[2].ToLower() != "binarius") throw new Exception($"Endscript version declares that this mod is made for {splits[2]}. Binarius cannot process endscripts made for other forks of Binary.");
+			var reasons = new List<string>();
 
-            if (Version.Value.CompareTo(this._version) >= 0) return;
-			else throw new Exception($"Endscript version {this._version} is higher than executable {Version.Value}");
+			// Fork name idea taken from Binercover
+			if (this._fork != null && !String.Equals(this._fork, ForkName, StringComparison.OrdinalIgnoreCase))
+				reasons.Add($"The endscript says it was made for {this._fork}, not {ForkName}.");
+
+			if (Version.Value != null && Version.Value.CompareTo(this._version) < 0)
+				reasons.Add($"The endscript was made for version {this._version}, which is newer than this {ForkName} ({Version.Value}).");
+
+			this.Mismatch = reasons.Count == 0 ? null : String.Join(Environment.NewLine, reasons);
 		}
 
 		public override void Execute(CollectionMap map)

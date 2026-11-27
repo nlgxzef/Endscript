@@ -26,13 +26,17 @@ namespace Endscript.Commands
 
 		public override void Execute(CollectionMap map)
 		{
-			map.Profile.Delete(this._filename);
+			var warning = map.Profile.Delete(this._filename);
 			map.LoadMapFromProfile(true);
+
+			if (!(warning is null)) throw new EndscriptWarningException(warning); // the file is saved and closed
 		}
 
 		public void SingleExecution(BaseProfile profile)
 		{
-			profile.Delete(this._filename);
+			var warning = profile.Delete(this._filename);
+
+			if (!(warning is null)) throw new EndscriptWarningException(warning);
 		}
 	}
 }

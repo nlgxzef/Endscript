@@ -6,5 +6,6 @@
 		public string Line { get; set; }
 		public string Error { get; set; }
 		public int Index { get; set; }
+		public bool IsWarning { get; set; }
 	}
 }

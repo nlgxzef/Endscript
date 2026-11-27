@@ -38,7 +38,7 @@ namespace Endscript.Commands.Logical
 					? Path.Combine(map.Directory, this._path)
 					: Path.Combine(map.Profile.Directory, this._path);
 
-				return Directory.Exists(this._path);
+				return SaveRedirect.DirectoryExists(this._path);
 
 			}
 			catch { return false; }
