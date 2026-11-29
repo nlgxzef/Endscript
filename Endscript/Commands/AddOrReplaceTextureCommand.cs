@@ -13,7 +13,7 @@ using CoreExtensions.Text;
 namespace Endscript.Commands
 {
 	/// <summary>
-	/// Command of type 'add_or_replace_texture [filename] [manager] [tpkblock] [key] [cname] [path]'.
+	/// Command of type 'add_or_replace_texture [filename] [manager] [tpkblock] [key] [cname] [path] (fix_palette)'.
 	/// </summary>
 	public class AddOrReplaceTextureCommand : BaseCommand
 	{
@@ -23,12 +23,13 @@ namespace Endscript.Commands
 		private string _key;
 		private string _cname;
 		private string _path;
+		private bool _fix;
 
 		public override eCommandType Type => eCommandType.add_or_replace_texture;
 
 		public override void Prepare(string[] splits)
 		{
-			if (splits.Length != 7) throw new InvalidArgsNumberException(splits.Length, 7);
+			this._fix = PaletteArgument.Read(splits, 7);
 
 			this._filename = splits[1].ToUpperInvariant();
 			this._manager = splits[2];
@@ -51,6 +52,7 @@ namespace Endscript.Commands
 				{
 
 					tpk.AddTexture(this._cname, path);
+					PaletteArgument.Apply(tpk, this._cname.BinHash(), this._fix);
 
 				}
 				catch
@@ -62,6 +64,7 @@ namespace Endscript.Commands
 
 					// Since was caught, texture does exist
 					tpk.ReplaceTexture(key, KeyType.BINKEY, path);
+					PaletteArgument.Apply(tpk, key, this._fix);
 
 				}
 

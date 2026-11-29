@@ -3,6 +3,7 @@ using System.IO;
 using Endscript.Core;
 using Endscript.Enums;
 using Endscript.Exceptions;
+using Nikki.Utils;
 using Nikki.Support.Shared.Class;
 
 
@@ -10,7 +11,7 @@ using Nikki.Support.Shared.Class;
 namespace Endscript.Commands
 {
 	/// <summary>
-	/// Command of type 'add_texture [filename] [manager] [tpkblock] [texname] [path]'.
+	/// Command of type 'add_texture [filename] [manager] [tpkblock] [texname] [path] (fix_palette)'.
 	/// </summary>
 	public class AddTextureCommand : BaseCommand
 	{
@@ -19,12 +20,13 @@ namespace Endscript.Commands
 		private string _tpk;
 		private string _cname;
 		private string _path;
+		private bool _fix;
 
 		public override eCommandType Type => eCommandType.add_texture;
 
 		public override void Prepare(string[] splits)
 		{
-			if (splits.Length != 6) throw new InvalidArgsNumberException(splits.Length, 6);
+			this._fix = PaletteArgument.Read(splits, 6);
 
 			this._filename = splits[1].ToUpperInvariant();
 			this._manager = splits[2];
@@ -42,6 +44,7 @@ namespace Endscript.Commands
 
 				var path = SaveRedirect.Read(Path.Combine(map.Directory, this._path));
 				tpk.AddTexture(this._cname, path);
+				PaletteArgument.Apply(tpk, this._cname.BinHash(), this._fix);
 
 			}
 			else

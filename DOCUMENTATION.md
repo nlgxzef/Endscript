@@ -53,6 +53,7 @@ version or newer, and should say so with the [`version`](#version) command.
 | Binary v2.5.5 | `unpack_stream`, `pack_stream` |
 | Binary v2.8.3 | `import_all` |
 | Binarius v2.11 | `infobox`, `move_folder`, `move_collection_up`, `move_collection_down`, `move_collection_first`, `move_collection_last`, `add_or_update_ini`, `add_ini`, `update_ini`, `increase_collection`, `decrease_collection`, `discard`, the `_inparts` car parts commands; the `ini_exists` and `ini_equals` checks; the fork name in `version` |
+| Binarius v2.11.1 | The `fix_palette` argument of `add_texture`, `replace_texture`, `add_or_replace_texture` and `bind_textures` |
 
 Binarius continues Binary's version numbers, so `version 2.11` is refused by Binary, which is older. Binarius
 v2.11 asks before running a script made for a newer version or another fork.
@@ -723,14 +724,23 @@ editor: the string keeps the text it had, and `add_string` adds nothing. The err
 A texture `[key]` is the texture's hash in hexadecimal, or its name, which is hashed. Texture files are `.dds`
 files shipped with the mod, relative to the folder of the endscript.
 
+The commands that import `.dds` files take an optional last argument, `fix_palette` (Binarius v2.11.1). The game stores
+the palettes of 4 and 8 bit textures as blue, green, red, alpha, and `.dds` files store them as red, green, blue,
+alpha. Without the argument the palette is copied as it is, as it always was, so `.dds` files made for older
+versions keep their colors. With it, red and blue are swapped, for `.dds` files with the right colors, such as ones
+made by other tools or exported by Binarius with the "Fix colors of 4/8 bit textures" setting. Other textures are not
+affected.
+
 =======================================================
 #### `add_texture`
 - **Required Version:** Binary v2.1.0
 - **Usage:** adds a texture from a `.dds` file to a texture pack.
-- **Format:** `add_texture [filename] [manager] [tpkblock] [texname] [path]`
+- **Format:** `add_texture [filename] [manager] [tpkblock] [texname] [path] (fix_palette)`
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** no
-- **Example:** `add_texture CARS\MYCAR\TEXTURES.BIN TPKBlocks MYCAR_TEXTURES MYCAR_BADGING textures\MYCAR_BADGING.dds`
+- **Examples:**
+  - `add_texture CARS\MYCAR\TEXTURES.BIN TPKBlocks MYCAR_TEXTURES MYCAR_BADGING textures\MYCAR_BADGING.dds`
+  - `add_texture CARS\MYCAR\TEXTURES.BIN TPKBlocks MYCAR_TEXTURES MYCAR_DECAL textures\MYCAR_DECAL.dds fix_palette`
 
 =======================================================
 #### `copy_texture`
@@ -754,7 +764,7 @@ files shipped with the mod, relative to the folder of the endscript.
 #### `replace_texture`
 - **Required Version:** Binary v2.1.0
 - **Usage:** replaces the image of an existing texture with a `.dds` file and keeps its name.
-- **Format:** `replace_texture [filename] [manager] [tpkblock] [key] [path]`
+- **Format:** `replace_texture [filename] [manager] [tpkblock] [key] [path] (fix_palette)`
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** no
 - **Example:** `replace_texture CARS\MYCAR\TEXTURES.BIN TPKBlocks MYCAR_TEXTURES MYCAR_BADGING textures\new_badging.dds`
@@ -774,7 +784,7 @@ files shipped with the mod, relative to the folder of the endscript.
 - **Usage:** adds a texture from a `.dds` file, or replaces the image of the texture if it already exists. The first
   name finds the existing texture, by its CollectionName or its BinKey in hexadecimal. The second name is the
   CollectionName the texture gets when it is new.
-- **Format:** `add_or_replace_texture [filename] [manager] [tpkblock] [CollectionName/BinKey (if exists)] [CollectionName (if new)] [path]`
+- **Format:** `add_or_replace_texture [filename] [manager] [tpkblock] [CollectionName/BinKey (if exists)] [CollectionName (if new)] [path] (fix_palette)`
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** no
 - **Examples:**
@@ -786,7 +796,7 @@ files shipped with the mod, relative to the folder of the endscript.
 - **Required Version:** Binary v2.1.0
 - **Usage:** adds every `.dds` file in a folder to a texture pack, named after the file. For textures that already
   exist, `negate` keeps them, `synchronize` replaces their image, and `override` removes and adds them again.
-- **Format:** `bind_textures [type] [filename] [manager] [tpkblock] [folder]`
+- **Format:** `bind_textures [type] [filename] [manager] [tpkblock] [folder] (fix_palette)`
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** no
 - **Example:** `bind_textures synchronize CARS\MYCAR\TEXTURES.BIN TPKBlocks MYCAR_TEXTURES textures`
@@ -1186,4 +1196,6 @@ mistake** to also write those copies, which gives exactly the result the old edi
   `reverse_inparts`, `sort_inparts`, `replace_inparts`, `clear_inparts`, `add_attribute_inparts`,
   `remove_attribute_inparts`, `update_attribute_inparts`, `move_attribute_inparts`, `reverse_attribute_inparts`,
   `sort_attribute_inparts`, `add_custom_attribute_inparts`, `update_custom_attribute_inparts`.
+- `add_texture`, `replace_texture`, `add_or_replace_texture` and `bind_textures` take an optional `fix_palette` argument
+  that swaps red and blue in the palettes of 4 and 8 bit `.dds` textures.
 - Quotes can be escaped in text arguments (strings, descriptions, options, messages and values), in every script.

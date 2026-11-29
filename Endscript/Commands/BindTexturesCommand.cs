@@ -14,7 +14,7 @@ using CoreExtensions.Management;
 namespace Endscript.Commands
 {
 	/// <summary>
-	/// Command of type 'bind_textures [type] [filename] [manager] [tpkblock] [path]'.
+	/// Command of type 'bind_textures [type] [filename] [manager] [tpkblock] [path] (fix_palette)'.
 	/// </summary>
 	public class BindTexturesCommand : BaseCommand
 	{
@@ -23,12 +23,13 @@ namespace Endscript.Commands
 		private string _manager;
 		private string _tpk;
 		private string _path;
+		private bool _fix;
 
 		public override eCommandType Type => eCommandType.bind_textures;
 
 		public override void Prepare(string[] splits)
 		{
-			if (splits.Length != 6) throw new InvalidArgsNumberException(splits.Length, 6);
+			this._fix = PaletteArgument.Read(splits, 6);
 
 			if (!Enum.TryParse(splits[1], out _type))
 			{
@@ -89,12 +90,14 @@ namespace Endscript.Commands
 					{
 
 						tpk.AddTexture(name, file);
+						PaletteArgument.Apply(tpk, key, this._fix);
 
 					}
 					else if (this._type == eImportType.synchronize)
 					{
 
 						texture.Reload(file);
+						if (this._fix) texture.FixPaletteColors();
 
 					}
 					else if (this._type == eImportType.@override)
@@ -102,6 +105,7 @@ namespace Endscript.Commands
 
 						tpk.RemoveTexture(key, KeyType.BINKEY);
 						tpk.AddTexture(name, file);
+						PaletteArgument.Apply(tpk, key, this._fix);
 
 					}
 
