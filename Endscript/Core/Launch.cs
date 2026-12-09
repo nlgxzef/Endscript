@@ -18,8 +18,19 @@ namespace Endscript.Core
 		public string ThisDir { get; set; }
 		public eUsage UsageID => Enum.TryParse(this.Usage, out eUsage usage) ? usage : eUsage.Invalid;
 		public GameINT GameID => Enum.TryParse(this.Game, out GameINT game) ? game : GameINT.None;
+		/// <summary>
+		/// Build of every game other than NFS World, and of a launcher that states none.
+		/// </summary>
+		public const string PcBuild = "PC";
+
 		public string Usage { get; set; }
 		public string Game { get; set; }
+
+		/// <summary>
+		/// Platform or build of the game: PC for most games; NFS World states its build (such as 1613), and
+		/// NFS Carbon may state Arcade for GlobalVR's arcade release.
+		/// </summary>
+		public string Build { get; set; }
 		public string Directory { get; set; }
 		public string Endscript { get; set; }
 		public List<string> Files { get; set; }
@@ -37,10 +48,58 @@ namespace Endscript.Core
 		{
 			this.Usage = eUsage.User.ToString();
 			this.Game = GameINT.None.ToString();
+			this.Build = PcBuild;
 			this.Directory = String.Empty;
 			this.Endscript = String.Empty;
 			this.Files = new List<string>();
 			this.Links = new List<SubLoader>();
+		}
+
+		/// <summary>
+		/// Checks that the launcher states a build its game has: one Nikki knows for NFS World, PC or Arcade for
+		/// NFS Carbon (none means PC), PC for the other games. A build stated in other letter case is corrected.
+		/// </summary>
+		/// <exception cref="ArgumentException">The game has no such build.</exception>
+		public void CheckBuild()
+		{
+			if (this.GameID == GameINT.World)
+			{
+
+				if (String.IsNullOrWhiteSpace(this.Build) || this.Build == PcBuild)
+				{
+
+					var known = String.Join(", ", Nikki.Support.World.WorldBuild.Known);
+					throw new ArgumentException($"The NFS World launcher states no build; supported builds: {known}.");
+
+				}
+
+				Nikki.Support.World.WorldBuild.Find(this.Build);
+
+			}
+			else if (String.IsNullOrWhiteSpace(this.Build))
+			{
+
+				this.Build = PcBuild;
+
+			}
+			else
+			{
+
+				var builds = GameBuilds.Of(this.GameID);
+				var found = GameBuilds.Find(this.GameID, this.Build);
+
+				if (found is null)
+				{
+
+					throw builds.Count == 1
+						? new ArgumentException($"Game {this.Game} has only the {PcBuild} build, not {this.Build}.")
+						: new ArgumentException($"Game {this.Game} has no build \"{this.Build}\"; supported builds: {String.Join(", ", builds)}.");
+
+				}
+
+				this.Build = found;
+
+			}
 		}
 
 		public void CheckEndscript()
@@ -52,6 +111,24 @@ namespace Endscript.Core
 				throw new FileNotFoundException($"Endscript with path {path} could not be found");
 
 			}
+		}
+
+		/// <summary>
+		/// Lists the files of the launcher that are not in the game directory (nor in the folder saved to).
+		/// </summary>
+		/// <returns>The missing files, as the launcher names them.</returns>
+		public List<string> GetMissingFiles()
+		{
+			var missing = new List<string>();
+
+			foreach (var file in this.Files)
+			{
+
+				if (!SaveRedirect.FileExists(Path.Combine(this.Directory, file))) missing.Add(file);
+
+			}
+
+			return missing;
 		}
 
 		public void CheckFiles()

@@ -16,7 +16,18 @@ namespace Endscript.Profiles
 		public static string CustomHashList { get; set; }
 		public static string AttribHashList { get; set; }
 
-		public CarbonProfile(string directory) : base() { this.Directory = directory; }
+		/// <summary>
+		/// Build of NFS Carbon the profile edits: PC, or Arcade for GlobalVR's arcade release.
+		/// </summary>
+		public override string Build { get; }
+
+		public CarbonProfile(string directory) : this(directory, Launch.PcBuild) { }
+
+		public CarbonProfile(string directory, string build) : base()
+		{
+			this.Directory = directory;
+			this.Build = Nikki.Support.Carbon.CarbonBuild.Find(build).Name;
+		}
 
 		public override void LoadHashList()
 		{

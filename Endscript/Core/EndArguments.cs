@@ -163,6 +163,9 @@ namespace Endscript.Core
 						"string_value_equals" => index >= 7,
 						"texture_value_equals" => index >= 7,
 						"incareer_value_equals" => index >= 8,
+						"inparts_value_equals" => index >= 7, // [property] [value], or [struct] [property] [value]
+						"attribute_inparts_value_equals" => index >= 8,
+						"custom_attribute_inparts_value_equals" => index >= 7,
 						_ => false,
 					};
 

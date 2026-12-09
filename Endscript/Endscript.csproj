@@ -6,10 +6,10 @@
     <Description>Library for managing, parsing, and generating End commands based on Nikki class library.</Description>
     <Company />
     <Authors>MaxHwoy</Authors>
-    <Version>1.5.1</Version>
+    <Version>2.12.0</Version>
     <Copyright>© 2027 nlgxzef &amp; NFS Unlimiter Community - No rights reserved.</Copyright>
-    <AssemblyVersion>1.5.1</AssemblyVersion>
-    <FileVersion>1.5.1</FileVersion>
+    <AssemblyVersion>2.12.0</AssemblyVersion>
+    <FileVersion>2.12.0</FileVersion>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)'=='Debug'">
@@ -29,6 +29,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Converters\CarTypeInfoFieldMap.tsv" />
+    <EmbeddedResource Include="Converters\EndscriptFieldMap.tsv" />
   </ItemGroup>
 
 </Project>

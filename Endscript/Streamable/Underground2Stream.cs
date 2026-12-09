@@ -160,8 +160,7 @@ namespace Endscript.Streamable
                     section.Size = array.Length;
                     section.CompressedSize = array.Length;
                     bw.Write(array);
-                    var mark = Options.Default.Watermark;
-                    bw.GeneratePadding(mark, new Alignment(0x1000, Alignment.AlignmentType.Modular));
+                    bw.GeneratePadding(new Alignment(0x1000, Alignment.AlignmentType.Modular));
                     this._sections[i] = section;
 
                 }

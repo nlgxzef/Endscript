@@ -18,7 +18,7 @@ commands added in Binarius.
   - [Choices and conditions](#choices-and-conditions): `checkbox`, `combobox`, `if`, `end`
   - [Collections](#collections): `add_collection`, `copy_collection`, `remove_collection`, `update_collection`,
     `increase_collection`, `decrease_collection`, `static`, `move_collection_up`, `move_collection_down`,
-    `move_collection_first`, `move_collection_last`, `import`, `import_all`
+    `move_collection_first`, `move_collection_last`, `import`, `import_all`, `missing_performance_configs`
   - [Careers](#careers): `add_incareer`, `copy_incareer`, `remove_incareer`, `update_incareer`
   - [Car parts](#car-parts): `add_inparts`, `copy_inparts`, `remove_inparts`, `update_inparts`, `move_inparts`,
     `reverse_inparts`, `sort_inparts`, `replace_inparts`, `clear_inparts`, `add_attribute_inparts`,
@@ -30,12 +30,12 @@ commands added in Binarius.
   - [Game files](#game-files): `new`, `delete`, `discard`, `unpack_stream`, `pack_stream`
   - [Files and folders](#files-and-folders): `create_file`, `create_folder`, `erase_file`, `erase_folder`,
     `move_file`, `move_folder`
-  - [INI files](#ini-files): `add_ini`, `update_ini`, `add_or_update_ini`
+  - [INI files](#ini-files): `add_ini`, `update_ini`, `add_or_update_ini`, `remove_ini`
   - [Game helpers](#game-helpers): `speedreflect`, `unlock_memory`
 - [If checks](#if-checks)
 - [The version command in Binarius and Binercover](#the-version-command-in-binarius-and-binercover)
 - [Saving without write permission](#saving-without-write-permission)
-- [Converting old Underground CarTypeInfo scripts](#converting-old-underground-cartypeinfo-scripts)
+- [Converting legacy scripts](#converting-legacy-scripts)
 - [Changes by version](#changes-by-version)
 
 ---
@@ -54,6 +54,7 @@ version or newer, and should say so with the [`version`](#version) command.
 | Binary v2.8.3 | `import_all` |
 | Binarius v2.11 | `infobox`, `move_folder`, `move_collection_up`, `move_collection_down`, `move_collection_first`, `move_collection_last`, `add_or_update_ini`, `add_ini`, `update_ini`, `increase_collection`, `decrease_collection`, `discard`, the `_inparts` car parts commands; the `ini_exists` and `ini_equals` checks; the fork name in `version` |
 | Binarius v2.11.1 | The `fix_palette` argument of `add_texture`, `replace_texture`, `add_or_replace_texture` and `bind_textures` |
+| Binarius v2.12 | [Field paths](#field-paths) longer than `[node] [subpart]` in `update_collection`, `increase_collection`, `decrease_collection`, `update_incareer`, and the `collection_value_equals` and `incareer_value_equals` checks; the `Animations` and `TexturePages` of texture packs, with the `Name`, `BinKey`, `FramesPerSecond` and `TimeBase` of animations; `remove_ini`; `missing_performance_configs`; the `inparts_exists`, `inparts_value_equals`, `attribute_inparts_exists`, `attribute_inparts_value_equals`, `custom_attribute_inparts_exists` and `custom_attribute_inparts_value_equals` checks; an empty or missing path in `create_folder` |
 
 Binarius continues Binary's version numbers, so `version 2.11` is refused by Binary, which is older. Binarius
 v2.11 asks before running a script made for a newer version or another fork.
@@ -81,8 +82,9 @@ v2.11 asks before running a script made for a newer version or another fork.
     `update_attribute_inparts`, the values of `add_attribute_inparts` and the custom attribute commands, and the
     texts of `replace_inparts`;
   - the comment of the INI commands;
-  - the value of `if collection_value_equals`, `string_value_equals`, `texture_value_equals` and
-    `incareer_value_equals`.
+  - the value of `if collection_value_equals`, `string_value_equals`, `texture_value_equals`,
+    `incareer_value_equals`, `inparts_value_equals` and `attribute_inparts_value_equals`, and the values of
+    `if custom_attribute_inparts_value_equals`.
 
   File names, paths, INI values and every other argument have no escapes, so a path like `"My Mods\"` is read as
   it always was. This works the same in every script, whatever its `version`. The editor writes escapes only where a
@@ -96,6 +98,7 @@ v2.11 asks before running a script made for a newer version or another fork.
 | `[manager]` | A manager in that file, as shown in the editor tree: `CarTypeInfos`, `Materials`, `STRBlocks`, `TPKBlocks`, `GCareers`... |
 | `[collection]` | A collection in that manager, by its CollectionName. |
 | `[node] [subpart]` | A group and a sub-part of a collection, as shown under it in the editor tree. Used to reach fields that are not at the top level. |
+| `[path...]` | The names that lead to a field that is not at the top level: nothing for a top-level field, `[node] [subpart]` for a field of a sub-part, or the names shown in the editor's property grid above the field, such as `Layers [003]` for the fourth item of a list. A list item can be written `[003]`, `[3]` or `3`. A path can start with `[node] [subpart]` and go on into the sub-part. See [Field paths](#field-paths). |
 | `[property]` | A field name, as shown in the editor's property grid. |
 | `[pathtype]` | `relative` (to the folder of the endscript) or `absolute` (to the game folder). Despite the name, an `absolute` path is still written relative to the game folder. |
 | `[type]` (import and file types) | `negate`, `synchronize` or `override`. What each one does depends on the command and is explained there. |
@@ -157,7 +160,9 @@ endscripts. Each command below says where it can be used.
 =======================================================
 #### `watermark`
 - **Required Version:** Binary v2.1.0
-- **Usage:** sets the text written into the padding of the files when they are saved, usually the mod's name.
+- **Usage:** does nothing, like a comment, whatever its arguments: Binarius no longer writes a watermark into the
+  files it saves. Endscripts that have this command still run, and files saved with a watermark by older versions
+  still load.
 - **Format:** `watermark [text]`
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** yes
@@ -284,14 +289,40 @@ endscripts. Each command below says where it can be used.
 =======================================================
 #### `update_collection`
 - **Required Version:** Binary v2.1.0
-- **Usage:** sets a field of a collection. Use the 6-argument form for a top-level field, and the 8-argument form
-  with node and sub-part for a field inside a sub-part. Setting `CollectionName` renames the collection.
-- **Format:** `update_collection [filename] [manager] [collection] ([node] [subpart]) [property] [value]`
+- **Usage:** sets a field of a collection. With no path it sets a top-level field; with `[node] [subpart]` a field
+  inside a sub-part; with a longer [path](#field-paths) any field the editor's property grid can change, such as a
+  field of a list item. Setting `CollectionName` renames the collection.
+- **Format:** `update_collection [filename] [manager] [collection] ([path...]) [property] [value]`
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** yes
 - **Examples:**
   - `update_collection GLOBAL\GLOBALB.LZC CarTypeInfos MYCAR ManufacturerName BMW`
   - `update_collection GLOBAL\GLOBALB.BUN CarTypeInfos PEUGOT Engine ENGINE IdleRPM 900`
+  - `update_collection GLOBAL\GLOBALB.LZC SkinRegions KOE_CCX_STK_06 Skins [000] Transforms [000] Rotation 90`
+  - `update_collection GLOBAL\GLOBALB.LZC EventSequence AmberTraffic_Frag_seq CARP Children [001] TimedActions [000] Time 2.5`
+
+#### Field paths
+The editor writes the path of every field you change in its property grid, so the easiest way to get a path is to
+change the field in the editor and copy the line from the command prompt. *Script Node* writes a line for every
+field of a collection, list items included. When the lines don't fit in the command box, the editor offers to save
+them to an `.endscript` file instead. The rules:
+
+- A path walks down from the collection through the names shown in the property grid, one name per argument.
+- List items are shown as `[000]`, `[001]`... and can be written `[000]`, `[0]` or `0`. A list's `Count` sets its
+  number of items, as in the grid.
+- Items of the `Animations` and `TexturePages` of a texture pack, and the `FrameTextures` of an animation, can also be
+  written by name: an animation by its `Name`, a frame by its `Name`, a texture page by its `TextureName`, or any
+  of them by its key in hexadecimal (`0x001CC8F9`). A name cut short in the file is also found by its full name,
+  which the key is the hash of. A name that more than one item of the list has is an error; use the item's
+  position then.
+- Fields of collections and sub-parts follow the same rules as before: only the fields scripts could always change.
+  Fields of other items, such as event sequence entries, can be changed where the property grid lets you change
+  them. Read-only fields can't be changed.
+- Increasing or decreasing a field inside a list (`increase_collection ... Layers 0 GradientLength 1.5`) works the
+  same way.
+- A path that names an item or field that doesn't exist is an error, and nothing is changed.
+- `increase_collection`, `decrease_collection`, `update_incareer`, `if collection_value_equals` and
+  `if incareer_value_equals` take the same paths.
 
 =======================================================
 #### `increase_collection`
@@ -300,7 +331,7 @@ endscripts. Each command below says where it can be used.
   number fields (whole and decimal numbers). A negative amount lowers the value. The amount uses `.` as the decimal
   separator. A whole-number field needs a whole amount, and the result must fit the field's type (for example
   0..255 for a byte); otherwise the command fails and the field is not changed.
-- **Format:** `increase_collection [filename] [manager] [collection] ([node] [subpart]) [property] [amount]`
+- **Format:** `increase_collection [filename] [manager] [collection] ([path...]) [property] [amount]`
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** yes
 - **Examples:**
@@ -312,7 +343,7 @@ endscripts. Each command below says where it can be used.
 - **Required Version:** Binarius v2.11
 - **Usage:** takes an amount from a number field of a collection. Same rules as `increase_collection`; a negative
   amount raises the value.
-- **Format:** `decrease_collection [filename] [manager] [collection] ([node] [subpart]) [property] [amount]`
+- **Format:** `decrease_collection [filename] [manager] [collection] ([path...]) [property] [amount]`
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** yes
 - **Example:** `decrease_collection GLOBAL\GLOBALB.BUN CarTypeInfos PEUGOT HeadlightFOV 0.25`
@@ -326,6 +357,26 @@ endscripts. Each command below says where it can be used.
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** yes
 - **Example:** `static GLOBAL\GLOBALB.LZC CarTypeInfos IsSkinnable True`
+
+=======================================================
+#### `missing_performance_configs`
+- **Required Version:** Binarius v2.12
+- **Usage:** NFSU2 only. Sets what cars without a PerformanceConfig table of their own get when the file is saved, in
+  place of the editor's setting, which it does not change. It holds while the file stays loaded: for the rest of the
+  script and its save, and in the editor until the files are loaded again.
+  - `random_car`: a copy of a random racer car's table;
+  - `default_car`: a copy of the default car's table (`FOCUS`);
+  - `empty`: one setup with all stock parts, like any traffic car;
+  - `roll_over`: the racer cars' tables in turn, from the first racer, starting over after the last one, like the old
+    NFSU2 Unlimiter;
+  - `ignore`: nothing; the tables are saved as they are, in their order, like Binarius before v2.12.
+
+  A car that can't get a copy gets the empty table, except with `ignore`. Fails if the file is not loaded or has no
+  PerformanceConfigs.
+- **Format:** `missing_performance_configs [filename] [random_car/default_car/empty/roll_over/ignore]`
+- **Used in Endscripts:** yes
+- **Used in Editor Prompt:** yes
+- **Example:** `missing_performance_configs GLOBAL\GLOBALB.LZC roll_over`
 
 =======================================================
 #### `move_collection_up`
@@ -422,8 +473,9 @@ list it is in, for example `GCareerRaces`, `GCareerStages`, `GShowcases`, `PartU
 =======================================================
 #### `update_incareer`
 - **Required Version:** Binary v2.1.0
-- **Usage:** sets a field of a collection in a career list, at the top level or inside a sub-part.
-- **Format:** `update_incareer [filename] [manager] [gcareer] [root] [collection] ([node] [subpart]) [property] [value]`
+- **Usage:** sets a field of a collection in a career list, at the top level, inside a sub-part or at a
+  [path](#field-paths).
+- **Format:** `update_incareer [filename] [manager] [gcareer] [root] [collection] ([path...]) [property] [value]`
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** yes
 - **Example:** `update_incareer GLOBAL\GLOBALB.BUN GCareers Main GCareerRaces S2_SPON_STREET_NEW IsSUVRace True`
@@ -525,8 +577,8 @@ made in the Car Parts Editor is written as one of these commands when the editor
 =======================================================
 #### `clear_inparts`
 - **Required Version:** Binarius v2.11
-- **Usage:** removes all parts. *Script Node* on a `DBModelParts` collection starts its parts with it, so its lines rebuild
-  the collection as it is.
+- **Usage:** removes all parts. Put it before the lines *Script Node* writes for a `DBModelParts` collection to rebuild
+  a collection that already has parts.
 - **Format:** `clear_inparts [filename] [manager] [model]`
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** yes
@@ -639,8 +691,9 @@ In the editor:
   part, also of another car of the same game: pasting replaces the values of the same attribute, or adds it.
 - *Script Part* and *Script Attribute* in the Car Parts Editor write the commands that add the selected part with all
   its attributes, or give its part the selected attribute with its values.
-- *Script Node* on a `DBModelParts` collection also writes `clear_inparts` and the commands that add every part of
-  the collection, which rebuild it as it is.
+- *Script Node* on a `DBModelParts` collection also writes the commands that add every part of the collection, in
+  order, to a collection without parts (for example a new one, or after `clear_inparts`). A part that has an attribute more than once (some Carbon hoods have
+  `CARBONFIBRE` twice) gets it once, and a comment line says so.
 - Copying a `DBModelParts` collection offers to replace the old name with the new one in its parts, which writes a
   `replace_inparts` line.
 
@@ -650,6 +703,10 @@ A `[key]` is the string's hash in hexadecimal (`0x1A2B3C4D`). Commands that find
 (`update_string`, `remove_string`) also accept its label, which is hashed. Commands that add a string
 (`add_string`, `add_or_update_string`) take a hexadecimal key or the keyword `AUTO`, which makes the key the hash of
 the given label.
+
+*Script Node* on a string block writes an `add_string` line for every string, or `add_or_update_string` with *Use
+add_or_update commands where possible in Script Node* on in the settings. A string with a line break gets a comment
+line instead, since a script line can't hold it.
 
 #### Characters in strings
 
@@ -801,6 +858,53 @@ affected.
 - **Used in Editor Prompt:** no
 - **Example:** `bind_textures synchronize CARS\MYCAR\TEXTURES.BIN TPKBlocks MYCAR_TEXTURES textures`
 
+#### Scripting a texture pack
+*Script Node* on a texture pack asks what to script:
+
+- **Block Only** writes, in the command prompt, the lines that set the fields of the texture pack, its animations
+  (with their frames) and its texture pages with `update_collection`. No texture is written or exported.
+- **Block and All Textures** also scripts every texture. With *Also export the textures* ticked, it saves an
+  `.endscript` file and a folder named after it with every texture as a `.dds` file, since texture commands read
+  files and run only in scripts; each texture is added with `add_texture` and its fields set with `update_texture`.
+  With the box not ticked, nothing is exported: the prompt gets only the `update_texture` lines of every texture,
+  which change textures that are there already where the lines are run.
+
+With *Use add_or_update commands where possible in Script Node* on in the settings, exported textures are written
+with `add_or_replace_texture`, so the script also runs where the textures exist already. While *Fix colors of 4/8
+bit textures* is on, the `.dds` files are written with fixed colors and the lines get `fix_palette`.
+
+The Texture Editor, the Animation Editor and the Texture Page Editor have *Script* items that write lines to the
+command prompt (when the Texture Editor is closed), except for exported textures:
+
+- *Textures > Script Texture* and *Script All Textures* write the `update_texture` lines of the selected texture or
+  of every texture. With *Also export as .dds files* ticked, they save an `.endscript` file and a folder beside it with
+  the textures instead, as *Script Node* does, with the lines that add the textures from those files; the paths are
+  relative to the folder of the script.
+- *Animations > Script Animation* writes the lines that set every field and frame of the selected animation;
+  *Script All Animations* writes the list of animations as it is, starting with its `Count`.
+- *Pages > Script Page* and *Script All Pages* do the same for texture pages.
+
+Animations, frames and texture pages are found by name where the editor writes lines for them
+(`Animations SPIN FramesPerSecond 24`, `TexturePages PAGE_TEX U1 0.75`), and by position (`[002]`) when their name
+is empty, shared with another item of the list, or can't be told from a position or `Count`. A line that renames an
+item finds it by its old name. The lines of one item set an item that must exist where they are run. The lines of a
+whole list (*Script Node*, *Script All Animations*, *Script All Pages*) make the list as it is, so they replace the
+animations, frames or pages that are there: after its `Count`, they set the name of every item by position, then
+the other fields of each item by its name. Frames have no field but their name, so they stay by position.
+
+Texture lines (`update_texture`, and the key of `add_or_replace_texture`) find a texture by its full name, which its
+key is the hash of, and by its key in hexadecimal when the full name is not known.
+
+The `...` button of `Animations`, `TexturePages` and `FrameTextures` in the editor's property grid opens the
+Animation Editor (at the animation, for its frames) or the Texture Page Editor; the lines for the changes made there
+go to the command prompt when it is closed.
+
+- A texture whose name was cut short in the file is written with its full name, which its key is the hash of; saving
+  the texture pack cuts the name short again. If the full name is not known (not in the key lists), the texture is
+  left out and a comment line says so.
+- Textures come back as a `.dds` import makes them, as when you export and import them in the Texture Editor: what the
+  `.dds` file doesn't hold, like the original header of NFS World textures, is not kept.
+
 ### Game files
 
 =======================================================
@@ -887,11 +991,14 @@ pack_stream TRACKS\L4RA.BUN TRACKS\STREAML4RA.BUN TRACKS\MYSTREAMDATA
 =======================================================
 #### `create_folder`
 - **Required Version:** Binary v2.1.0
-- **Usage:** creates a folder, with its parent folders.
-- **Format:** `create_folder [pathtype] [path]`
+- **Usage:** creates a folder, with every missing folder of its path. An empty path (`""`) or no path at all is
+  the game folder, next to the game's executable, with `absolute`, or the script's folder with `relative`; it is
+  created if it doesn't exist (for example the output folder while saving to another folder). A leading `\` or `/`
+  stays in that folder instead of going to the root of the drive. The optional path needs Binarius v2.12.
+- **Format:** `create_folder [pathtype] [path]` or `create_folder [pathtype]`
 - **Used in Endscripts:** yes
 - **Used in Editor Prompt:** no
-- **Example:** `create_folder absolute CARS\MYCAR`
+- **Example:** `create_folder absolute CARS\MYCAR\TEXTURES`
 
 =======================================================
 #### `erase_file`
@@ -977,6 +1084,23 @@ the file as it is: comments, blank lines, order, spacing and line endings.
   - `add_or_update_ini scripts\MyMod.ini Main EnableFeature 1`
   - `add_or_update_ini scripts\MyMod.ini "" Version 2 "#file format version"`
 
+=======================================================
+#### `remove_ini`
+- **Required Version:** Binarius v2.12
+- **Usage:** with a key, removes the key (its whole line, with its inline comment) from the section; the section stays,
+  even when it gets empty. Without a key, removes the whole section: its header and every line below it up to the
+  next section. Comments right above the section's header, after a blank line, go with it; comments right above the
+  next section's header, after a blank line, stay with that section. `""` or `[]` as the section removes the keys
+  placed before the first section, and keeps the comments there. A key or section listed more than once is removed
+  everywhere. Fails if the file, the section or the key does not exist; use [`if ini_exists`](#if-checks) to remove
+  a key only when it is there.
+- **Format:** `remove_ini [path] [section] ([key])`
+- **Used in Endscripts:** yes
+- **Used in Editor Prompt:** no
+- **Examples:**
+  - `remove_ini scripts\MyMod.ini Main OldOption` removes the key `OldOption` of section `[Main]`
+  - `remove_ini scripts\MyMod.ini [Legacy]` removes the section `[Legacy]` with its keys
+
 ### Game helpers
 
 =======================================================
@@ -1015,7 +1139,7 @@ A check that cannot be evaluated (for example a file that was never loaded) coun
 | Check | Format | Required Version |
 |---|---|---|
 | `collection_exists` | `if collection_exists [filename] [manager] [collection]` | Binary v2.1.0 |
-| `collection_value_equals` | `if collection_value_equals [filename] [manager] [collection] ([node] [subpart]) [property] [value]` | Binary v2.1.0 |
+| `collection_value_equals` | `if collection_value_equals [filename] [manager] [collection] ([path...]) [property] [value]` | Binary v2.1.0 |
 | `string_exists` | `if string_exists [filename] [manager] [strblock] [key]` | Binary v2.1.0 |
 | `string_value_equals` | `if string_value_equals [filename] [manager] [strblock] [key] [property] [value]` | Binary v2.1.0 |
 | `texture_exists` | `if texture_exists [filename] [manager] [tpkblock] [key]` | Binary v2.1.0 |
@@ -1023,11 +1147,32 @@ A check that cannot be evaluated (for example a file that was never loaded) coun
 | `file_exists` | `if file_exists [pathtype] [path]` | Binary v2.1.0 |
 | `directory_exists` | `if directory_exists [pathtype] [path]` | Binary v2.1.0 |
 | `incareer_exists` | `if incareer_exists [filename] [manager] [gcareer] [root] [collection]` | Binary v2.2.0 |
-| `incareer_value_equals` | `if incareer_value_equals [filename] [manager] [gcareer] [root] [collection] ([node] [subpart]) [property] [value]` | Binary v2.2.0 |
+| `incareer_value_equals` | `if incareer_value_equals [filename] [manager] [gcareer] [root] [collection] ([path...]) [property] [value]` | Binary v2.2.0 |
 | `ini_exists` | `if ini_exists [path] [section] [key]` | Binarius v2.11 |
 | `ini_equals` | `if ini_equals [path] [section] [key] [value]` | Binarius v2.11 |
+| `inparts_exists` | `if inparts_exists [filename] [manager] [model] [part]` | Binarius v2.12 |
+| `inparts_value_equals` | `if inparts_value_equals [filename] [manager] [model] [part] ([struct]) [property] [value]` | Binarius v2.12 |
+| `attribute_inparts_exists` | `if attribute_inparts_exists [filename] [manager] [model] [part] [attribute]` | Binarius v2.12 |
+| `attribute_inparts_value_equals` | `if attribute_inparts_value_equals [filename] [manager] [model] [part] [attribute] [property] [value]` | Binarius v2.12 |
+| `custom_attribute_inparts_exists` | `if custom_attribute_inparts_exists [filename] [manager] [model] [part] [name]` | Binarius v2.12 |
+| `custom_attribute_inparts_value_equals` | `if custom_attribute_inparts_value_equals [filename] [manager] [model] [part] [name] ([value]...)` | Binarius v2.12 |
 
 `string_value_equals` compares `Text` with the decoded text (see [characters in strings](#characters-in-strings)).
+
+The car parts checks name the model, parts, fields and attributes as the [car parts commands](#car-parts) do: a part
+by its name or `#index`, an attribute by its label, its key in hexadecimal or, for a custom attribute, its name.
+A model, part or attribute that does not exist makes the check false.
+- `inparts_exists` is true when the model has the part. `inparts_value_equals` compares a field of the part, or of a
+  group of fields like `LodStruct`, as `update_inparts` names it.
+- `attribute_inparts_exists` is true when the part has the attribute, default or custom.
+  `custom_attribute_inparts_exists` is true only for a custom attribute of that name, so a default attribute with
+  the same label doesn't count.
+- `attribute_inparts_value_equals` compares a field of the attribute, as `update_attribute_inparts` names it
+  (`Value`, `Red`, `ID`...).
+- `custom_attribute_inparts_value_equals` is true when the custom attribute has exactly the values given, as
+  `update_custom_attribute_inparts` takes them: the same number of values (none for a `String` with no string),
+  each the same text.
+- Values are compared as text, as the editor shows them, and letter case counts.
 
 `ini_exists` is true when the key exists in that section of the INI file. A missing file counts as false.
 `ini_equals` is true when the key exists and its value, without the inline comment and surrounding spaces, is exactly
@@ -1054,6 +1199,13 @@ if ini_equals scripts\MyMod.ini Main Version 2
 do
 else
 infobox "This mod needs version 2 of MyMod."
+end
+
+if custom_attribute_inparts_exists GLOBAL\GLOBALB.LZC DBModelParts 911TURBO 911TURBO_KIT05_BODY MY_ATTRIBUTE
+do
+update_custom_attribute_inparts GLOBAL\GLOBALB.LZC DBModelParts 911TURBO 911TURBO_KIT05_BODY MY_ATTRIBUTE 1
+else
+add_custom_attribute_inparts GLOBAL\GLOBALB.LZC DBModelParts 911TURBO 911TURBO_KIT05_BODY MY_ATTRIBUTE Integer 1
 end
 ```
 
@@ -1117,23 +1269,39 @@ administrator or to save to a folder on the Desktop named after the launcher. Sc
 
 ---
 
-## Converting old Underground CarTypeInfo scripts
+## Converting legacy scripts
+
+Binarius has a converter for scripts written for older versions: **Scripting > Convert Legacy Endscript...** in the
+editor, with a launcher loaded, and **Tools > Convert Legacy Endscript...** in the start window, without one.
+
+1. Pick the old script.
+2. In the options window:
+   - In the start window, pick the game the script is for. The editor uses the game of the loaded launcher.
+   - Tick the conversions to run (both are ticked by default):
+     - **Convert Old Underground 1/2 CarTypeInfo**: the CarTypeInfo fields of Underground 1 and 2 before Binarius
+       v2.11 (see [Old Underground CarTypeInfo fields](#old-underground-cartypeinfo-fields)). Only for Underground 1
+       and Underground 2.
+     - **Convert Old Endscript fields to Binarius 2.12**: the fields Binarius 2.12 renamed or reads differently, in
+       every game (see [Fields changed in Binarius 2.12](#fields-changed-in-binarius-212)).
+   - **Keep mistakes from legacy Binary/Nikki (exact old result)**: see below.
+   - If the script pulls in other scripts with [`append`](#append), nested ones included, choose what to do with
+     them (see [Appended scripts](#appended-scripts) below).
+3. Choose where to save the converted script. The original is never overwritten.
+
+A report (`<name>_report.txt`) is written next to the converted script, listing every line that was changed or
+needs a look, in every file converted. Lines the converter does not handle are copied as they are, so converting a
+script twice changes nothing (except with **Keep mistakes** on texture fields, see below).
+
+By default the converter writes what the script meant. Some old fields were read and written at the wrong place, or
+also wrote their value into other fields; **Keep mistakes** converts to the exact result the old editor gave
+instead.
+
+### Old Underground CarTypeInfo fields
 
 Binarius v2.11 rewrote the CarTypeInfo collections of Need for Speed: Underground (UG1) and Underground 2 (UG2) to
 follow the game's own structures. Many fields have new groups, sub-parts and names: for example `BASE_ENGINE` is now
 `Engine ENGINE`, the upgrade levels are named `_STREET`, `_PRO` and `_EXTREME`, and the gear ratios are
 `GearRatioR`, `GearRatioN` and `GearRatio1..6`. Scripts written for the old fields will not work as they are.
-
-Binarius has a converter for them: **Scripting > Convert Legacy Endscript...** in the editor, with an Underground 1
-or Underground 2 launcher loaded, and **Tools > Convert Legacy Endscript...** in the start window, without one.
-
-1. Pick the old script.
-2. In the start window, pick the game it is for (Underground 1 or Underground 2). The editor uses the game of the
-   loaded launcher.
-3. Choose where to save the converted script. The original is never overwritten.
-
-A report (`<name>_report.txt`) is written next to the converted script, listing every line that was changed or
-needs a look.
 
 What the converter does:
 
@@ -1147,12 +1315,76 @@ What the converter does:
   saved, and fields that are read-only now (`WheelNumber`, `NumPlayerCameras`, `NumAICameras`). The line is kept as
   `// [CarTypeInfo converter] removed, <reason>: <original line>`. An `if` on such a field is left as is and listed
   for review.
-- Lists fields it does not know, and files pulled in with `append`, which have to be converted on their own.
+- Lists fields it does not know.
 
 Some old fields also wrote their value into other parts of the record by mistake, sometimes scaled (for example the
 old UG2 `TOP_ENGINE` torque also went into the Junkman upgrade, divided by 3). Those parts are separate fields now.
-By default only the field the script meant is set. Tick **Also repeat the side copies the old Darius wrote by
-mistake** to also write those copies, which gives exactly the result the old editor gave.
+By default only the field the script meant is set. With **Keep mistakes**, those copies are written too, which gives
+exactly the result the old editor gave.
+
+### Fields changed in Binarius 2.12
+
+Binarius 2.12 named fields that were unknown and fixed fields that were read at the wrong place. The converter
+handles `update_collection`, `increase_collection`, `decrease_collection`, `static`, `update_incareer`,
+`update_texture` and the `collection_value_equals`, `incareer_value_equals` and `texture_value_equals` checks, with
+any [field path](#field-paths). Lines it comments out start with `// [Field converter] removed`.
+
+Renamed fields:
+
+| Game | Where | Old field | New field |
+|---|---|---|---|
+| UG1 | `Tracks` | `Unknown0xA8`, `Unknown0xAC`, `Unknown0xB0`, `Unknown0xB4` | `AIStartingRouteForward1..4`, `AIStartingRouteReverse1..4`: each old value is split into two (low 16 bits first). A check or an amount on them is listed for review |
+| UG1 | `GCareerRaces` | `Unknown0x12C`, `Unknown0x138`, `Unknown0x13C`, `Unknown0x140`, `Unknown0x144`, `Unknown0x148` | `AIBoostScale`, `PlayerStartPosition`, `DriftOpponentScoreMultiplierEasy`, `...Medium`, `...Hard`, `AIDifficultyModifier` |
+| UG1 | `GCareerRaces` `Opponents` | `CatchUpMayb`, `UnknownInt2` | `PerformanceMatch`, `PersonalityType` (a byte now: the upper 24 bits were padding and are dropped) |
+| UG1 | `CarTypeInfos` `EngineAudio` | `Unknown3E` | `EngineRotationForPOV2` |
+| UG2 | `GCareerStages` | `Unknown0x04`, `Unknown0x37`, `Unknown0x41`, `Unknown0x42` | `StarRatingPurse`, `MaxSUVEventsShownOnMap`, `MaxHiddenEventsInPile`, `AIPerformanceRaceCount` |
+| UG2 | `GCareerStages` | `Unknown0x44`, `Unknown0x48` (decimal numbers) | `AIPerformanceMatchStart`, `AIPerformanceMatchEnd` (whole numbers). A value that is not whole is listed for review; with **Keep mistakes**, the value is the float's bits, as the old editor wrote them |
+| UG2 | `GCareerStages` | `Unknown0x43` | Listed for review: it is the high byte of `AIPerformanceRaceCount` now |
+| UG2 | `GCareerRaces` | `UnknownDragValue` | `OpponentStrength` |
+| UG2 | `GShowcases` | `Unknown0x34` | `RequirementType` |
+| PS, UC | `SkinRegions` `Liveries` | `Unknown1`, `Unknown2` | `PlacementStartIndex`, `PlacementEndIndex` |
+| PS, UC | `VinylMetaData` | `UnknownFloat` | `AspectRatio` |
+| UC | `Collisions` | `UnknownX`, `UnknownY`, `UnknownZ`, `UnknownW` | `RenderPivotX`, `RenderPivotY`, `RenderPivotZ`, `RenderPivotW` |
+| UC | `Collisions` shape lists | `UnknownFloat` | `Radius` |
+
+Fields read at the wrong place:
+
+- **Textures of UG1, UG2, MW and Carbon:** the old editor read and wrote `ScrollTimestep`, `ScrollSpeedS`,
+  `ScrollSpeedT`, `OffsetS`, `OffsetT`, `ScaleS` and `ScaleT` 2 bytes too late, and these games have no
+  `MipmapBiasType`. By default the fields keep their names and lines on `MipmapBiasType` or `MipmapBiasInt` are
+  commented out. With **Keep mistakes**, each field moves to the one the old editor really wrote (`ScrollTimestep`
+  becomes `ScrollSpeedS`, ..., `ScaleS` becomes `ScaleT`), `ScaleT` is commented out (it went to padding) and
+  `MipmapBiasType` is listed for review (it went to the low byte of `ScrollTimestep`). Convert a script this way only
+  once.
+- **UG2 career races unlocked by `ReqVarRacesWon`:** the old editor wrote `ReqRegRacesWon` where the game reads the
+  sponsor races and `ReqSponRacesWon` where it reads the regular ones. By default nothing changes; with **Keep
+  mistakes**, lines on these fields are listed for review, to swap them by hand on such races.
+
+### Appended scripts
+
+When the script appends other scripts, the converter follows its `append` lines, and those of the appended scripts,
+and the options window asks:
+
+- **One file:** everything goes into the converted script. Each `append` line is kept as a comment,
+  `// [Endscript converter] appended below: <original line>`, followed by the converted lines of the appended
+  script and `// [Endscript converter] end of <file>`. The `[VERSN2]` line of an appended script is commented out
+  too. A script appended twice is placed twice, as Endscript runs it twice.
+- **Separate files:** every appended script is converted and saved next to it as `<name>_converted` with its own
+  extension (`_converted2` and so on if that name is one of the scripts converted). The `append` lines of the converted
+  scripts point at the converted files. Binarius asks before overwriting converted files that exist already. A script
+  appended more than once is converted once.
+- **This file only:** only the script picked is converted, and the scripts it appends are listed in the report, to be
+  converted on their own.
+
+Paths are handled the way Endscript reads them: an `append` path is relative to the folder of the script the launcher
+runs, also inside appended scripts. The paths the converter writes are relative to the folder of the converted
+script, so they still work when it is saved in another folder.
+
+An `append` that can't be followed is kept and listed for review: a file that does not exist, a description page
+(`.endxml` or `[VERSN3]`) and a file without the `[VERSN2]` line. When the converted script is saved in another
+folder, its path is rewritten to point at the same file. An `append` of a script that is already being appended
+above it (a cycle, which Endscript would follow without end) is listed for review: in one file it is commented out,
+in separate files it points at the converted file, as in the original.
 
 ---
 
@@ -1199,3 +1431,19 @@ mistake** to also write those copies, which gives exactly the result the old edi
 - `add_texture`, `replace_texture`, `add_or_replace_texture` and `bind_textures` take an optional `fix_palette` argument
   that swaps red and blue in the palettes of 4 and 8 bit `.dds` textures.
 - Quotes can be escaped in text arguments (strings, descriptions, options, messages and values), in every script.
+
+**Binarius v2.12:**
+- New command: `remove_ini`, which removes a key or a whole section of an INI file.
+- New command: [`missing_performance_configs`](#missing_performance_configs), which sets what NFSU2 cars without a
+  PerformanceConfig table get when the file is saved, while the file stays loaded.
+- `watermark` does nothing, like a comment, whatever its arguments: Binarius no longer writes a watermark into the
+  files it saves.
+- New checks: `if inparts_exists`, `if inparts_value_equals`, `if attribute_inparts_exists`,
+  `if attribute_inparts_value_equals`, `if custom_attribute_inparts_exists`,
+  `if custom_attribute_inparts_value_equals`.
+- *Script Node* on a texture pack can script the block alone, or its textures without exporting them; the
+  Texture, Animation and Texture Page editors can script their textures, animations and pages.
+- [Field paths](#field-paths) can name the animations, frames and texture pages of a texture pack instead of giving
+  their positions, and the editor writes them by name.
+- `create_folder` takes an empty or missing path for the game folder (or the script's folder with `relative`), and
+  a path starting with `\` or `/` stays in that folder.

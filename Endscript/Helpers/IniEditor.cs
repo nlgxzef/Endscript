@@ -106,6 +106,139 @@ namespace Endscript.Helpers
 		}
 
 		/// <summary>
+		/// Removes <paramref name="key"/> from <paramref name="section"/> of the INI text, with the same matching as
+		/// <see cref="AddOrUpdate"/>. Every line of the key goes (with its inline comment); the section stays, even
+		/// when it gets empty.
+		/// </summary>
+		/// <param name="text">Current file contents.</param>
+		/// <param name="section">Section name without brackets, or empty for loose keys.</param>
+		/// <param name="key">Key name.</param>
+		/// <param name="removed">True if the key was found.</param>
+		/// <returns>Updated file contents.</returns>
+		public static string RemoveKey(string text, string section, string key, out bool removed)
+		{
+			section = section?.Trim() ?? String.Empty;
+			key = key.Trim();
+
+			var lines = Split(text ?? String.Empty, out var newline, out var trailing);
+			var ranges = FindSectionRanges(lines, section);
+			removed = false;
+
+			// Backwards, so that removed lines don't move the ranges still to be read
+			for (int r = ranges.Count - 1; r >= 0; --r)
+			{
+
+				var (start, end) = ranges[r];
+
+				for (int i = end - 1; i >= start; --i)
+				{
+
+					if (TryGetKey(lines[i], out var name) && String.Equals(name, key, StringComparison.OrdinalIgnoreCase))
+					{
+
+						lines.RemoveAt(i);
+						removed = true;
+
+					}
+
+				}
+
+			}
+
+			return Join(lines, newline, trailing);
+		}
+
+		/// <summary>
+		/// Removes <paramref name="section"/> from the INI text: its header and every line below it up to the next
+		/// section, except a block of comments that is right above the next section's header after a blank line
+		/// (which describes that section). Such a block above its own header goes with it. Every section of that
+		/// name goes. An empty name removes the loose keys
+		/// before the first section, and keeps the comments and blank lines there.
+		/// </summary>
+		/// <param name="text">Current file contents.</param>
+		/// <param name="section">Section name without brackets, or empty for loose keys.</param>
+		/// <param name="removed">True if the section was found.</param>
+		/// <returns>Updated file contents.</returns>
+		public static string RemoveSection(string text, string section, out bool removed)
+		{
+			section = section?.Trim() ?? String.Empty;
+
+			var lines = Split(text ?? String.Empty, out var newline, out var trailing);
+			removed = false;
+
+			if (section.Length == 0)
+			{
+
+				foreach (var (start, end) in FindSectionRanges(lines, section))
+				{
+
+					for (int i = end - 1; i >= start; --i)
+					{
+
+						if (TryGetKey(lines[i], out _))
+						{
+							lines.RemoveAt(i);
+							removed = true;
+						}
+
+					}
+
+				}
+
+				return Join(lines, newline, trailing);
+
+			}
+
+			// One section at a time, the last first, finding them again after each removal
+			for (var ranges = FindSectionRanges(lines, section); ranges.Count > 0; ranges = FindSectionRanges(lines, section))
+			{
+
+				var (start, end) = ranges[^1];
+				var header = start - 1;
+
+				// Comments right above the next header, after a blank line, belong to the next section
+				var at = end;
+
+				if (end < lines.Count)
+				{
+
+					while (at > start && IsComment(lines[at - 1].Trim())) --at;
+					if (at == end || at == start || !String.IsNullOrWhiteSpace(lines[at - 1])) at = end;
+
+				}
+
+				// Likewise, the comments right above this header, after a blank line, go with it
+				var from = header;
+				while (from > 0 && IsComment(lines[from - 1].Trim())) --from;
+				if (from == header || from == 0 || !String.IsNullOrWhiteSpace(lines[from - 1])) from = header;
+
+				lines.RemoveRange(from, at - from);
+				removed = true;
+
+			}
+
+			return Join(lines, newline, trailing);
+		}
+
+		private static List<string> Split(string text, out string newline, out bool trailing)
+		{
+			newline = text.Contains("\r\n") ? "\r\n" : text.Contains('\n') ? "\n" : "\r\n";
+			trailing = text.EndsWith('\n');
+
+			var lines = new List<string>(text.Replace("\r\n", "\n").Split('\n'));
+			if (lines.Count > 0 && lines[^1].Length == 0 && trailing) lines.RemoveAt(lines.Count - 1);
+			if (text.Length == 0) lines.Clear();
+			return lines;
+		}
+
+		private static string Join(List<string> lines, string newline, bool trailing)
+		{
+			var result = String.Join(newline, lines);
+			if (trailing && lines.Count > 0) result += newline;
+			return result;
+		}
+
+		/// <summary>
 		/// Default delimiter put in front of a comment that does not start with one.
 		/// </summary>
 		public const string DefaultCommentDelimiter = "//";

@@ -14,13 +14,13 @@ namespace Endscript.Core
 		public string Filename { get; }
 		public string Folder { get; }
 		public string FullPath => Path.Combine(this.Folder, this.Filename);
-		public static string Watermark { get; set; }
 
-		public SynchronizedDatabase(GameINT game, string folder, string file)
+		public SynchronizedDatabase(GameINT game, string folder, string file, string build = Launch.PcBuild)
 		{
 			this.Database = game switch
 			{
-				GameINT.Carbon => new Nikki.Support.Carbon.Datamap(),
+				GameINT.World => new Nikki.Support.World.Datamap(build),
+				GameINT.Carbon => new Nikki.Support.Carbon.Datamap(build),
 				GameINT.MostWanted => new Nikki.Support.MostWanted.Datamap(),
 				GameINT.Prostreet => new Nikki.Support.Prostreet.Datamap(),
 				GameINT.Undercover => new Nikki.Support.Undercover.Datamap(),
@@ -68,7 +68,7 @@ namespace Endscript.Core
 
 			if (empty) File.Create(path).Dispose();
 
-			var options = new Options() { File = path, Watermark = Watermark };
+			var options = new Options() { File = path };
 			return this.Database.Save(options);
 		}
 

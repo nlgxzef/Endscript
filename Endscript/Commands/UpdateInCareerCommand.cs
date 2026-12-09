@@ -11,7 +11,8 @@ using Nikki.Support.Shared.Class;
 namespace Endscript.Commands
 {
 	/// <summary>
-	/// Command of type 'update_incareer [filename] [manager] [gcareer] [root] [collection] ([node] [subpart]) [property] [value]'.
+	/// Command of type 'update_incareer [filename] [manager] [gcareer] [root] [collection] ([path...]) [property] [value]',
+	/// with the same paths as 'update_collection'.
 	/// </summary>
 	public class UpdateInCareerCommand : BaseCommand, ISingleParsable
 	{
@@ -20,8 +21,7 @@ namespace Endscript.Commands
 		private string _gcareer;
 		private string _root;
 		private string _collection;
-		private string _expand;
-		private string _subpart;
+		private string[] _path;
 		private string _property;
 		private string _value;
 
@@ -29,34 +29,16 @@ namespace Endscript.Commands
 
 		public override void Prepare(string[] splits)
 		{
-			switch (splits.Length)
-			{
-				case 8:
-					this._filename = splits[1].ToUpperInvariant();
-					this._manager = splits[2];
-					this._gcareer = splits[3];
-					this._root = splits[4];
-					this._collection = splits[5];
-					this._property = splits[6];
-					this._value = splits[7];
-					return;
+			if (splits.Length < 8) throw InvalidArgsNumberException.AtLeast(splits.Length, 8);
 
-				case 10:
-					this._filename = splits[1].ToUpperInvariant();
-					this._manager = splits[2];
-					this._gcareer = splits[3];
-					this._root = splits[4];
-					this._collection = splits[5];
-					this._expand = splits[6];
-					this._subpart = splits[7];
-					this._property = splits[8];
-					this._value = splits[9];
-					return;
-
-				default: // invalid
-					throw new InvalidArgsNumberException(splits.Length, 8, 10);
-
-			}
+			this._filename = splits[1].ToUpperInvariant();
+			this._manager = splits[2];
+			this._gcareer = splits[3];
+			this._root = splits[4];
+			this._collection = splits[5];
+			this._path = splits[6..^2];
+			this._property = splits[^2];
+			this._value = splits[^1];
 		}
 
 		public override void Execute(CollectionMap map)
@@ -75,20 +57,7 @@ namespace Endscript.Commands
 
 				}
 
-				if (this._expand is null)
-				{
-
-					collection.SetValue(this._property, this._value);
-
-				}
-				else
-				{
-
-					var part = collection.GetSubPart(this._subpart, this._expand);
-					if (part == null) throw new Exception($"SubPart named {this._subpart} in node {this._expand} does not exist");
-					part.SetValue(this._property, this._value);
-
-				}
+				FieldPath.Resolve(collection, this._path, this._property).SetValue(this._value);
 
 			}
 			else
@@ -115,20 +84,7 @@ namespace Endscript.Commands
 
 				}
 
-				if (this._expand is null)
-				{
-
-					collection.SetValue(this._property, this._value);
-
-				}
-				else
-				{
-
-					var part = collection.GetSubPart(this._subpart, this._expand);
-					if (part == null) throw new Exception($"SubPart named {this._subpart} in node {this._expand} does not exist");
-					part.SetValue(this._property, this._value);
-
-				}
+				FieldPath.Resolve(collection, this._path, this._property).SetValue(this._value);
 
 			}
 			else

@@ -56,17 +56,20 @@ namespace Endscript.Commands
 		/// Unlocks all memory files of a game as one save operation.
 		/// </summary>
 		/// <param name="directory">Game directory.</param>
-		public static void UnlockAll(string directory)
+		/// <returns>Number of memory files that were found and unlocked; 0 if the game has none.</returns>
+		public static int UnlockAll(string directory)
 		{
 			using var save = new SaveTransaction(directory);
 
-			Unlock(directory + @"\GLOBAL\CARHEADERSMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save);
-			Unlock(directory + @"\GLOBAL\FRONTENDMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save);
-			Unlock(directory + @"\GLOBAL\INGAMEMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save);
-			Unlock(directory + @"\GLOBAL\PERMANENTMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save);
-			Unlock(directory + @"\GLOBAL\GLOBALMEMORYFILE.BIN", MemoryUnlock.LongUnlock, save);
+			int count = 0;
+			if (Unlock(directory + @"\GLOBAL\CARHEADERSMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save)) ++count;
+			if (Unlock(directory + @"\GLOBAL\FRONTENDMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save)) ++count;
+			if (Unlock(directory + @"\GLOBAL\INGAMEMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save)) ++count;
+			if (Unlock(directory + @"\GLOBAL\PERMANENTMEMORYFILE.BIN", MemoryUnlock.FastUnlock, save)) ++count;
+			if (Unlock(directory + @"\GLOBAL\GLOBALMEMORYFILE.BIN", MemoryUnlock.LongUnlock, save)) ++count;
 
 			save.Commit();
+			return count;
 		}
 
 		private static void Unlock(string path, Action<string> unlock)
@@ -76,10 +79,12 @@ namespace Endscript.Commands
 			save.Commit();
 		}
 
-		private static void Unlock(string path, Action<string> unlock, SaveTransaction save)
+		private static bool Unlock(string path, Action<string> unlock, SaveTransaction save)
 		{
 			// Only existing files are unlocked, and the unlocker checks that at the path it gets
-			if (SaveRedirect.FileExists(path)) unlock(save.Stage(path, seed: true));
+			if (!SaveRedirect.FileExists(path)) return false;
+			unlock(save.Stage(path, seed: true));
+			return true;
 		}
 	}
 }

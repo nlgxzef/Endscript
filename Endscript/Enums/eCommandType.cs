@@ -79,5 +79,7 @@
 		sort_attribute_inparts,
 		add_custom_attribute_inparts,
 		update_custom_attribute_inparts,
+		remove_ini,
+		missing_performance_configs,
     }
 }

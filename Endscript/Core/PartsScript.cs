@@ -364,16 +364,36 @@ namespace Endscript.Core
 		}
 
 		/// <summary>
-		/// Writes the commands that replace all parts of a collection with the ones it has.
+		/// Writes the commands that add all parts of a collection, in order, to a collection that has no parts.
 		/// </summary>
 		/// <param name="filename">File of the collection.</param>
 		/// <param name="model">Collection to write.</param>
 		public static List<string> ScriptAllParts(string filename, DBModelPart model)
 		{
-			var script = new Script(filename, Copy(model));
-			script.Run(eCommandType.clear_inparts);
+			var temp = Copy(model);
+			temp.ModelCarParts.Clear();
+			var script = new Script(filename, temp);
 			foreach (var part in model.ModelCarParts) script.AddPart(part);
 			return script.Lines;
+		}
+
+		/// <summary>
+		/// Writes the commands that make the parts of a collection the same as those of another, part by part: the
+		/// parts are matched by name (the first part of a name with the first of that name, and so on); the ones the
+		/// other has not are removed (or kept after the others), the ones it has more are added, and the fields and
+		/// attributes that differ are set. Then the parts that are out of place are moved, in order, to the end.
+		/// </summary>
+		/// <param name="filename">File of the collection.</param>
+		/// <param name="source">Collection with the parts to make.</param>
+		/// <param name="target">Collection to change; it is not changed.</param>
+		/// <param name="remove">Whether to remove the parts of the target that the source does not have.</param>
+		/// <returns>The lines, in order; null if a part has no name to find it by, an attribute is there twice, or
+		/// a line can't be written.</returns>
+		public static List<string> ScriptDiff(string filename, DBModelPart source, DBModelPart target, bool remove = true)
+		{
+			var script = new Script(filename, Copy(target));
+			script.Sync(source.ModelCarParts, remove);
+			return script.Failed ? null : script.Lines.Where(_ => !_.StartsWith("//")).ToList();
 		}
 
 		/// <summary>
@@ -436,6 +456,11 @@ namespace Endscript.Core
 			private readonly DBModelPart _model;
 			public List<string> Lines { get; } = new List<string>();
 
+			/// <summary>
+			/// A line could not be written or did not run, so the lines after it may not do what they should.
+			/// </summary>
+			public bool Failed { get; private set; }
+
 			public Script(string filename, DBModelPart model)
 			{
 				this._filename = filename;
@@ -446,7 +471,14 @@ namespace Endscript.Core
 			{
 				var line = Line(this._filename, this._model, type, args);
 				this.Lines.Add(line);
-				if (line.StartsWith("//")) return;
+
+				if (line.StartsWith("//"))
+				{
+
+					this.Failed = true;
+					return;
+
+				}
 
 				try
 				{
@@ -459,7 +491,246 @@ namespace Endscript.Core
 				catch (Exception ex)
 				{
 
+					this.Failed = true;
 					this.Lines.Add($"// The line above may not work: {ex.Message}");
+
+				}
+			}
+
+			// What an attribute is found by in a part: its key, or the name of a custom one
+			private static string Id(CPAttribute attribute) =>
+				attribute is ICustomAttrib custom ? "custom " + custom.Name : attribute.Key.ToString("X8", CultureInfo.InvariantCulture);
+
+			// Each name with the number of parts before it that have it: what matches a part with another
+			private static List<(string Name, int Nth)> Keys(IEnumerable<RealCarPart> parts)
+			{
+				var seen = new Dictionary<string, int>();
+				var keys = new List<(string, int)>();
+
+				foreach (var part in parts)
+				{
+
+					var name = part.ScriptName ?? String.Empty;
+					seen.TryGetValue(name, out var nth);
+					seen[name] = nth + 1;
+					keys.Add((name, nth));
+
+				}
+
+				return keys;
+			}
+
+			public void Sync(IList<RealCarPart> parts, bool remove)
+			{
+				var wanted = Keys(parts);
+
+				// A part without a name can't be found or added by a line
+				if (wanted.Any(_ => _.Name.Length == 0 || _.Name.StartsWith('#')))
+				{
+
+					this.Failed = true;
+					return;
+
+				}
+
+				// The parts the source does not have, from the last
+				var have = Keys(this._model.ModelCarParts);
+				var keep = new HashSet<(string, int)>(wanted);
+
+				for (int i = have.Count - 1; i >= 0 && remove; --i)
+				{
+
+					if (!keep.Contains(have[i])) this.Run(eCommandType.remove_inparts, this.Part(i));
+
+				}
+
+				if (this.Failed) return;
+
+				// Each part of the source: the one of the target set as it is, else added
+				var matched = new RealCarPart[parts.Count];
+				have = Keys(this._model.ModelCarParts);
+
+				for (int i = 0; i < parts.Count && !this.Failed; ++i)
+				{
+
+					var index = have.IndexOf(wanted[i]);
+
+					if (index < 0)
+					{
+
+						this.AddPart(parts[i]);
+						matched[i] = this._model.ModelCarParts[^1];
+						have = Keys(this._model.ModelCarParts);
+
+					}
+					else
+					{
+
+						matched[i] = this._model.ModelCarParts[index];
+						this.SyncPart(index, parts[i]);
+
+					}
+
+				}
+
+				if (this.Failed) return;
+
+				// The parts from the first one out of place go to the end in order, or the ones up to the last one out of
+				// place go to the start, whichever takes fewer lines
+				// The parts kept that the source does not have stay after its parts, in the order they are in
+				var order = matched.Concat(this._model.ModelCarParts.Where(_ => !matched.Any(m => ReferenceEquals(m, _)))).ToArray();
+				bool Placed(int i) => ReferenceEquals(this._model.ModelCarParts[i], order[i]);
+				var first = Enumerable.Range(0, order.Length).FirstOrDefault(_ => !Placed(_), -1);
+				if (first < 0) return;
+				var last = Enumerable.Range(0, order.Length).Last(_ => !Placed(_));
+
+				if (order.Length - first <= last + 1)
+				{
+
+					for (int i = first; i < order.Length; ++i)
+						this.Run(eCommandType.move_inparts, this.Part(this._model.ModelCarParts.IndexOf(order[i])), "last");
+
+				}
+				else
+				{
+
+					for (int i = last; i >= 0; --i)
+						this.Run(eCommandType.move_inparts, this.Part(this._model.ModelCarParts.IndexOf(order[i])), "first");
+
+				}
+			}
+
+			// Each attribute with the number of attributes before it that have its key (or name)
+			private static List<(string Id, int Nth)> Numbered(IEnumerable<CPAttribute> attributes)
+			{
+				var seen = new Dictionary<string, int>();
+				var keys = new List<(string, int)>();
+
+				foreach (var attribute in attributes)
+				{
+
+					var id = Id(attribute);
+					seen.TryGetValue(id, out var nth);
+					seen[id] = nth + 1;
+					keys.Add((id, nth));
+
+				}
+
+				return keys;
+			}
+
+			// Sets the fields and the attributes of a part as those of another part with its name
+			private void SyncPart(int index, RealCarPart part)
+			{
+				var created = this._model.ModelCarParts[index];
+
+				// Fields of the part (Underground 1, Underground 2 and Most Wanted); the label, its name, last
+				var fields = part.GetAccessibles().ToList();
+				foreach (var field in fields.Where(_ => _ != "PartLabel").Append("PartLabel").Where(fields.Contains))
+				{
+
+					if (part.GetValue(field) != created.GetValue(field)) this.Run(eCommandType.update_inparts, this.Part(index), field, part.GetValue(field));
+
+				}
+
+				foreach (var group in GetStructs(part))
+				{
+
+					var from = GetStruct(part, group);
+					var to = GetStruct(created, group);
+
+					foreach (var field in from.GetAccessibles())
+						if (from.GetValue(field) != to.GetValue(field)) this.Run(eCommandType.update_inparts, this.Part(index), group, field, from.GetValue(field));
+
+				}
+
+				// Attributes are matched by key (or name), the first with the first; a line finds only the first of a
+				// key, so one that is there twice can't be changed or moved
+				var wanted = Numbered(part.Attributes);
+				if (created.Equals(part) && Numbered(created.Attributes).SequenceEqual(wanted)) return;
+
+				var twice = new HashSet<string>(wanted.Concat(Numbered(created.Attributes)).Where(_ => _.Nth > 0).Select(_ => _.Id));
+
+				CPAttribute Matching(RealCarPart of, (string Id, int Nth) key)
+				{
+					var at = Numbered(of.Attributes).IndexOf(key);
+					return at < 0 ? null : of.Attributes[at];
+				}
+
+				bool Change(string id)
+				{
+					if (twice.Contains(id)) this.Failed = true;
+					return !this.Failed;
+				}
+
+				// The ones the source has not, and the ones of another kind
+				var current = Numbered(created.Attributes);
+
+				for (int i = created.Attributes.Count - 1; i >= 0; --i)
+				{
+
+					var attribute = created.Attributes[i];
+					var other = Matching(part, current[i]);
+
+					if (other is null || other.GetType() != attribute.GetType() ||
+						(attribute is ICustomAttrib a && other is ICustomAttrib b && a.Type != b.Type))
+					{
+
+						if (!Change(current[i].Id)) return;
+						this.Run(eCommandType.remove_attribute_inparts, this.Part(index), AttributeReference(attribute));
+
+					}
+
+				}
+
+				for (int i = 0; i < part.Attributes.Count; ++i)
+				{
+
+					var attribute = part.Attributes[i];
+					var label = AttributeReference(attribute);
+					var have = Matching(created, wanted[i]);
+
+					if (have is null)
+					{
+
+						if (!Change(wanted[i].Id)) return;
+						this.AddAttribute(index, attribute);
+						continue;
+
+					}
+
+					if (attribute is ICustomAttrib custom)
+					{
+
+						var values = GetCustomValues(attribute);
+						if (values.SequenceEqual(GetCustomValues(have))) continue;
+						if (!Change(wanted[i].Id)) return;
+						this.Run(eCommandType.update_custom_attribute_inparts, new[] { this.Part(index), custom.Name }.Concat(values).ToArray());
+						continue;
+
+					}
+
+					foreach (var property in attribute.GetAccessibles().Where(_ => _ != "Type"))
+					{
+
+						var value = attribute.GetValue(property);
+						if (have.GetValue(property) == value) continue;
+						if (!Change(wanted[i].Id)) return;
+						this.Run(eCommandType.update_attribute_inparts, this.Part(index), label, property, value);
+
+					}
+
+				}
+
+				// The attributes from the first one out of place go to the end, in order
+				current = Numbered(created.Attributes);
+				var first = Enumerable.Range(0, wanted.Count).FirstOrDefault(_ => _ >= current.Count || current[_] != wanted[_], -1);
+
+				for (int i = first; i >= 0 && i < wanted.Count; ++i)
+				{
+
+					if (!Change(wanted[i].Id)) return;
+					this.Run(eCommandType.move_attribute_inparts, this.Part(index), AttributeReference(part.Attributes[i]), "last");
 
 				}
 			}

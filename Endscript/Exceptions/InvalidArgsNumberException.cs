@@ -11,6 +11,14 @@ namespace Endscript.Exceptions
 		public InvalidArgsNumberException(int number, params int[] expected)
 			: base($"Invalid number of arguments passed: got {number}, expected {BuildExpectedString(expected)} arguments") { }
 
+		private InvalidArgsNumberException(string message) : base(message) { }
+
+		/// <summary>
+		/// For commands with a variable number of arguments.
+		/// </summary>
+		public static InvalidArgsNumberException AtLeast(int number, int minimum) =>
+			new InvalidArgsNumberException($"Invalid number of arguments passed: got {number}, expected at least {minimum} arguments");
+
 		private static string BuildExpectedString(params int[] expected)
 		{
 			string result = String.Empty;

@@ -9,29 +9,23 @@ using Endscript.Interfaces;
 namespace Endscript.Commands
 {
 	/// <summary>
-	/// Command of type 'watermark [description]'.
+	/// Command of type 'watermark [description]'. Files are no longer watermarked: the command does nothing, like
+	/// a comment, and takes any arguments, so the endscripts that have it run as before.
 	/// </summary>
 	public class WatermarkCommand : BaseCommand, ISingleParsable
 	{
-		private string _watermark;
-
 		public override eCommandType Type => eCommandType.watermark;
 
 		public override void Prepare(string[] splits)
 		{
-			if (splits.Length != 2) throw new InvalidArgsNumberException(splits.Length, 2);
-
-			this._watermark = splits[1];
 		}
 
 		public override void Execute(CollectionMap map)
 		{
-			SynchronizedDatabase.Watermark = this._watermark;
 		}
 
 		public void SingleExecution(BaseProfile profile)
 		{
-			SynchronizedDatabase.Watermark = this._watermark;
 		}
 	}
 }

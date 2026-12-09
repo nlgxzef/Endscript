@@ -1,0 +1,46 @@
+game	scope	manager	parent	old_property	default	keep_mistakes	note
+UG1,UG2,MW,C	texture	*		MipmapBiasType	-	?	this game has no mipmap bias field; the old Darius wrote it into the low byte of ScrollTimestep
+UG1,UG2,MW,C	texture	*		MipmapBiasInt	-	?	this game has no mipmap bias field; the old Darius wrote it into the low byte of ScrollTimestep
+UG1,UG2,MW,C	texture	*		ScrollTimestep	=	ScrollSpeedS	the old Darius read and wrote the texture's scroll fields 2 bytes too late
+UG1,UG2,MW,C	texture	*		ScrollSpeedS	=	ScrollSpeedT	the old Darius read and wrote the texture's scroll fields 2 bytes too late
+UG1,UG2,MW,C	texture	*		ScrollSpeedT	=	OffsetS	the old Darius read and wrote the texture's scroll fields 2 bytes too late
+UG1,UG2,MW,C	texture	*		OffsetS	=	OffsetT	the old Darius read and wrote the texture's scroll fields 2 bytes too late
+UG1,UG2,MW,C	texture	*		OffsetT	=	ScaleS	the old Darius read and wrote the texture's scroll fields 2 bytes too late
+UG1,UG2,MW,C	texture	*		ScaleS	=	ScaleT	the old Darius read and wrote the texture's scroll fields 2 bytes too late
+UG1,UG2,MW,C	texture	*		ScaleT	=	-	the old Darius wrote ScaleT to padding the game never reads
+UG1	collection	Tracks		Unknown0xA8	AIStartingRouteForward1+AIStartingRouteForward2:split16		two route indices: the low 16 bits are the first, the high 16 bits the second
+UG1	collection	Tracks		Unknown0xAC	AIStartingRouteForward3+AIStartingRouteForward4:split16		two route indices: the low 16 bits are the first, the high 16 bits the second
+UG1	collection	Tracks		Unknown0xB0	AIStartingRouteReverse1+AIStartingRouteReverse2:split16		two route indices: the low 16 bits are the first, the high 16 bits the second
+UG1	collection	Tracks		Unknown0xB4	AIStartingRouteReverse3+AIStartingRouteReverse4:split16		two route indices: the low 16 bits are the first, the high 16 bits the second
+UG1	collection	GCareerRaces	Opponents	CatchUpMayb	PerformanceMatch		
+UG1	collection	GCareerRaces	Opponents	UnknownInt2	PersonalityType:low8		the field is a byte now; the upper 24 bits were padding
+UG1	collection	GCareerRaces		Unknown0x12C	AIBoostScale		
+UG1	collection	GCareerRaces		Unknown0x138	PlayerStartPosition		
+UG1	collection	GCareerRaces		Unknown0x13C	DriftOpponentScoreMultiplierEasy		
+UG1	collection	GCareerRaces		Unknown0x140	DriftOpponentScoreMultiplierMedium		
+UG1	collection	GCareerRaces		Unknown0x144	DriftOpponentScoreMultiplierHard		
+UG1	collection	GCareerRaces		Unknown0x148	AIDifficultyModifier		
+UG1	collection	CarTypeInfos	EngineAudio	Unknown3E	EngineRotationForPOV2		
+UG2	incareer	GCareerStages		Unknown0x04	StarRatingPurse		
+UG2	incareer	GCareerStages		Unknown0x37	MaxSUVEventsShownOnMap		
+UG2	incareer	GCareerStages		Unknown0x41	MaxHiddenEventsInPile		
+UG2	incareer	GCareerStages		Unknown0x42	AIPerformanceRaceCount		the low byte of AIPerformanceRaceCount, which also takes the old Unknown0x43 as its high byte
+UG2	incareer	GCareerStages		Unknown0x43	?		this byte is the high byte of AIPerformanceRaceCount now: set AIPerformanceRaceCount to Unknown0x42 + 256 x this value
+UG2	incareer	GCareerStages		Unknown0x44	AIPerformanceMatchStart:int	AIPerformanceMatchStart:float2int	a whole number now; the old Darius wrote the float's bits
+UG2	incareer	GCareerStages		Unknown0x48	AIPerformanceMatchEnd:int	AIPerformanceMatchEnd:float2int	a whole number now; the old Darius wrote the float's bits
+UG2	incareer	GCareerRaces		UnknownDragValue	OpponentStrength		
+UG2	incareer	GCareerRaces		ReqSponRacesWon	=	?	on races unlocked by ReqVarRacesWon the old Darius wrote ReqRegRacesWon where the game reads the sponsor races and ReqSponRacesWon where it reads the regular ones; swap the two by hand on such races for the old result
+UG2	incareer	GCareerRaces		ReqRegRacesWon	=	?	on races unlocked by ReqVarRacesWon the old Darius wrote ReqRegRacesWon where the game reads the sponsor races and ReqSponRacesWon where it reads the regular ones; swap the two by hand on such races for the old result
+UG2	incareer	GShowcases		Unknown0x34	RequirementType		
+PS,UC	collection	SkinRegions	Liveries	Unknown1	PlacementStartIndex		
+PS,UC	collection	SkinRegions	Liveries	Unknown2	PlacementEndIndex		
+PS,UC	collection	VinylMetaData		UnknownFloat	AspectRatio		
+UC	collection	Collisions	BoxShapes	UnknownFloat	Radius		
+UC	collection	Collisions	ConvexTransformShapes	UnknownFloat	Radius		
+UC	collection	Collisions	ConvexTranslateShapes	UnknownFloat	Radius		
+UC	collection	Collisions	ConvexVerticesShapes	UnknownFloat	Radius		
+UC	collection	Collisions	SphereShapes	UnknownFloat	Radius		
+UC	collection	Collisions		UnknownX	RenderPivotX		
+UC	collection	Collisions		UnknownY	RenderPivotY		
+UC	collection	Collisions		UnknownZ	RenderPivotZ		
+UC	collection	Collisions		UnknownW	RenderPivotW		

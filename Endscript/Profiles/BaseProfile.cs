@@ -26,6 +26,11 @@ namespace Endscript.Profiles
 		public abstract string GameSTR { get; }
 		public abstract string Directory { get; }
 
+		/// <summary>
+		/// Platform or build of the game the profile edits; PC for every game but NFS World and NFS Carbon.
+		/// </summary>
+		public virtual string Build => Launch.PcBuild;
+
 		public SynchronizedDatabase this[int index]
 		{
 			get
@@ -175,11 +180,12 @@ namespace Endscript.Profiles
 
 		}
 
-		public static BaseProfile NewProfile(GameINT game, string directory)
+		public static BaseProfile NewProfile(GameINT game, string directory, string build = Launch.PcBuild)
 		{
 			return game switch
 			{
-				GameINT.Carbon => new CarbonProfile(directory),
+				GameINT.World => new WorldProfile(directory, build),
+				GameINT.Carbon => new CarbonProfile(directory, build),
 				GameINT.MostWanted => new MostWantedProfile(directory),
 				GameINT.Prostreet => new ProstreetProfile(directory),
 				GameINT.Undercover => new UndercoverProfile(directory),
@@ -189,7 +195,7 @@ namespace Endscript.Profiles
 			};
 		}
 
-		public static BaseProfile NewProfile(string game, string directory)
+		public static BaseProfile NewProfile(string game, string directory, string build = Launch.PcBuild)
 		{
 			if (!Enum.TryParse(game, out GameINT type))
 			{
@@ -198,7 +204,7 @@ namespace Endscript.Profiles
 
 			}
 
-			return NewProfile(type, directory);
+			return NewProfile(type, directory, build);
 		}
 
 		#endregion
@@ -275,7 +281,7 @@ namespace Endscript.Profiles
 			}
 
 			if (this._size == this._capacity) ++this.Capacity;
-			this._sdb[this._size++] = new SynchronizedDatabase(this.GameINT, this.Directory, filename);
+			this._sdb[this._size++] = new SynchronizedDatabase(this.GameINT, this.Directory, filename, this.Build);
 		}
 
 		public void Add(SynchronizedDatabase item)
@@ -302,7 +308,7 @@ namespace Endscript.Profiles
 
 			if (this._size == this._capacity) ++this.Capacity;
 
-			var sdb = new SynchronizedDatabase(this.GameINT, this.Directory, filename);
+			var sdb = new SynchronizedDatabase(this.GameINT, this.Directory, filename, this.Build);
 			this._sdb[this._size++] = sdb;
 			return sdb;
 		}
@@ -489,7 +495,7 @@ namespace Endscript.Profiles
 			}
 
 
-			this._sdb[index] = new SynchronizedDatabase(this.GameINT, this.Directory, filename);
+			this._sdb[index] = new SynchronizedDatabase(this.GameINT, this.Directory, filename, this.Build);
 			++this._size;
 		}
 
@@ -630,6 +636,7 @@ namespace Endscript.Profiles
 			}
 
 			var sdb = this._sdb[index];
+			this.BeforeWrite?.Invoke(sdb);
 
 			using (var save = new SaveTransaction(this.Directory))
 			{
@@ -707,12 +714,20 @@ namespace Endscript.Profiles
 		public bool LastSaveSucceeded { get; private set; }
 
 		/// <summary>
+		/// Called for each file right before it is saved (by <see cref="Save"/> or <see cref="Delete"/>), such as to
+		/// back it up. An exception stops the save.
+		/// </summary>
+		public Action<SynchronizedDatabase> BeforeWrite { get; set; }
+
+		/// <summary>
 		/// Saves all files. When saving to temporary files, either all of them get replaced or none of them.
 		/// </summary>
 		/// <returns>Errors and warnings to show.</returns>
 		public string[] Save()
 		{
 			this.LastSaveSucceeded = false;
+
+			for (int i = 0; i < this._size; ++i) this.BeforeWrite?.Invoke(this._sdb[i]);
 
 			using var save = new SaveTransaction(this.Directory);
 			var tasks = new Task<(string Error, string Warning)>[this._size];

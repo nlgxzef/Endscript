@@ -12,7 +12,8 @@ namespace Endscript.Commands
 {
 	/// <summary>
 	/// Base of 'increase_collection' and 'decrease_collection', of type
-	/// '[command] [filename] [manager] [collection] ([node] [subpart]) [property] [amount]'.
+	/// '[command] [filename] [manager] [collection] ([path...]) [property] [amount]', with the same paths as
+	/// 'update_collection'.
 	/// Adds the amount to (or takes it from) a number property. The amount may be negative and is written with
 	/// '.' as the decimal separator. Integer properties need a whole amount, and the result must fit the
 	/// property's type.
@@ -22,8 +23,7 @@ namespace Endscript.Commands
 		private string _filename;
 		private string _manager;
 		private string _collection;
-		private string _expand;
-		private string _subpart;
+		private string[] _path;
 		private string _property;
 		private decimal _amount;
 
@@ -34,31 +34,14 @@ namespace Endscript.Commands
 
 		public override void Prepare(string[] splits)
 		{
-			string amount;
+			if (splits.Length < 6) throw InvalidArgsNumberException.AtLeast(splits.Length, 6);
 
-			switch (splits.Length)
-			{
-				case 6:
-					this._filename = splits[1].ToUpperInvariant();
-					this._manager = splits[2];
-					this._collection = splits[3];
-					this._property = splits[4];
-					amount = splits[5];
-					break;
-
-				case 8:
-					this._filename = splits[1].ToUpperInvariant();
-					this._manager = splits[2];
-					this._collection = splits[3];
-					this._expand = splits[4];
-					this._subpart = splits[5];
-					this._property = splits[6];
-					amount = splits[7];
-					break;
-
-				default: // invalid
-					throw new InvalidArgsNumberException(splits.Length, 6, 8);
-			}
+			this._filename = splits[1].ToUpperInvariant();
+			this._manager = splits[2];
+			this._collection = splits[3];
+			this._path = splits[4..^2];
+			this._property = splits[^2];
+			var amount = splits[^1];
 
 			if (!Decimal.TryParse(amount, NumberStyles.Float, CultureInfo.InvariantCulture, out this._amount))
 				throw new Exception($"Amount {amount} is not a number");
@@ -76,21 +59,10 @@ namespace Endscript.Commands
 
 		private void Apply(IReflective collection)
 		{
-			var target = collection;
+			var target = FieldPath.Resolve(collection, this._path, this._property);
 
-			if (this._expand != null)
-			{
-
-				target = collection is Nikki.Reflection.Abstract.Collectable c ? c.GetSubPart(this._subpart, this._expand) : null;
-				if (target == null) throw new Exception($"SubPart named {this._subpart} in node {this._expand} does not exist");
-
-			}
-
-			var property = target.GetType().GetProperty(this._property);
-			if (property is null) throw new LookupFailException($"Field or property named {this._property} does not exist");
-
-			var type = property.PropertyType;
-			var current = property.GetValue(target);
+			var type = target.PropertyType;
+			var current = target.GetRawValue();
 			var delta = this._amount * this.Sign;
 			object result;
 
@@ -140,7 +112,7 @@ namespace Endscript.Commands
 			}
 
 			// SetValue checks that the property may be changed by scripts
-			target.SetValue(this._property, result);
+			target.SetValue(result);
 		}
 	}
 }

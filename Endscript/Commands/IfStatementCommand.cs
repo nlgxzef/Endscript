@@ -68,6 +68,12 @@ namespace Endscript.Commands
 				eLogicType.string_value_equals => new StringValueEqualsLogicalCheck(),
 				eLogicType.ini_exists => new IniExistsLogicalCheck(),
 				eLogicType.ini_equals => new IniEqualsLogicalCheck(),
+				eLogicType.inparts_exists => new InPartsExistsLogicalCheck(),
+				eLogicType.inparts_value_equals => new InPartsValueEqualsLogicalCheck(),
+				eLogicType.attribute_inparts_exists => new AttributeInPartsExistsLogicalCheck(),
+				eLogicType.attribute_inparts_value_equals => new AttributeInPartsValueEqualsLogicalCheck(),
+				eLogicType.custom_attribute_inparts_exists => new CustomAttributeInPartsExistsLogicalCheck(),
+				eLogicType.custom_attribute_inparts_value_equals => new CustomAttributeInPartsValueEqualsLogicalCheck(),
 				_ => new CollectionExistsLogicalCheck(),
 			};
 

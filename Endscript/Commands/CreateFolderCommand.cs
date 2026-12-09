@@ -10,7 +10,8 @@ using Endscript.Exceptions;
 namespace Endscript.Commands
 {
 	/// <summary>
-	/// Command of type 'create_folder [pathtype] [path]'.
+	/// Command of type 'create_folder [pathtype] [path]'. An empty or missing path is the game folder (absolute)
+	/// or the script's folder (relative).
 	/// </summary>
 	public class CreateFolderCommand : BaseCommand
 	{
@@ -21,30 +22,22 @@ namespace Endscript.Commands
 
 		public override void Prepare(string[] splits)
 		{
-			if (splits.Length != 3) throw new InvalidArgsNumberException(splits.Length, 3);
+			if (splits.Length != 2 && splits.Length != 3) throw new InvalidArgsNumberException(splits.Length, 2, 3);
 
 			this._type = EnumConverter.StringToPathType(splits[1]);
 			if (this._type == ePathType.Invalid) throw new Exception($"Path type {splits[1]} is an invalid type");
 
-			this._path = splits[2];
+			// A leading slash would make the path start at the root of the drive
+			this._path = splits.Length == 3 ? splits[2].Trim().TrimStart('\\', '/') : String.Empty;
 		}
 
 		public override void Execute(CollectionMap map)
 		{
-			if (this._type == ePathType.Relative)
-			{
+			var root = this._type == ePathType.Relative ? map.Directory : map.Profile.Directory;
+			var path = this._path.Length == 0 ? root : Path.Combine(root, this._path);
 
-				this._path = Path.Combine(map.Directory, this._path);
-				SaveRedirect.CreateDirectory(this._path);
-
-			}
-			else
-			{
-
-				this._path = Path.Combine(map.Profile.Directory, this._path);
-				SaveRedirect.CreateDirectory(this._path);
-
-			}
+			// Creates every missing folder of the path
+			SaveRedirect.CreateDirectory(path);
 		}
 	}
 }
