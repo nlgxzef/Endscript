@@ -54,7 +54,7 @@ namespace Endscript.Commands
 			else
 			{
 
-				this._path = Path.Combine(map.Profile.Directory, this._path);
+				this._path = map.Profile.GetFullPath(this._path);
 
 				if (SaveRedirect.FileExists(this._path) && this._import == eImportType.negate) return;
 

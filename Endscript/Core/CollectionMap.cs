@@ -80,20 +80,20 @@ namespace Endscript.Core
 
 		public Collectable GetCollection(string filename, string manager, string cname)
 		{
-			var path = filename + delim + manager + delim + cname;
+			var path = this.Profile.GetFileName(filename) + delim + manager + delim + cname;
 			if (this._map.TryGetValue(path, out var result)) return result;
 			else throw new LookupFailException($"Collection named {cname} does not exist");
 		}
 	
 		public bool ContainsCollection(string filename, string manager, string cname)
 		{
-			var path = filename + delim + manager + delim + cname;
+			var path = this.Profile.GetFileName(filename) + delim + manager + delim + cname;
 			return this._map.ContainsKey(path);
 		}
 	
 		public void AddCollection(string filename, string manager, string cname, object collection)
 		{
-			var path = filename + delim + manager + delim + cname;
+			var path = this.Profile.GetFileName(filename) + delim + manager + delim + cname;
 			this._map.Add(path, (Collectable)collection);
 		}
 
@@ -102,6 +102,8 @@ namespace Endscript.Core
 		/// </summary>
 		public void RefreshManager(string filename, IManager manager)
 		{
+			filename = this.Profile.GetFileName(filename);
+
 			foreach (Collectable collection in manager)
 			{
 
@@ -112,7 +114,7 @@ namespace Endscript.Core
 
 		public void RemoveCollection(string filename, string manager, string cname)
 		{
-			var path = filename + delim + manager + delim + cname;
+			var path = this.Profile.GetFileName(filename) + delim + manager + delim + cname;
 			this._map.Remove(path);
 		}
 	}

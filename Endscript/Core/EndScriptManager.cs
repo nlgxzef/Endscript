@@ -191,6 +191,7 @@ namespace Endscript.Core
 			{
 
 				command.Execute(this._map);
+				EndScriptParser.MarkModified(command, this._map.Profile);
 
 				if (command is StopErrorsCommand stop)
 				{

@@ -40,16 +40,16 @@ namespace Endscript.Commands
 			if (String.Compare(this._type, "auto", StringComparison.OrdinalIgnoreCase) == 0)
 			{
 
-				var speedto = Path.Combine(map.Profile.Directory, @"scripts\SpeedReflect.asi");
-				SaveRedirect.CreateDirectory(Path.Combine(map.Profile.Directory, "scripts"));
+				var speedto = Path.Combine(map.Profile.GetGameDirectory(), @"scripts\SpeedReflect.asi");
+				SaveRedirect.CreateDirectory(Path.Combine(map.Profile.GetGameDirectory(), "scripts"));
 				SafeSave.Copy(speedfrom, speedto);
 
 			}
 			else // accounts as a directory
 			{
 
-				var speedto = Path.Combine(map.Profile.Directory, this._type);
-				SaveRedirect.CreateDirectory(Path.Combine(map.Profile.Directory, Path.GetDirectoryName(this._type)));
+				var speedto = map.Profile.GetFullPath(this._type);
+				SaveRedirect.CreateDirectory(Path.Combine(map.Profile.GetGameDirectory(), Path.GetDirectoryName(this._type)));
 				SafeSave.Copy(speedfrom, speedto);
 
 			}

@@ -12,9 +12,9 @@ using Endscript.Interfaces;
 namespace Endscript.Commands
 {
 	/// <summary>
-	/// Command of type 'missing_performance_configs [filename] [random_car/default_car/empty/roll_over]'. Sets
-	/// what NFSU2 cars without a PerformanceConfig table get when the file is saved, for as long as the file stays
-	/// loaded, in place of the editor's setting (which it does not change).
+	/// Command of type 'missing_performance_configs [filename] [random_car/default_car/empty/roll_over/ignore]'.
+	/// Sets the editor's setting of what NFSU2 cars without a PerformanceConfig table get when files are saved:
+	/// <see cref="PerformanceConfigManager.MissingTables"/>, which <see cref="SettingChanged"/> lets the editor keep.
 	/// </summary>
 	public class MissingPerformanceConfigsCommand : BaseCommand, ISingleParsable
 	{
@@ -22,6 +22,11 @@ namespace Endscript.Commands
 		private string _mode;
 
 		public override eCommandType Type => eCommandType.missing_performance_configs;
+
+		/// <summary>
+		/// Called with the new value after the command changed the setting, so that the editor can store it as its own.
+		/// </summary>
+		public static Action<PerformanceConfigManager.MissingTableMode> SettingChanged { get; set; }
 
 		public override void Prepare(string[] splits)
 		{
@@ -54,7 +59,10 @@ namespace Endscript.Commands
 
 			}
 
-			manager.SessionMissingTables = mode;
+			// The setting is the editor's: it holds for every file from now on, this one included
+			manager.SessionMissingTables = null;
+			PerformanceConfigManager.MissingTables = mode;
+			SettingChanged?.Invoke(mode);
 		}
 
 		// random_car, default_car, empty, roll_over; the names of the setting (RandomCar...) work too

@@ -260,7 +260,10 @@ namespace Endscript.Core
 			{
 				foreach (PropertyDescriptor prop in props)
 				{
-					if (TryIndex(prop.Name, out int other) && prop.Name.StartsWith("[") && other == index) return prop;
+					if (!TryIndex(prop.Name, out int other) || other != index) continue;
+
+					// A numbered value is also found without the zeros before its number: '1' for '01'
+					if (prop.Name.StartsWith("[") || (prop is Nikki.Utils.ValueListItemDescriptor && !name.StartsWith("["))) return prop;
 				}
 			}
 

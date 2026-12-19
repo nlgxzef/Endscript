@@ -15,6 +15,8 @@ namespace Endscript.Profiles
 		public static string MainHashList { get; set; }
 		public static string CustomHashList { get; set; }
 
+		internal override (string Main, string Custom, string Attrib) HashLists => (MainHashList, CustomHashList, null);
+
 		public Underground2Profile(string directory) : base() { this.Directory = directory; }
 
 		public override void LoadHashList()

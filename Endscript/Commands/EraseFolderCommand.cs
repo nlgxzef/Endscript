@@ -41,7 +41,7 @@ namespace Endscript.Commands
 			else
 			{
 
-				this._path = Path.Combine(map.Profile.Directory, this._path);
+				this._path = map.Profile.GetFullPath(this._path);
 				if (SaveRedirect.DirectoryExists(this._path)) SaveRedirect.DeleteDirectory(this._path);
 
 			}

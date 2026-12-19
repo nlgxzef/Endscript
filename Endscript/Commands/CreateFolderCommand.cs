@@ -33,7 +33,7 @@ namespace Endscript.Commands
 
 		public override void Execute(CollectionMap map)
 		{
-			var root = this._type == ePathType.Relative ? map.Directory : map.Profile.Directory;
+			var root = this._type == ePathType.Relative ? map.Directory : map.Profile.GetGameDirectory();
 			var path = this._path.Length == 0 ? root : Path.Combine(root, this._path);
 
 			// Creates every missing folder of the path

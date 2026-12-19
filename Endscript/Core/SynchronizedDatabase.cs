@@ -15,6 +15,25 @@ namespace Endscript.Core
 		public string Folder { get; }
 		public string FullPath => Path.Combine(this.Folder, this.Filename);
 
+		/// <summary>
+		/// Build of the game the file is opened for.
+		/// </summary>
+		public string Build { get; }
+
+		/// <summary>
+		/// True if the file was changed since it was opened or last saved. Commands set it; whatever else changes the
+		/// file has to.
+		/// </summary>
+		public bool Modified { get; set; }
+
+		// True if it was saved with changes, so names of other games may have got in it
+		internal bool HasNewNames { get; set; }
+
+		/// <summary>
+		/// Why files of NFS Hot Pursuit 2 cannot be opened while the experimental managers are off.
+		/// </summary>
+		public const string HotPursuit2Experimental = "NFS Hot Pursuit 2 is experimental. To open its files, turn on Managers added in v2.13, and NFS Hot Pursuit 2 in Options > Experimental.";
+
 		public SynchronizedDatabase(GameINT game, string folder, string file, string build = Launch.PcBuild)
 		{
 			this.Database = game switch
@@ -26,7 +45,16 @@ namespace Endscript.Core
 				GameINT.Undercover => new Nikki.Support.Undercover.Datamap(),
 				GameINT.Underground1 => new Nikki.Support.Underground1.Datamap(),
 				GameINT.Underground2 => new Nikki.Support.Underground2.Datamap(),
+				GameINT.HotPursuit2 when !Nikki.Reflection.Abstract.FileBase.ExperimentalManagers => throw new InvalidOperationException(HotPursuit2Experimental),
+				GameINT.HotPursuit2 => new Nikki.Support.HotPursuit2.Datamap(),
 				_ => throw new ArgumentException(nameof(game)),
+			};
+
+			this.Build = this.Database switch
+			{
+				Nikki.Support.World.Datamap world => world.Build.Name,
+				Nikki.Support.Carbon.Datamap carbon => carbon.Build.Name,
+				_ => GameBuilds.Default(game),
 			};
 
 			this.Folder = folder;
@@ -74,7 +102,12 @@ namespace Endscript.Core
 
 		internal void DiscardContentOnSave() => this._discarded = this.GetStamp();
 
-		internal void MarkSaved() => this._discarded = null;
+		internal void MarkSaved()
+		{
+			this._discarded = null;
+			this.HasNewNames |= this.Modified;
+			this.Modified = false;
+		}
 
 		private (long, DateTime)? GetStamp()
 		{

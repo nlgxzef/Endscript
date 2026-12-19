@@ -30,7 +30,7 @@ namespace Endscript.Commands
 			if (String.Compare(this._file, "all", StringComparison.OrdinalIgnoreCase) == 0)
 			{
 
-				UnlockAll(map.Profile.Directory);
+				UnlockAll(map.Profile.GetGameDirectory());
 
 			}
 			else
@@ -39,13 +39,13 @@ namespace Endscript.Commands
 				if (String.Compare(this._file, @"GLOBAL\GLOBALMEMORYFILE.BIN", StringComparison.OrdinalIgnoreCase) == 0)
 				{
 
-					Unlock(Path.Combine(map.Profile.Directory, this._file), MemoryUnlock.LongUnlock);
+					Unlock(map.Profile.GetFullPath(this._file), MemoryUnlock.LongUnlock);
 
 				}
 				else
 				{
 
-					Unlock(Path.Combine(map.Profile.Directory, this._file), MemoryUnlock.FastUnlock);
+					Unlock(map.Profile.GetFullPath(this._file), MemoryUnlock.FastUnlock);
 
 				}
 

@@ -47,6 +47,13 @@ namespace Endscript.Core
 		/// </summary>
 		public static string LauncherDirectory { get; private set; }
 
+		// Files opened without a launcher
+		internal static void ClearContext()
+		{
+			GameDirectory = null;
+			LauncherDirectory = null;
+		}
+
 		internal static void SetContext(Launch launch)
 		{
 			GameDirectory = String.IsNullOrEmpty(launch.Directory) ? null : Path.GetFullPath(launch.Directory);

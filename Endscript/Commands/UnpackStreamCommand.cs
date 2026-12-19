@@ -32,13 +32,13 @@ namespace Endscript.Commands
 		public override void Execute(CollectionMap map)
 		{
 			var streamer = BaseStream.GetStreamer(map.Profile.GameINT, this._lxry, this._streamlxry);
-			streamer.Load(map.Profile.Directory, this._dest);
+			streamer.Load(map.Profile.GetGameDirectory(), this._dest);
 		}
 
 		public void SingleExecution(BaseProfile profile)
 		{
 			var streamer = BaseStream.GetStreamer(profile.GameINT, this._lxry, this._streamlxry);
-			streamer.Load(profile.Directory, this._dest);
+			streamer.Load(profile.GetGameDirectory(), this._dest);
 		}
 	}
 }

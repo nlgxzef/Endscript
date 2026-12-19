@@ -16,6 +16,8 @@ namespace Endscript.Profiles
 		public static string CustomHashList { get; set; }
 		public static string AttribHashList { get; set; }
 
+		internal override (string Main, string Custom, string Attrib) HashLists => (MainHashList, CustomHashList, AttribHashList);
+
 		public MostWantedProfile(string directory) : base() { this.Directory = directory; }
 
 		public override void LoadHashList()

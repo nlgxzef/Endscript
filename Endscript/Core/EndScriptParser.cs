@@ -201,6 +201,7 @@ namespace Endscript.Core
 				command.Line = line;
 				command.Prepare(splits);
 				single.SingleExecution(profile);
+				MarkModified(command, profile);
 				return type;
 
 			}
@@ -211,6 +212,36 @@ namespace Endscript.Core
 
 			}
 
+		}
+
+		/// <summary>
+		/// Marks the file a command has changed as modified. Commands name it first, or after their import type.
+		/// </summary>
+		internal static void MarkModified(BaseCommand command, BaseProfile profile)
+		{
+			switch (command.Type)
+			{
+				// These name files, but change nothing in the ones that are open
+				case eCommandType.@new:
+				case eCommandType.delete:
+				case eCommandType.discard:
+				case eCommandType.create_file:
+				case eCommandType.erase_file:
+				case eCommandType.move_file:
+				case eCommandType.pack_stream:
+				case eCommandType.unpack_stream:
+				case eCommandType.unlock_memory:
+					return;
+			}
+
+			if (String.IsNullOrWhiteSpace(command.Line)) return;
+
+			var index = command.Type == eCommandType.import || command.Type == eCommandType.import_all ||
+				command.Type == eCommandType.bind_textures ? 2 : 1;
+			var splits = EndArguments.Split(command.Line);
+			var file = splits.Length > index ? profile.Find(splits[index]) : null;
+
+			if (!(file is null)) file.Modified = true;
 		}
 
 		internal static BaseCommand CreateCommand(eCommandType type)
@@ -281,6 +312,7 @@ namespace Endscript.Core
 				eCommandType.unlock_memory => new UnlockMemoryCommand(),
 				eCommandType.unpack_stream => new UnpackStreamCommand(),
 				eCommandType.update_collection => new UpdateCollectionCommand(),
+				eCommandType.update_file => new UpdateFileCommand(),
 				eCommandType.update_incareer => new UpdateInCareerCommand(),
 				eCommandType.update_ini => new UpdateIniCommand(),
 				eCommandType.remove_ini => new RemoveIniCommand(),

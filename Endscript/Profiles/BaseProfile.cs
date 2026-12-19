@@ -27,9 +27,33 @@ namespace Endscript.Profiles
 		public abstract string Directory { get; }
 
 		/// <summary>
-		/// Platform or build of the game the profile edits; PC for every game but NFS World and NFS Carbon.
+		/// Platform or build of the game the profile edits; PC for every game but NFS World, NFS Carbon and NFS Hot Pursuit 2 (PS2).
 		/// </summary>
 		public virtual string Build => Launch.PcBuild;
+
+		/// <summary>
+		/// The main, custom and attribute name lists of the game; the last is null for games without one.
+		/// </summary>
+		internal virtual (string Main, string Custom, string Attrib) HashLists => (null, null, null);
+
+		/// <summary>
+		/// The name an open file would have in the profile: a path from the game folder, as given.
+		/// </summary>
+		internal virtual string GetFileName(string filename) => filename;
+
+		/// <summary>
+		/// The game folder, for what can't be done without one.
+		/// </summary>
+		internal virtual string GetGameDirectory() => this.Directory;
+
+		/// <summary>
+		/// Full path of a path from the game folder. A full path stays as it is.
+		/// </summary>
+		internal virtual string GetFullPath(string path) => Path.Combine(this.Directory, path);
+
+		// A file of the profile's game that is not loaded yet
+		private protected virtual SynchronizedDatabase CreateFile(string filename) =>
+			new SynchronizedDatabase(this.GameINT, this.Directory, filename, this.Build);
 
 		public SynchronizedDatabase this[int index]
 		{
@@ -191,6 +215,8 @@ namespace Endscript.Profiles
 				GameINT.Undercover => new UndercoverProfile(directory),
 				GameINT.Underground1 => new Underground1Profile(directory),
 				GameINT.Underground2 => new Underground2Profile(directory),
+				GameINT.HotPursuit2 when !Nikki.Reflection.Abstract.FileBase.ExperimentalManagers => throw new InvalidOperationException(SynchronizedDatabase.HotPursuit2Experimental),
+				GameINT.HotPursuit2 => new HotPursuit2Profile(directory),
 				_ => throw new InvalidGameException(game)
 			};
 		}
@@ -280,8 +306,9 @@ namespace Endscript.Profiles
 
 			}
 
+			var sdb = this.CreateFile(filename); // first, as it can fail
 			if (this._size == this._capacity) ++this.Capacity;
-			this._sdb[this._size++] = new SynchronizedDatabase(this.GameINT, this.Directory, filename, this.Build);
+			this._sdb[this._size++] = sdb;
 		}
 
 		public void Add(SynchronizedDatabase item)
@@ -306,9 +333,8 @@ namespace Endscript.Profiles
 
 			}
 
+			var sdb = this.CreateFile(filename); // first, as it can fail
 			if (this._size == this._capacity) ++this.Capacity;
-
-			var sdb = new SynchronizedDatabase(this.GameINT, this.Directory, filename, this.Build);
 			this._sdb[this._size++] = sdb;
 			return sdb;
 		}
@@ -327,6 +353,7 @@ namespace Endscript.Profiles
 		public bool Contains(string filename)
 		{
 			if (String.IsNullOrEmpty(filename)) return false;
+			filename = this.GetFileName(filename);
 
 			for (int i = 0; i < this._size; ++i)
 			{
@@ -373,6 +400,7 @@ namespace Endscript.Profiles
 		public SynchronizedDatabase Find(string filename)
 		{
 			if (String.IsNullOrEmpty(filename)) return null;
+			filename = this.GetFileName(filename);
 
 			for (int i = 0; i < this._size; ++i)
 			{
@@ -441,6 +469,7 @@ namespace Endscript.Profiles
 		public int IndexOf(string filename)
 		{
 			if (String.IsNullOrEmpty(filename)) return -1;
+			filename = this.GetFileName(filename);
 
 			for (int i = 0; i < this._size; ++i)
 			{
@@ -485,6 +514,7 @@ namespace Endscript.Profiles
 
 			}
 
+			var sdb = this.CreateFile(filename); // first, as it can fail
 			if (this._size == this._capacity) ++this.Capacity;
 
 			if (index < this._size)
@@ -495,7 +525,7 @@ namespace Endscript.Profiles
 			}
 
 
-			this._sdb[index] = new SynchronizedDatabase(this.GameINT, this.Directory, filename, this.Build);
+			this._sdb[index] = sdb;
 			++this._size;
 		}
 
@@ -619,23 +649,15 @@ namespace Endscript.Profiles
 		}
 
 		/// <summary>
-		/// Saves a file, then closes it.
+		/// Saves one file and keeps it open; the other files are not written.
 		/// </summary>
-		/// <param name="filename">File to close.</param>
+		/// <param name="filename">File to save.</param>
 		/// <returns>Warning given while saving it, or null.</returns>
-		public string Delete(string filename)
+		public string SaveOne(string filename)
 		{
 			string warning;
-			var index = this.IndexOf(filename);
-			
-			if (index == -1)
-			{
+			var sdb = this.Find(filename) ?? throw new ArgumentException($"File named {filename} was never loaded");
 
-				throw new ArgumentException($"File named {filename} was never loaded");
-
-			}
-
-			var sdb = this._sdb[index];
 			this.BeforeWrite?.Invoke(sdb);
 
 			using (var save = new SaveTransaction(this.Directory))
@@ -651,8 +673,42 @@ namespace Endscript.Profiles
 
 			}
 
-			this.RemoveAt(index);
-			this.SaveHashList();
+			// The file is saved by now, so this is only a warning, as in Save
+			try
+			{
+
+				this.SaveHashList();
+
+			}
+			catch (Exception ex)
+			{
+
+				var failed = $"The list of custom names could not be saved -> {ex.GetLowestMessage()}";
+				warning = warning is null ? failed : warning + Environment.NewLine + Environment.NewLine + failed;
+
+			}
+
+			return warning;
+		}
+
+		/// <summary>
+		/// Saves a file, then closes it.
+		/// </summary>
+		/// <param name="filename">File to close.</param>
+		/// <returns>Warning given while saving it, or null.</returns>
+		public string Delete(string filename)
+		{
+			var index = this.IndexOf(filename);
+
+			if (index == -1)
+			{
+
+				throw new ArgumentException($"File named {filename} was never loaded");
+
+			}
+
+			var warning = this.SaveOne(filename);
+			this.RemoveAt(this.IndexOf(filename));
 			ForcedX.GCCollect();
 			return warning;
 		}

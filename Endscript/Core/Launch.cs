@@ -57,7 +57,9 @@ namespace Endscript.Core
 
 		/// <summary>
 		/// Checks that the launcher states a build its game has: one Nikki knows for NFS World, PC or Arcade for
-		/// NFS Carbon (none means PC), PC for the other games. A build stated in other letter case is corrected.
+		/// NFS Carbon (none means PC), PS2 for NFS Hot Pursuit 2 and PC for the other games (none means the game's
+		/// default build; an NFS Hot Pursuit 2 launcher stating PC is read as PS2). A build stated in other letter case
+		/// is corrected.
 		/// </summary>
 		/// <exception cref="ArgumentException">The game has no such build.</exception>
 		public void CheckBuild()
@@ -79,7 +81,7 @@ namespace Endscript.Core
 			else if (String.IsNullOrWhiteSpace(this.Build))
 			{
 
-				this.Build = PcBuild;
+				this.Build = GameBuilds.Default(this.GameID);
 
 			}
 			else
@@ -88,11 +90,19 @@ namespace Endscript.Core
 				var builds = GameBuilds.Of(this.GameID);
 				var found = GameBuilds.Find(this.GameID, this.Build);
 
+				// A game with one build that is not PC (NFS Hot Pursuit 2) takes PC, the old default, as that build
+				if (found is null && builds.Count == 1 && String.Equals(this.Build.Trim(), PcBuild, StringComparison.OrdinalIgnoreCase))
+				{
+
+					found = builds[0];
+
+				}
+
 				if (found is null)
 				{
 
 					throw builds.Count == 1
-						? new ArgumentException($"Game {this.Game} has only the {PcBuild} build, not {this.Build}.")
+						? new ArgumentException($"Game {this.Game} has only the {builds[0]} build, not {this.Build}.")
 						: new ArgumentException($"Game {this.Game} has no build \"{this.Build}\"; supported builds: {String.Join(", ", builds)}.");
 
 				}

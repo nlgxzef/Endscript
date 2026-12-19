@@ -81,5 +81,6 @@
 		update_custom_attribute_inparts,
 		remove_ini,
 		missing_performance_configs,
+		update_file,
     }
 }

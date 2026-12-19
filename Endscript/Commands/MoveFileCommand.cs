@@ -47,11 +47,11 @@ namespace Endscript.Commands
 		{
 			this._path_from = this._type_from == ePathType.Relative
 				? Path.Combine(map.Directory, this._path_from)
-				: Path.Combine(map.Profile.Directory, this._path_from);
+				: map.Profile.GetFullPath(this._path_from);
 
 			this._path_to = this._type_to == ePathType.Relative
 				? Path.Combine(map.Directory, this._path_to)
-				: Path.Combine(map.Profile.Directory, this._path_to);
+				: map.Profile.GetFullPath(this._path_to);
 
 			if (!SaveRedirect.FileExists(this._path_from))
 			{

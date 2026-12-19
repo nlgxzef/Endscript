@@ -41,7 +41,7 @@ namespace Endscript.Commands.Logical
 			try
 			{
 
-				var path = Path.Combine(map.Profile.Directory, this._path);
+				var path = map.Profile.GetFullPath(this._path);
 
 				return IniCommand.TryRead(path, out var text, out _) &&
 					IniEditor.TryGetValue(text, this._section, this._key, out var value) &&

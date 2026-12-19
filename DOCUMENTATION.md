@@ -27,7 +27,7 @@ commands added in Binarius.
   - [Strings](#strings): `add_string`, `update_string`, `add_or_update_string`, `remove_string`
   - [Textures](#textures): `add_texture`, `copy_texture`, `remove_texture`, `replace_texture`, `update_texture`,
     `add_or_replace_texture`, `bind_textures`
-  - [Game files](#game-files): `new`, `delete`, `discard`, `unpack_stream`, `pack_stream`
+  - [Game files](#game-files): `new`, `delete`, `discard`, `update_file`, `unpack_stream`, `pack_stream`
   - [Files and folders](#files-and-folders): `create_file`, `create_folder`, `erase_file`, `erase_folder`,
     `move_file`, `move_folder`
   - [INI files](#ini-files): `add_ini`, `update_ini`, `add_or_update_ini`, `remove_ini`
@@ -35,6 +35,7 @@ commands added in Binarius.
 - [If checks](#if-checks)
 - [The version command in Binarius and Binercover](#the-version-command-in-binarius-and-binercover)
 - [Saving without write permission](#saving-without-write-permission)
+- [Scripts and loose files](#scripts-and-loose-files)
 - [Converting legacy scripts](#converting-legacy-scripts)
 - [Changes by version](#changes-by-version)
 
@@ -55,6 +56,7 @@ version or newer, and should say so with the [`version`](#version) command.
 | Binarius v2.11 | `infobox`, `move_folder`, `move_collection_up`, `move_collection_down`, `move_collection_first`, `move_collection_last`, `add_or_update_ini`, `add_ini`, `update_ini`, `increase_collection`, `decrease_collection`, `discard`, the `_inparts` car parts commands; the `ini_exists` and `ini_equals` checks; the fork name in `version` |
 | Binarius v2.11.1 | The `fix_palette` argument of `add_texture`, `replace_texture`, `add_or_replace_texture` and `bind_textures` |
 | Binarius v2.12 | [Field paths](#field-paths) longer than `[node] [subpart]` in `update_collection`, `increase_collection`, `decrease_collection`, `update_incareer`, and the `collection_value_equals` and `incareer_value_equals` checks; the `Animations` and `TexturePages` of texture packs, with the `Name`, `BinKey`, `FramesPerSecond` and `TimeBase` of animations; `remove_ini`; `missing_performance_configs`; the `inparts_exists`, `inparts_value_equals`, `attribute_inparts_exists`, `attribute_inparts_value_equals`, `custom_attribute_inparts_exists` and `custom_attribute_inparts_value_equals` checks; an empty or missing path in `create_folder` |
+| Binarius v2.13 | `update_file` |
 
 Binarius continues Binary's version numbers, so `version 2.11` is refused by Binary, which is older. Binarius
 v2.11 asks before running a script made for a newer version or another fork.
@@ -361,15 +363,19 @@ them to an `.endscript` file instead. The rules:
 =======================================================
 #### `missing_performance_configs`
 - **Required Version:** Binarius v2.12
-- **Usage:** NFSU2 only. Sets what cars without a PerformanceConfig table of their own get when the file is saved, in
-  place of the editor's setting, which it does not change. It holds while the file stays loaded: for the rest of the
-  script and its save, and in the editor until the files are loaded again.
+- **Usage:** NFSU2 only. Changes the editor's setting of what cars without a PerformanceConfig table of their own get
+  when files are saved (Options > Games > Cars without PerformanceConfigs). It holds from then on, for every file and in later
+  sessions, as if it was chosen in Options. Before Binarius v2.13 it only held while the file stayed loaded and left
+  the setting as it was.
   - `random_car`: a copy of a random racer car's table;
   - `default_car`: a copy of the default car's table (`FOCUS`);
   - `empty`: one setup with all stock parts, like any traffic car;
   - `roll_over`: the racer cars' tables in turn, from the first racer, starting over after the last one, like the old
     NFSU2 Unlimiter;
-  - `ignore`: nothing; the tables are saved as they are, in their order, like Binarius before v2.12.
+  - `ignore`: nothing; only the tables there are get saved, like Binarius before v2.12. This is the default since
+    Binarius v2.13; in v2.12 it was `random_car`. The game gives tables to cars by position, in the order of
+    CarTypeInfos, so adding, copying, importing or renaming a PerformanceConfig to a car fails while a car before it
+    has none. Add them in car order, or use another mode, which fills the gaps when saving.
 
   A car that can't get a copy gets the empty table, except with `ignore`. Fails if the file is not loaded or has no
   PerformanceConfigs.
@@ -945,6 +951,26 @@ to name the file and run. An empty file is opened with a warning, and has nothin
 - **Example:** `discard TRACKS\MYSTREAMDATA\STREAML4RA_0x1234.BIN`
 
 =======================================================
+#### `update_file`
+- **Required Version:** Binarius v2.13
+- **Usage:** sets a property of an open game file, as the editor's property grid shows them when the file itself is
+  selected. They are used when the file is saved, and last until it is closed:
+  - `SaveCompression`: compression to save the file with. `Uncompressed` is the default, also for files that were
+    compressed, except in World, whose files keep the compression they were opened with. The others are `JDLZ`, `HUFF`, `RAWW` and `COMP` (only `JDLZ` and `COMP` in Underground 1,
+    only `COMP` in Hot Pursuit 2), `RFPK` in Undercover, and `InPlace` in World.
+  - `SaveEncrypted`: `True` or `False`, only in World, whose language files are encrypted. Files stay as they were opened
+    unless it is set. Only files that start with strings or textures can be encrypted.
+
+  A file can't be both compressed and encrypted. The games only decompress the files they expect to be compressed,
+  usually the `.LZC` ones, so others should stay uncompressed. The other properties are read only.
+- **Format:** `update_file [filename] [property] [value]`
+- **Used in Endscripts:** yes
+- **Used in Editor Prompt:** yes
+- **Examples:**
+  - `update_file GLOBAL\INGAMEB.LZC SaveCompression JDLZ`
+  - `update_file LANGUAGES\ENGLISH_GLOBAL.BIN SaveEncrypted True`
+
+=======================================================
 #### `unpack_stream`
 - **Required Version:** Binary v2.5.5
 - **Usage:** unpacks stream file and saves all its contents into a folder specified. stream data can later be
@@ -1269,6 +1295,22 @@ administrator or to save to a folder on the Desktop named after the launcher. Sc
 
 ---
 
+## Scripts and loose files
+
+Since Binarius v2.13 the editor can open files without a launcher (Main > Open Loose File), even of several games.
+Commands then name them by their full paths, in quotes if they have spaces:
+`update_file "C:\MY FILES\INGAMEB.LZC" SaveCompression JDLZ`.
+
+While all open files are from the same game and build, and in the same game folder, paths from the game folder work
+too, so a script made for a launcher runs as it is. Otherwise:
+
+- such paths are not found, and commands that need the game folder (`unlock_memory`, `speedreflect`, `pack_stream`,
+  `unpack_stream`, and `absolute` paths that are not full ones) stop with an error;
+- `new` can't tell which game its file is from and stops with an error, unless the open files are at least of the
+  same game and build.
+
+---
+
 ## Converting legacy scripts
 
 Binarius has a converter for scripts written for older versions: **Scripting > Convert Legacy Endscript...** in the
@@ -1447,3 +1489,10 @@ in separate files it points at the converted file, as in the original.
   their positions, and the editor writes them by name.
 - `create_folder` takes an empty or missing path for the game folder (or the script's folder with `relative`), and
   a path starting with `\` or `/` stays in that folder.
+
+**Binarius v2.13:**
+- New command: [`update_file`](#update_file), which sets the compression and encryption a game file is saved with.
+- NFS World files stay compressed or encrypted as they were opened. Encrypted language files were saved unencrypted
+  before.
+- [`missing_performance_configs`](#missing_performance_configs) changes the editor's setting, which stays, instead of
+  holding only while the file stays loaded.

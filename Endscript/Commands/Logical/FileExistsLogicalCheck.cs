@@ -36,7 +36,7 @@ namespace Endscript.Commands.Logical
 
 				this._path = this._type == ePathType.Relative
 					? Path.Combine(map.Directory, this._path)
-					: Path.Combine(map.Profile.Directory, this._path);
+					: map.Profile.GetFullPath(this._path);
 
 				return SaveRedirect.FileExists(this._path);
 

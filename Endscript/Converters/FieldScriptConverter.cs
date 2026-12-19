@@ -57,6 +57,7 @@ namespace Endscript.Converters
 			GameINT.Prostreet => "PS",
 			GameINT.Undercover => "UC",
 			GameINT.World => "W",
+			GameINT.HotPursuit2 => "HP2",
 			_ => String.Empty,
 		};
 
